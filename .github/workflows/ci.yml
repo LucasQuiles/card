@@ -1,0 +1,22 @@
+name: verify
+
+# Design-system enforcement gate. Runs on every push/PR so drift (raw values,
+# cross-page component duplication, dangling tokens, load-order breaks, or a
+# broken build) is caught before it lands.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
