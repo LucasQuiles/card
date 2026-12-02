@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /* ds-verify — design-system consistency guard.
  *
- * Catches drift that Stylelint structurally cannot, keeping the landing and
- * portfolio pages on one system:
+ * Catches drift that Stylelint structurally cannot, keeping every page
+ * (landing, portfolio, small-business work and its demos) on one system:
  *
  *   [E1] Dangling token references — a var(--x) whose --x is defined nowhere
  *        (typo'd token, or a token removed while a use lingered).
  *   [E2] Shared components redefined per-page — the SAME single-class selector
- *        defined in BOTH index.css and portfolio.css. Identical bodies are a
+ *        defined in two page stylesheets (any CSS file outside the shared
+ *        tokens/base/components chain, compared pairwise). Identical bodies are a
  *        hard error (copy-paste that must live in components.css); divergent
  *        bodies are a warning (a same-named component that renders differently
  *        on each page — a consistency smell to review).
@@ -121,17 +122,24 @@ for (const t of [...tokenDefs].filter((t) => !used.has(t)).sort()) {
   errors.push(`[E4] unreferenced token: ${t} is defined in tokens.css but consumed nowhere — wire it or remove it`);
 }
 
-/* ── [E2] shared components redefined across the two page stylesheets ─── */
-const pageFiles = ['index.css', 'portfolio.css'].filter((f) => cssText[f]);
-if (pageFiles.length === 2) {
-  const [a, b] = pageFiles.map((f) => singleClassRules(cssText[f]));
-  for (const [sel, bodyA] of a) {
-    if (!b.has(sel)) continue;
-    const bodyB = b.get(sel);
-    if (bodyA === bodyB) {
-      errors.push(`[E2] identical duplicate: '${sel}' defined the same in index.css & portfolio.css — hoist to components.css`);
-    } else if (!INTENTIONAL_DIVERGENCE.has(sel)) {
-      warnings.push(`same-named component '${sel}' differs between index.css & portfolio.css — confirm the divergence is intentional (allowlist in ds-verify.mjs if so)`);
+/* ── [E2] shared components redefined across page stylesheets ─────────── */
+// Every stylesheet outside the shared chain is a page stylesheet; compare each
+// pair so a page added later is covered without editing this list.
+const sharedFiles = new Set(['tokens.css', 'base.css', 'components.css']);
+const pageFiles = cssFiles.filter((f) => !sharedFiles.has(f)).sort();
+const pageRules = Object.fromEntries(pageFiles.map((f) => [f, singleClassRules(cssText[f])]));
+for (let i = 0; i < pageFiles.length; i++) {
+  for (let j = i + 1; j < pageFiles.length; j++) {
+    const [fa, fb] = [pageFiles[i], pageFiles[j]];
+    const [a, b] = [pageRules[fa], pageRules[fb]];
+    for (const [sel, bodyA] of a) {
+      if (!b.has(sel)) continue;
+      const bodyB = b.get(sel);
+      if (bodyA === bodyB) {
+        errors.push(`[E2] identical duplicate: '${sel}' defined the same in ${fa} & ${fb} — hoist to components.css`);
+      } else if (!INTENTIONAL_DIVERGENCE.has(sel)) {
+        warnings.push(`same-named component '${sel}' differs between ${fa} & ${fb} — confirm the divergence is intentional (allowlist in ds-verify.mjs if so)`);
+      }
     }
   }
 }
