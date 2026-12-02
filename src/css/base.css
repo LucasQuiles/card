@@ -5,6 +5,18 @@
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Inter arrives from Google Fonts with display=swap. Until it does, text uses
+   a local sans scaled to Inter's metrics, so the swap doesn't move the page.
+   Values are Inter measured against Arial (and its metric twins). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
 /* overscroll-behavior-y: contain stops scroll-chaining and the rubber-band
    bleed past the top/bottom of the document — the page feels self-contained and
    solid under the finger instead of handing momentum off to the browser chrome.

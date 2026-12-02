@@ -25,7 +25,7 @@
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
-  --font-sans: 'Inter', -apple-system, blinkmacsystemfont, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', -apple-system, blinkmacsystemfont, sans-serif;
   --font-mono: ui-monospace, sfmono-regular, menlo, monospace;   /* pricing demo report text */
 
   /* Spacing (4px base, rem) */

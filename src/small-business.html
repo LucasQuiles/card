@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Mark JS as on before first paint, so parts that JS will show (the tour button) take their space from the start. -->
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Small business work — Quiles Studio</title>
 <meta name="description" content="Hands-on AI and automation for owner-run small businesses: a local game and book shop, a contractor, a bakery, a deli and more. Client names withheld; every demo runs on made-up data.">
@@ -303,7 +305,7 @@
         <p class="srch-box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg><span class="sr-only">Example search: </span><span data-typed>boiler inspection</span><span class="srch-caret" aria-hidden="true"></span></p>
         <ul class="srch-hits">
           <li class="srch-hit rv"><span class="srch-src">Email</span><span>Re: <mark>boiler inspection</mark> date</span><span class="srch-meta">Dana &middot; Mon</span></li>
-          <li class="srch-hit rv" data-open><span class="srch-src">Calendar</span><span><mark>Boiler inspection</mark>, Thursday 10:00&nbsp;AM</span><span class="srch-meta">Invite</span></li>
+          <li class="srch-hit rv is-pressed" data-open><span class="srch-src">Calendar</span><span><mark>Boiler inspection</mark>, Thursday 10:00&nbsp;AM</span><span class="srch-meta">Invite</span></li>
           <li class="srch-hit rv"><span class="srch-src">Teams</span><span>&ldquo;<mark>Inspector</mark> confirmed for Thursday&rdquo;</span><span class="srch-meta">Sam &middot; Tue</span></li>
           <li class="srch-hit rv"><span class="srch-src">Files</span><span><mark>Inspection</mark> checklist (PDF)</span><span class="srch-meta">Shared folder</span></li>
         </ul>
@@ -418,11 +420,11 @@
           <div class="sc-panel">
             <p class="mini-label">Menu</p>
             <ul class="sc-rows">
-              <li class="sc-row rv" data-beat="2"><span>Turkey club</span><span class="sc-price">$11.50</span><span class="sc-btn" aria-hidden="true" data-beat="4" data-do="add:is-pressed">Add</span></li>
+              <li class="sc-row rv" data-beat="2"><span>Turkey club</span><span class="sc-price">$11.50</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="4" data-do="add:is-pressed">Add</span></li>
               <li class="sc-row rv" data-beat="2"><span>Egg and cheese roll</span><span class="sc-price">$5.25</span><span class="sc-btn" aria-hidden="true">Add</span></li>
-              <li class="sc-row rv" data-beat="2"><span>Iced coffee</span><span class="sc-price">$3.75</span><span class="sc-btn" aria-hidden="true" data-beat="5" data-wait="900" data-do="add:is-pressed">Add</span></li>
+              <li class="sc-row rv" data-beat="2"><span>Iced coffee</span><span class="sc-price">$3.75</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="5" data-wait="900" data-do="add:is-pressed">Add</span></li>
             </ul>
-            <p class="dl-cart rv" data-beat="4"><span><strong data-beat="5" data-do="count" data-from="1">2</strong> items</span><strong data-beat="5" data-do="count" data-from="11.5">$15.25</strong><span class="sc-btn sc-btn-primary" aria-hidden="true" data-beat="7" data-do="add:is-pressed">Place order</span></p>
+            <p class="dl-cart rv" data-beat="4"><span><strong data-beat="5" data-do="count" data-from="1">2</strong> in cart</span><strong data-beat="5" data-do="count" data-from="11.5">$15.25</strong><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="7" data-do="add:is-pressed">Place order</span></p>
           </div>
           <div class="sc-panel rv" data-beat="8">
             <p class="mini-label">Order sent to the deli</p>
@@ -585,7 +587,7 @@
           <div class="sc-panel">
             <p class="mini-label">This week&rsquo;s queue</p>
             <ul class="so-days">
-              <li data-beat="5" data-do="add:is-marked"><span class="so-day">Mon</span><span class="so-post rv" data-beat="2">Behind the counter</span></li>
+              <li class="is-marked" data-beat="5" data-do="add:is-marked"><span class="so-day">Mon</span><span class="so-post rv" data-beat="2">Behind the counter</span></li>
               <li><span class="so-day">Tue</span><span class="so-post rv" data-beat="2">New this week</span></li>
               <li><span class="so-day">Wed</span><span class="so-post rv" data-beat="2">Customer spotlight</span></li>
               <li><span class="so-day">Thu</span><span class="so-post rv" data-beat="2">Weekend hours</span></li>

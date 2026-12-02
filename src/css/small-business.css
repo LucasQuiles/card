@@ -277,6 +277,11 @@
   color: var(--text-secondary);
 }
 
+/* The tour button is hidden without JS. With JS it shows from first paint
+   (html.js is set inline in <head>) instead of popping in once the module
+   loads and pushing the hero down. */
+.js .sb-hero-actions [data-tour-start][hidden] { display: inline-flex; }
+
 /* ─── Micro-demo frame ─── */
 .case-visual {
   padding: var(--space-4);
@@ -681,7 +686,12 @@
   padding: var(--space-1) var(--space-1_5);
   border-radius: var(--radius-xs);
   color: var(--text-primary);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    opacity 0.45s var(--ease-entrance),
+    transform 0.45s var(--ease-entrance),
+    visibility 0.45s,
+    background 0.3s ease,
+    color 0.3s ease;
 }
 .sc-row > :first-child { margin-right: auto; }
 
@@ -712,7 +722,13 @@
   font-weight: var(--fw-medium);
   white-space: nowrap;
   color: var(--text-primary);
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition:
+    opacity 0.45s var(--ease-entrance),
+    transform 0.45s var(--ease-entrance),
+    visibility 0.45s,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .sc-btn-primary {
@@ -978,7 +994,9 @@
 }
 
 /* ─── Coach: the conversation beside the site it produces ─── */
-.co-chat { padding: var(--space-3); }
+
+/* Beats .chat's own padding, which comes later in this file. */
+.chat.co-chat { padding: var(--space-3); }
 
 .co-site {
   overflow: hidden;
