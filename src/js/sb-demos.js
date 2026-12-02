@@ -187,12 +187,13 @@ function search(root) {
    (ms, default 650). data-do is what happens: nothing → reveal the .rv part ·
    chip → light this step of the .flow rail · add:<class> → add a class (a tap,
    a highlight) · count → count up from data-from (default 0) to the number
-   the element already shows. data-beat may list several beats ("2 6") so a
-   rail step can light up again when the story comes back to it. */
+   the element already shows. data-do may list several actions ("reveal
+   add:is-marked"), and data-beat several beats ("2 6") so a rail step can
+   light up again when the story comes back to it. */
 function scene(root) {
   const chips = [...root.querySelectorAll('.flow > li')];
   const beats = [...root.querySelectorAll('[data-beat]')]
-    .flatMap((el, i) => el.dataset.beat.trim().split(/\s+/).map((at) => ({ el, i, at: Number(at), act: el.dataset.do ?? 'reveal' })))
+    .flatMap((el, i) => el.dataset.beat.trim().split(/\s+/).map((at) => ({ el, i, at: Number(at), acts: (el.dataset.do ?? 'reveal').trim().split(/\s+/) })))
     .sort((a, b) => a.at - b.at || a.i - b.i);
   const counter = (el) => {
     const [, pre, num, post] = el.textContent.match(/^(\D*)([\d.,]+)(.*)$/);
@@ -200,16 +201,16 @@ function scene(root) {
     const fmt = (n) => pre + n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + post;
     return { fmt, from: Number(el.dataset.from ?? 0), to: Number(num.replace(/,/g, '')) };
   };
-  const counts = new Map(beats.filter((b) => b.act === 'count').map((b) => [b.el, counter(b.el)]));
-  const added = beats.filter((b) => b.act.startsWith('add:'));
-  const run = (b) => {
-    if (b.act === 'chip') toggleOnly(chips, chips.indexOf(b.el));
-    else if (b.act.startsWith('add:')) b.el.classList.add(b.act.slice(4));
-    else if (b.act === 'count') {
+  const counts = new Map(beats.filter((b) => b.acts.includes('count')).map((b) => [b.el, counter(b.el)]));
+  const added = beats.flatMap((b) => b.acts.filter((a) => a.startsWith('add:')).map((a) => [b.el, a.slice(4)]));
+  const run = (b) => b.acts.forEach((act) => {
+    if (act === 'chip') toggleOnly(chips, chips.indexOf(b.el));
+    else if (act.startsWith('add:')) b.el.classList.add(act.slice(4));
+    else if (act === 'count') {
       const c = counts.get(b.el);
       countTo(b.el, c.from, c.to, c.fmt, 600);
     } else on(b.el);
-  };
+  });
   const steps = beats.map((b, k) => [
     k && b.at === beats[k - 1].at ? 120 : Number(b.el.dataset.wait ?? 650),
     () => run(b),
@@ -220,7 +221,7 @@ function scene(root) {
     threshold: 0.25,
     reset() {
       root.querySelectorAll('.rv').forEach(off);
-      added.forEach((b) => b.el.classList.remove(b.act.slice(4)));
+      added.forEach(([el, cls]) => el.classList.remove(cls));
       counts.forEach((c, el) => countTo(el, c.from, c.from, c.fmt, 1));
       toggleOnly(chips, -1);
     },
@@ -399,7 +400,8 @@ function chapters(root) {
   root.addEventListener('player:ended', (e) => {
     const k = panels.findIndex((p) => !p.hidden && p.contains(e.target));
     if (!auto || k < 0 || k === tabs.length - 1) return;
-    timer = setTimeout(() => auto && select(k + 1, true), 1800);
+    // Moves on only if that chapter is still finished (not replayed meanwhile).
+    timer = setTimeout(() => auto && demoIn(panels[k])?.root.dataset.state === 'ended' && select(k + 1, true), 1800);
   });
   const take = (i) => {
     auto = false;

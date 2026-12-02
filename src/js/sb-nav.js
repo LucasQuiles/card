@@ -45,7 +45,7 @@ export function initNav() {
 
 const TOUR = [
   ['tcg', 'Card selling, start to finish. Five chapters play in turn: the schedule, pricing, messages, reviews and shipping. Tap a chapter to jump to it.'],
-  ['trinkets', 'A collectors’ app: shelf, feed and market. Almost done, shown as a showcase.'],
+  ['collectors', 'A collectors’ app: shelf, feed and market. Almost done, shown as a showcase.'],
   ['contractor', 'Contractor. Quote, two signatures and the signed contract, all on a phone. Tap the steps to look closer.'],
   ['tree', 'Tree-care company. The live site turns a search into a clear estimate request, photos included.'],
   ['cleaning', 'Cleaning service. Customers pick the clean, see an estimate, choose a time and pay a deposit.'],
