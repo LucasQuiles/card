@@ -2,7 +2,7 @@
 // Each function turns one [data-player] figure into a short timeline for
 // player.js. The figure's HTML is already the finished picture; reset() rewinds
 // it to the first frame and the steps rebuild it. All data shown is made up.
-import { createPlayer, countTo, reducedMotion, on, off } from './demo/player.js';
+import { createPlayer, countTo, reducedMotion, on, off, players } from './demo/player.js';
 
 const toggleOnly = (list, i, cls = 'is-active') => list.forEach((el, k) => el.classList.toggle(cls, k === i));
 
@@ -187,11 +187,12 @@ function search(root) {
    (ms, default 650). data-do is what happens: nothing → reveal the .rv part ·
    chip → light this step of the .flow rail · add:<class> → add a class (a tap,
    a highlight) · count → count up from data-from (default 0) to the number
-   the element already shows. */
+   the element already shows. data-beat may list several beats ("2 6") so a
+   rail step can light up again when the story comes back to it. */
 function scene(root) {
   const chips = [...root.querySelectorAll('.flow > li')];
   const beats = [...root.querySelectorAll('[data-beat]')]
-    .map((el, i) => ({ el, i, at: Number(el.dataset.beat), act: el.dataset.do ?? 'reveal' }))
+    .flatMap((el, i) => el.dataset.beat.trim().split(/\s+/).map((at) => ({ el, i, at: Number(at), act: el.dataset.do ?? 'reveal' })))
     .sort((a, b) => a.at - b.at || a.i - b.i);
   const counter = (el) => {
     const [, pre, num, post] = el.textContent.match(/^(\D*)([\d.,]+)(.*)$/);
@@ -367,6 +368,64 @@ function inbox(root) {
 
 const KINDS = { feed, day, loop, contract, search, scene, chat, reviews, boards, inbox };
 
+/* Chapters: several demos in one card, behind real tabs (arrow keys,
+   Home/End). The open chapter's demo plays when it is on screen; when it
+   ends, the next chapter opens and plays, until the visitor picks a tab
+   themselves. Without JS the tabs stay hidden and every chapter shows,
+   one under another. */
+function chapters(root) {
+  const tablist = root.querySelector('[role=tablist]');
+  const tabs = [...tablist.querySelectorAll('[role=tab]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const demoIn = (panel) => players.get(panel.querySelector('[data-player]'));
+  let auto = true;
+  let timer = null;
+  const select = (i, replay = false) => {
+    clearTimeout(timer);
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+      if (k !== i) demoIn(panels[k])?.sleep();
+      panels[k].hidden = k !== i;
+    });
+    // On a phone the strip scrolls sideways: bring the open tab into view.
+    const tab = tabs[i];
+    tablist.scrollTo({ left: tab.offsetLeft - (tablist.clientWidth - tab.clientWidth) / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    const ctl = demoIn(panels[i]);
+    if (!ctl) return;
+    if (replay && ctl.root.dataset.state !== 'static') ctl.rewind();
+    requestAnimationFrame(() => ctl.wake());
+  };
+  root.addEventListener('player:ended', (e) => {
+    const k = panels.findIndex((p) => !p.hidden && p.contains(e.target));
+    if (!auto || k < 0 || k === tabs.length - 1) return;
+    timer = setTimeout(() => auto && select(k + 1, true), 1800);
+  });
+  const take = (i) => {
+    auto = false;
+    select(i);
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => take(i)));
+  tablist.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined || i < 0) return;
+    e.preventDefault();
+    const to = (n + tabs.length) % tabs.length;
+    take(to);
+    tabs[to].focus();
+  });
+  tablist.hidden = false;
+  root.classList.add('is-tabbed');
+  select(0);
+  /** Back to the first chapter with auto-advance on (the guided tour). */
+  root.restart = () => {
+    auto = true;
+    select(0, true);
+  };
+}
+
 export function initDemos() {
   document.querySelectorAll('[data-player]').forEach((root) => KINDS[root.dataset.player]?.(root));
+  document.querySelectorAll('[data-chapters]').forEach(chapters);
 }

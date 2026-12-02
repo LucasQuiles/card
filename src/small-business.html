@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Small business work — Quiles Studio</title>
-<meta name="description" content="Hands-on AI and automation for owner-run small businesses: a local game and book shop, a contractor, a bakery, a deli and more. Client names withheld; every demo runs on made-up data.">
+<meta name="description" content="Hands-on AI and automation for owner-run small businesses: card sellers, a contractor, a tree-care company, a cleaning service, a deli and more. Client names withheld; every demo runs on made-up data.">
 <link rel="canonical" href="https://lucasquiles.github.io/card/small-business.html">
 <meta property="og:title" content="Small business work — Quiles Studio">
 <meta property="og:description" content="Automation we've set up for local shops, trades and service businesses — with demos you can try.">
@@ -26,9 +26,7 @@
 <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
@@ -49,12 +47,12 @@
     <div class="sb-hero-text">
       <img class="sb-hero-mark" src="./assets/q-mark-white.svg" alt="Q." width="68" height="50">
       <h1 class="sb-title">Small business work</h1>
-      <p class="sb-lede">Automation we&rsquo;ve set up for owner-run businesses &mdash; a local game and book shop, our own shop, a contractor, a bakery and a deli. For each: what it was like before, what we built, and what changed.</p>
+      <p class="sb-lede">Automation and apps we&rsquo;ve built for owner-run businesses &mdash; card sellers, a contractor, a tree-care company, a cleaning service, a deli and a bakery. For each: what it was like before, what we built, and what changed.</p>
       <p class="sb-privacy">Client names are left out on purpose. Every demo on this page runs in your browser on made-up data.</p>
       <div class="sb-hero-actions">
         <button type="button" class="btn btn-primary" data-tour-start hidden>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5l11 7-11 7z"/></svg>
-          Take the 1-minute tour
+          Take the guided tour
         </button>
         <a href="#demos" class="btn btn-secondary">Try the demos</a>
       </div>
@@ -67,12 +65,12 @@
           <span class="phone-day">Today</span>
         </div>
         <ol class="feed" aria-label="Sample notifications">
-          <li class="feed-item rv"><a href="#shop-game"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="feed-body"><span class="feed-app">The shop’s computer</span><span class="feed-text">New orders checked</span></span><time class="feed-time" data-t="8:00 AM">8:00 AM</time></a></li>
+          <li class="feed-item rv"><a href="#tcg"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="feed-body"><span class="feed-app">The shop’s computer</span><span class="feed-text">New orders checked</span></span><time class="feed-time" data-t="8:00 AM">8:00 AM</time></a></li>
           <li class="feed-item rv"><a href="#whatsapp"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></span><span class="feed-body"><span class="feed-app">WhatsApp assistant</span><span class="feed-text">Pickup booked for Saturday, 9:00&nbsp;AM</span></span><time class="feed-time" data-t="9:03 AM">9:03 AM</time></a></li>
-          <li class="feed-item feed-item-hold rv"><a href="#shop-own"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></span><span class="feed-body"><span class="feed-app">Daily pricing</span><span class="feed-text">Big price changes are waiting for your OK</span></span><time class="feed-time" data-t="10:30 AM">10:30 AM</time></a></li>
+          <li class="feed-item feed-item-hold rv"><a href="#tcg"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></span><span class="feed-body"><span class="feed-app">Daily pricing</span><span class="feed-text">Big price changes are waiting for your OK</span></span><time class="feed-time" data-t="10:30 AM">10:30 AM</time></a></li>
+          <li class="feed-item rv"><a href="#deli"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg></span><span class="feed-body"><span class="feed-app">Deli app</span><span class="feed-text">Order #042 paid. The kitchen has it.</span></span><time class="feed-time" data-t="12:05 PM">12:05 PM</time></a></li>
           <li class="feed-item rv"><a href="#contractor"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span class="feed-body"><span class="feed-app">Quotes &amp; contracts</span><span class="feed-text">Signed by both sides. Contract and receipt emailed.</span></span><time class="feed-time" data-t="1:40 PM">1:40 PM</time></a></li>
-          <li class="feed-item rv"><a href="#shop-game"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="feed-body"><span class="feed-app">The shop’s computer</span><span class="feed-text">Buyer messages checked</span></span><time class="feed-time" data-t="6:00 PM">6:00 PM</time></a></li>
-          <li class="feed-item rv"><a href="#shop-game"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg></span><span class="feed-body"><span class="feed-app">Daily report</span><span class="feed-text">Today&rsquo;s report is ready</span></span><time class="feed-time" data-t="9:00 PM">9:00 PM</time></a></li>
+          <li class="feed-item rv"><a href="#tcg"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg></span><span class="feed-body"><span class="feed-app">Daily report</span><span class="feed-text">Today&rsquo;s report is ready</span></span><time class="feed-time" data-t="9:00 PM">9:00 PM</time></a></li>
         </ol>
       </div>
       <figcaption class="phone-cap" id="phone-cap">
@@ -85,11 +83,11 @@
 
 <nav class="sb-nav" aria-label="On this page">
   <div class="sb-nav-inner">
-    <a href="#shops">Local shops</a>
-    <a href="#trades">Trades &amp; services</a>
+    <a href="#cards">Trading cards</a>
+    <a href="#home">Home services</a>
     <a href="#food">Food</a>
+    <a href="#offices">Offices &amp; property</a>
     <a href="#messages">Marketing &amp; messages</a>
-    <a href="#office">Office &amp; admin</a>
     <a href="#demos">Try the demos</a>
     <a href="#first-day">How a first day works</a>
   </div>
@@ -97,68 +95,19 @@
 
 <main>
 
-<!-- ═══════ LOCAL SHOPS ═══════ -->
-<section class="sb-section" id="shops" aria-labelledby="shops-h">
-<h2 class="section-label" id="shops-h">Local shops we&rsquo;ve automated</h2>
+<!-- ═══════ TRADING CARDS &amp; COLLECTIBLES ═══════ -->
+<section class="sb-section" id="cards" aria-labelledby="cards-h">
+<h2 class="section-label" id="cards-h">Trading cards &amp; collectibles</h2>
 <div class="projects">
 
-  <article class="project-card" id="shop-game">
-    <div class="project-info">
-      <div class="project-header">
-        <div class="project-mark mark-app">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-        </div>
-        <div>
-          <h3 class="project-name">Local game and book shop</h3>
-          <div class="badges">
-            <span class="badge badge-platform">Retail</span>
-            <span class="badge badge-highlight">Live</span>
-          </div>
-        </div>
-      </div>
-      <dl class="case">
-        <div class="case-row"><dt>Before</dt><dd>An owner-operated shop with a large online store &mdash; thousands of live listings &mdash; where every routine check depended on the owner.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>Automation installed on the shop&rsquo;s own computer. It checks for new orders five times a day, sends the owner a daily report, checks buyer messages twice a day and runs a weekly inventory scan.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>The routine checks now run on a schedule on the shop&rsquo;s own computer, and the owner gets a report every day. We also watched a live card-scanning job and printed its pull list.</dd></div>
-      </dl>
-      <figure class="case-visual" data-player="day" data-name="the shop&rsquo;s day" aria-labelledby="day-cap">
-        <div class="mini-head">
-          <figcaption class="case-visual-cap" id="day-cap">A day on the shop&rsquo;s computer</figcaption>
-          <span class="day-clock" data-clock aria-hidden="true">10 PM</span>
-          <button type="button" class="ctl play-ctl" hidden></button>
-        </div>
-        <div class="day-axis" aria-hidden="true"><span style="--at:0">6 AM</span><span style="--at:37.5">Noon</span><span style="--at:75">6 PM</span><span style="--at:100">10 PM</span></div>
-        <ul class="day-lanes">
-          <li class="day-lane">
-            <span class="day-label"><strong>New orders checked</strong> 5 times a day</span>
-            <span class="day-track" aria-hidden="true"><i class="day-tick" style="--at:12.5"></i><i class="day-tick" style="--at:31.25"></i><i class="day-tick" style="--at:50"></i><i class="day-tick" style="--at:68.75"></i><i class="day-tick" style="--at:87.5"></i></span>
-          </li>
-          <li class="day-lane">
-            <span class="day-label"><strong>Buyer messages checked</strong> twice a day</span>
-            <span class="day-track" aria-hidden="true"><i class="day-tick" style="--at:18.75"></i><i class="day-tick" style="--at:75"></i></span>
-          </li>
-          <li class="day-lane">
-            <span class="day-label"><strong>Report to the owner</strong> once a day</span>
-            <span class="day-track" aria-hidden="true"><i class="day-tick day-tick-report" style="--at:93.75"></i></span>
-          </li>
-          <li class="day-lane">
-            <span class="day-label"><strong>Inventory scan</strong> once a week</span>
-            <span class="day-week" aria-hidden="true"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i class="day-tick day-tick-week">S</i></span>
-          </li>
-        </ul>
-        <p class="mini-note">Example times. How often each check runs is what the shop&rsquo;s computer actually does.</p>
-      </figure>
-    </div>
-  </article>
-
-  <article class="project-card" id="shop-own">
+  <article class="project-card" id="tcg">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-app">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>
         </div>
         <div>
-          <h3 class="project-name">Our own trading-card shop</h3>
+          <h3 class="project-name">Trading-card selling, start to finish</h3>
           <div class="badges">
             <span class="badge badge-platform">Retail &middot; online</span>
             <span class="badge badge-highlight">Live</span>
@@ -166,30 +115,173 @@
         </div>
       </div>
       <dl class="case">
-        <div class="case-row"><dt>Before</dt><dd>Repricing listings and answering buyer messages by hand, separately on each marketplace.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>Daily automated pricing and reporting across our live listings, buyer-message handling, and a shipping-label workflow &mdash; across eBay, TCGplayer and Mercari.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>Prices get checked every day and the results arrive as one report, instead of a store-by-store chore.</dd></div>
+        <div class="case-row"><dt>Who</dt><dd>Two card sellers: a local game and book shop with thousands of live online listings, and our own card shop on eBay, TCGplayer and Mercari.</dd></div>
+        <div class="case-row"><dt>Before</dt><dd>Every routine job waited on the owner: checking orders, repricing listings, answering buyers and reviews, and buying shipping labels, one marketplace at a time.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>For the game shop, automation on its own computer: new orders checked five times a day, buyer messages twice a day, a weekly inventory scan and a daily report. For our shop: a daily pricing check on every listing, buyer-message summaries, review replies in the owner&rsquo;s voice and a shipping-label routine.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>The checks run on a schedule and the owner reads one report a day. Big price drops and anything that needs judgment wait for a person. In its first eight days the review helper sent six replies: three on its own and three after the owner&rsquo;s OK. We also watched a live card-scanning job and printed its pull list.</dd></div>
       </dl>
-      <figure class="case-visual" data-player="loop" data-name="the pricing loop" aria-labelledby="loop-cap">
-        <div class="mini-head">
-          <figcaption class="case-visual-cap" id="loop-cap">Daily pricing loop</figcaption>
-          <button type="button" class="ctl play-ctl" hidden></button>
+      <div class="chapters" data-chapters>
+        <div class="tabs chap-tabs" role="tablist" aria-label="Card selling, chapter by chapter" hidden>
+          <button type="button" role="tab" id="tcg-tab-1" aria-controls="tcg-ch-1" aria-selected="true">1. The day</button>
+          <button type="button" role="tab" id="tcg-tab-2" aria-controls="tcg-ch-2" aria-selected="false" tabindex="-1">2. Pricing</button>
+          <button type="button" role="tab" id="tcg-tab-3" aria-controls="tcg-ch-3" aria-selected="false" tabindex="-1">3. Messages</button>
+          <button type="button" role="tab" id="tcg-tab-4" aria-controls="tcg-ch-4" aria-selected="false" tabindex="-1">4. Reviews</button>
+          <button type="button" role="tab" id="tcg-tab-5" aria-controls="tcg-ch-5" aria-selected="false" tabindex="-1">5. Shipping</button>
         </div>
-        <ol class="flow loop-steps">
-          <li>Check every live listing</li>
-          <li>Compare with the market</li>
-          <li>Suggest new prices</li>
-          <li class="loop-gate">Big changes wait for a person</li>
-          <li>One daily report</li>
-        </ol>
-        <ul class="loop-cards" aria-label="Three made-up cards going through the loop">
-          <li class="loop-card"><span class="loop-name">Prism Warden #10</span><span class="loop-result rv">Raise to $13.75</span></li>
-          <li class="loop-card"><span class="loop-name">Vault Sigil #12</span><span class="loop-result rv">Leave at $9.00</span></li>
-          <li class="loop-card loop-card-hold"><span class="loop-name">Lumen Badger #4</span><span class="loop-result rv">&minus;26%: waits for a person</span></li>
-        </ul>
-        <p class="loop-report rv">Daily report: 1 raise, 1 left alone, 1 waiting for a person.</p>
-        <p class="mini-note">Demo: made-up cards and prices, the same ones as in the pricing demo.</p>
-      </figure>
+        <div class="tab-stage">
+          <div class="tab-panel" id="tcg-ch-1" role="tabpanel" aria-labelledby="tcg-tab-1">
+            <figure class="case-visual" data-player="day" data-name="the shop&rsquo;s day" aria-labelledby="day-cap">
+              <div class="mini-head">
+                <figcaption class="case-visual-cap" id="day-cap">A day on the game shop&rsquo;s computer</figcaption>
+                <span class="day-clock" data-clock aria-hidden="true">10 PM</span>
+                <button type="button" class="ctl play-ctl" hidden></button>
+              </div>
+              <div class="day-axis" aria-hidden="true"><span style="--at:0">6 AM</span><span style="--at:37.5">Noon</span><span style="--at:75">6 PM</span><span style="--at:100">10 PM</span></div>
+              <ul class="day-lanes">
+                <li class="day-lane">
+                  <span class="day-label"><strong>New orders checked</strong> 5 times a day</span>
+                  <span class="day-track" aria-hidden="true"><i class="day-tick" style="--at:12.5"></i><i class="day-tick" style="--at:31.25"></i><i class="day-tick" style="--at:50"></i><i class="day-tick" style="--at:68.75"></i><i class="day-tick" style="--at:87.5"></i></span>
+                </li>
+                <li class="day-lane">
+                  <span class="day-label"><strong>Buyer messages checked</strong> twice a day</span>
+                  <span class="day-track" aria-hidden="true"><i class="day-tick" style="--at:18.75"></i><i class="day-tick" style="--at:75"></i></span>
+                </li>
+                <li class="day-lane">
+                  <span class="day-label"><strong>Report to the owner</strong> once a day</span>
+                  <span class="day-track" aria-hidden="true"><i class="day-tick day-tick-report" style="--at:93.75"></i></span>
+                </li>
+                <li class="day-lane">
+                  <span class="day-label"><strong>Inventory scan</strong> once a week</span>
+                  <span class="day-week" aria-hidden="true"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i class="day-tick day-tick-week">S</i></span>
+                </li>
+              </ul>
+              <p class="mini-note">Example times. How often each check runs is what the shop&rsquo;s computer actually does.</p>
+            </figure>
+          </div>
+          <div class="tab-panel" id="tcg-ch-2" role="tabpanel" aria-labelledby="tcg-tab-2">
+            <figure class="case-visual" data-player="loop" data-name="the pricing loop" aria-labelledby="loop-cap">
+              <div class="mini-head">
+                <figcaption class="case-visual-cap" id="loop-cap">Our shop&rsquo;s daily pricing loop</figcaption>
+                <button type="button" class="ctl play-ctl" hidden></button>
+              </div>
+              <ol class="flow loop-steps">
+                <li>Check every live listing</li>
+                <li>Compare with the market</li>
+                <li>Suggest new prices</li>
+                <li class="loop-gate">Big changes wait for a person</li>
+                <li>One daily report</li>
+              </ol>
+              <ul class="loop-cards" aria-label="Three made-up cards going through the loop">
+                <li class="loop-card"><span class="loop-name">Prism Warden #10</span><span class="loop-result rv">Raise to $13.75</span></li>
+                <li class="loop-card"><span class="loop-name">Vault Sigil #12</span><span class="loop-result rv">Leave at $9.00</span></li>
+                <li class="loop-card loop-card-hold"><span class="loop-name">Lumen Badger #4</span><span class="loop-result rv">&minus;26%: waits for a person</span></li>
+              </ul>
+              <p class="loop-report rv">Daily report: 1 raise, 1 left alone, 1 waiting for a person.</p>
+              <p class="mini-note">Demo: made-up cards and prices, the same ones as in the pricing demo.</p>
+            </figure>
+          </div>
+          <div class="tab-panel" id="tcg-ch-3" role="tabpanel" aria-labelledby="tcg-tab-3">
+            <figure class="case-visual" data-player="scene" data-name="the buyer-message check" aria-labelledby="msg-cap">
+              <div class="mini-head">
+                <figcaption class="case-visual-cap" id="msg-cap">Buyer messages, gathered for you</figcaption>
+                <button type="button" class="ctl play-ctl" hidden></button>
+              </div>
+              <ol class="flow">
+                <li data-beat="1" data-do="chip">Open the seller inbox</li>
+                <li data-beat="3" data-do="chip">Keep only what&rsquo;s new</li>
+                <li data-beat="6" data-do="chip">Send the owner a summary</li>
+              </ol>
+              <div class="scene">
+                <div class="sc-panel">
+                  <p class="mini-label">Seller inbox &middot; 6:00 PM check</p>
+                  <ul class="sc-rows ms-rows">
+                    <li class="sc-row rv" data-beat="2"><span class="ms-text">Can you combine shipping on two cards?</span><span class="ms-tag rv" data-beat="4">New</span></li>
+                    <li class="sc-row ms-seen rv" data-beat="2"><span class="ms-text">Thanks, it arrived safe!</span><span class="ms-tag ms-tag-seen rv" data-beat="4">Seen at 9 AM</span></li>
+                    <li class="sc-row rv" data-beat="2"><span class="ms-text">Is the foil version still available?</span><span class="ms-tag rv" data-beat="4">New</span></li>
+                  </ul>
+                  <p class="sc-status rv" data-beat="5">Saved, so the next check only shows what&rsquo;s new</p>
+                </div>
+                <div class="sc-panel">
+                  <p class="mini-label">On the owner&rsquo;s phone</p>
+                  <div class="sc-note rv" data-beat="7">
+                    <p class="mini-label">Buyer messages &middot; 6:00 PM</p>
+                    <p><strong data-beat="8" data-do="count">2</strong> new: combine shipping on two cards, and is the foil version still available?</p>
+                  </div>
+                </div>
+              </div>
+              <p class="mini-note">Demo: made-up buyers and messages.</p>
+            </figure>
+          </div>
+          <div class="tab-panel" id="tcg-ch-4" role="tabpanel" aria-labelledby="tcg-tab-4">
+            <figure class="case-visual" data-player="reviews" data-name="the review replies" aria-labelledby="reviews-cap">
+              <div class="mini-head">
+                <figcaption class="case-visual-cap" id="reviews-cap">Happy reviews thanked, the rest wait for you</figcaption>
+                <button type="button" class="ctl play-ctl" hidden></button>
+              </div>
+              <ol class="review-list">
+                <li class="review rv">
+                  <p class="review-head"><span class="review-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Sam R.</p>
+                  <p class="review-text">&ldquo;Fast shipping and packed perfectly. Will buy again!&rdquo;</p>
+                  <p class="review-reply rv">Thanks so much, Sam! Glad it got to you safe. See you at the next show.</p>
+                  <p class="review-status review-status-ok rv">Posted on its own</p>
+                </li>
+                <li class="review rv">
+                  <p class="review-head"><span class="review-stars" role="img" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> Priya K.</p>
+                  <p class="review-text">&ldquo;Great card, but the box was a little dented.&rdquo;</p>
+                  <p class="review-reply rv">Thank you, Priya, and sorry about the box. We&rsquo;ve switched to sturdier mailers.</p>
+                  <p class="review-status review-status-ok rv" data-wait="Waiting for the owner: suggested reply above">Posted after the owner&rsquo;s OK</p>
+                  <span class="review-approve is-pressed rv" aria-hidden="true">Approved</span>
+                </li>
+                <li class="review review-hold rv">
+                  <p class="review-head"><span class="review-stars" role="img" aria-label="2 out of 5 stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> Alex M.</p>
+                  <p class="review-text">&ldquo;Card arrived bent. Not happy.&rdquo;</p>
+                  <p class="review-reply review-draft rv">Suggested: Sorry it arrived like that. I&rsquo;ve messaged you to arrange a replacement or a refund.</p>
+                  <p class="review-status rv">Waiting for the owner. Nothing is posted.</p>
+                </li>
+              </ol>
+              <p class="mini-note">Demo: made-up customers and reviews. Nothing is posted.</p>
+            </figure>
+          </div>
+          <div class="tab-panel" id="tcg-ch-5" role="tabpanel" aria-labelledby="tcg-tab-5">
+            <figure class="case-visual" data-player="scene" data-name="the shipping run" aria-labelledby="ship-cap">
+              <div class="mini-head">
+                <figcaption class="case-visual-cap" id="ship-cap">The right label for every order</figcaption>
+                <button type="button" class="ctl play-ctl" hidden></button>
+              </div>
+              <ol class="flow">
+                <li data-beat="1" data-do="chip">Today&rsquo;s sales</li>
+                <li data-beat="3" data-do="chip">Pick how each ships</li>
+                <li data-beat="7" data-do="chip">Print the labels</li>
+                <li data-beat="9" data-do="chip">Mark them shipped</li>
+              </ol>
+              <div class="scene">
+                <div class="sc-panel">
+                  <p class="mini-label">Sold today</p>
+                  <ul class="sc-rows sp-orders">
+                    <li class="sc-row rv" data-beat="2"><span>1 card</span><span class="sc-price">$8.50</span><span class="sp-pick rv" data-beat="4">Envelope</span></li>
+                    <li class="sc-row rv" data-beat="2"><span>3 cards</span><span class="sc-price">$64.00</span><span class="sp-pick rv" data-beat="5">Tracked</span></li>
+                    <li class="sc-row rv" data-beat="2"><span>Graded card</span><span class="sc-price">$310.00</span><span class="sp-pick sp-pick-sig rv" data-beat="6">Tracked + signature</span></li>
+                  </ul>
+                  <p class="sc-note rv" data-beat="3">The rule follows the marketplace: tracking over $49.99, and a signature from $250.</p>
+                </div>
+                <div class="sc-panel">
+                  <p class="mini-label">Labels</p>
+                  <ul class="sp-labels" aria-label="Three shipping labels">
+                    <li class="sp-label rv" data-beat="8"><span class="sp-lines" aria-hidden="true"></span><span>Envelope</span></li>
+                    <li class="sp-label rv" data-beat="8"><span class="sp-lines" aria-hidden="true"></span><span class="sp-code" aria-hidden="true"></span><span>Tracked</span></li>
+                    <li class="sp-label rv" data-beat="8"><span class="sp-lines" aria-hidden="true"></span><span class="sp-code" aria-hidden="true"></span><span>Signature</span></li>
+                  </ul>
+                  <ul class="sc-ticks sp-done">
+                    <li class="rv" data-beat="10">3 orders marked shipped</li>
+                    <li class="rv" data-beat="10">Tracking added where it&rsquo;s needed</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="mini-note">Demo: made-up orders. The value thresholds are the marketplace&rsquo;s published rule.</p>
+            </figure>
+          </div>
+        </div>
+      </div>
       <a href="./pricing-demo.html" class="project-link">
         Try the pricing demo (made-up cards)
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
@@ -197,12 +289,72 @@
     </div>
   </article>
 
+  <article class="project-card" id="trinkets">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-orchestration">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8L2.5 17.5l1.8-.7z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Collectors&rsquo; app</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Collectibles</span>
+            <span class="badge badge-private">Almost done &middot; showcase</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>Collectors of plush, figures and blind boxes track what they own in notes and spreadsheets, and buy and sell in scattered comment threads.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A social app for collectors: add items to a shelf, share them in a feed, follow other collectors, sell or trade duplicates in a community market, and earn badges along the way.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Almost done. Shown here as a showcase; it is not open to the public yet.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="scene" data-name="the collector&rsquo;s app" aria-labelledby="tk-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="tk-cap">Shelf, feed, market</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ol class="flow">
+          <li data-beat="1" data-do="chip">Add to the shelf</li>
+          <li data-beat="4" data-do="chip">Share it</li>
+          <li data-beat="7" data-do="chip">Sell a duplicate</li>
+          <li data-beat="10" data-do="chip">Earn a badge</li>
+        </ol>
+        <div class="scene">
+          <div class="sc-panel">
+            <p class="mini-label">My shelf &middot; <strong data-beat="3" data-do="count" data-from="12">13</strong> items</p>
+            <ul class="tk-shelf">
+              <li><i class="tk-i tk-i-1" aria-hidden="true"></i>Star pup</li>
+              <li><i class="tk-i tk-i-2" aria-hidden="true"></i>Mochi cat</li>
+              <li><i class="tk-i tk-i-3" aria-hidden="true"></i>Moon frog</li>
+              <li><i class="tk-i tk-i-4" aria-hidden="true"></i>Star pup</li>
+              <li><i class="tk-i tk-i-5" aria-hidden="true"></i>Puff bear</li>
+              <li class="tk-new rv" data-beat="2"><i class="tk-i tk-i-6" aria-hidden="true"></i>Moss bunny</li>
+            </ul>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Feed</p>
+            <div class="tk-post rv" data-beat="5">
+              <p><strong>sample_collector</strong> added Moss bunny to their shelf</p>
+              <p class="tk-likes"><span aria-hidden="true">&#9829;</span> <strong data-beat="6" data-do="count">48</strong> likes &middot; <span class="rv" data-beat="6">&ldquo;So cute!&rdquo;</span></p>
+            </div>
+            <div class="sc-note rv" data-beat="8">
+              <p class="mini-label">Market</p>
+              <p class="tk-list"><span>Duplicate: Star pup &middot; $18</span><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="9" data-do="add:is-pressed">List it</span></p>
+            </div>
+            <p class="sc-status tk-badge rv" data-beat="11">Badge earned: Shelf of 13</p>
+          </div>
+        </div>
+        <p class="mini-note">Demo: made-up collector, items and prices.</p>
+      </figure>
+    </div>
+  </article>
+
 </div>
 </section>
 
-<!-- ═══════ TRADES & SERVICES ═══════ -->
-<section class="sb-section" id="trades" aria-labelledby="trades-h">
-<h2 class="section-label" id="trades-h">Trades &amp; services</h2>
+<!-- ═══════ HOME SERVICES ═══════ -->
+<section class="sb-section" id="home" aria-labelledby="home-h">
+<h2 class="section-label" id="home-h">Home services</h2>
 <div class="projects">
 
   <article class="project-card" id="contractor">
@@ -229,13 +381,13 @@
           <figcaption class="case-visual-cap" id="ct-cap">From quote to signed contract</figcaption>
           <button type="button" class="ctl play-ctl" hidden></button>
         </div>
-        <div class="ct-tabs" role="tablist" aria-label="Quote to contract steps" hidden>
+        <div class="tabs" role="tablist" aria-label="Quote to contract steps" hidden>
           <button type="button" role="tab" id="ct-tab-1" aria-controls="ct-panel-1" aria-selected="false" tabindex="-1">1. Quote</button>
           <button type="button" role="tab" id="ct-tab-2" aria-controls="ct-panel-2" aria-selected="false" tabindex="-1">2. Sign</button>
           <button type="button" role="tab" id="ct-tab-3" aria-controls="ct-panel-3" aria-selected="true">3. Contract</button>
         </div>
-        <div class="ct-stage">
-          <div class="ct-panel" id="ct-panel-1" role="tabpanel" aria-labelledby="ct-tab-1">
+        <div class="tab-stage">
+          <div class="tab-panel ct-panel" id="ct-panel-1" role="tabpanel" aria-labelledby="ct-tab-1">
             <ul class="ct-items">
               <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Remove old cabinets</span><span class="ct-price">$900</span></li>
               <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Install new cabinets</span><span class="ct-price">$3,200</span></li>
@@ -244,7 +396,7 @@
             </ul>
             <p class="ct-total">Total adds itself up <strong data-total>$6,600</strong></p>
           </div>
-          <div class="ct-panel" id="ct-panel-2" role="tabpanel" aria-labelledby="ct-tab-2">
+          <div class="tab-panel ct-panel" id="ct-panel-2" role="tabpanel" aria-labelledby="ct-tab-2">
             <div class="ct-sigs">
               <div class="ct-sig">
                 <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M6 34 C 14 8, 24 8, 26 30 S 38 44, 46 24 S 58 6, 64 28 S 78 40, 88 22 S 102 14, 110 30 S 126 38, 136 20 L 144 28 S 166 36, 194 16"/></svg>
@@ -256,7 +408,7 @@
               </div>
             </div>
           </div>
-          <div class="ct-panel" id="ct-panel-3" role="tabpanel" aria-labelledby="ct-tab-3">
+          <div class="tab-panel ct-panel" id="ct-panel-3" role="tabpanel" aria-labelledby="ct-tab-3">
             <div class="ct-done">
               <div class="ct-docs">
                 <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><svg class="ct-doc-sig" viewBox="0 0 200 48" aria-hidden="true"><path d="M6 34 C 14 8, 24 8, 26 30 S 38 44, 46 24 S 58 6, 64 28 S 78 40, 88 22 S 102 14, 110 30 S 126 38, 136 20 L 144 28 S 166 36, 194 16"/></svg><span class="ct-doc-name">Signed contract (PDF)</span><span class="ct-stamp">Demo</span></div>
@@ -278,39 +430,125 @@
     </div>
   </article>
 
-  <article class="project-card" id="firm">
+  <article class="project-card" id="tree">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-infra">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h2L12 2 5.05 12H7l-3.9 6h6.92v4h3.96v-4H21z"/></svg>
         </div>
         <div>
-          <h3 class="project-name">Building-services engineering firm</h3>
+          <h3 class="project-name">Tree-care company</h3>
           <div class="badges">
-            <span class="badge badge-platform">Building services</span>
-            <span class="badge badge-highlight">Live &middot; ongoing</span>
+            <span class="badge badge-platform">Trades</span>
+            <span class="badge badge-highlight">Site live</span>
           </div>
         </div>
       </div>
       <dl class="case">
-        <div class="case-row"><dt>Before</dt><dd>A fast-moving team that works by phone and conversation, with client details scattered across email, calendars, Microsoft Teams and chat threads.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>AI assistants with controlled access to the firm&rsquo;s email, calendar, files and Teams, plus a customer list and reporting &mdash; and one searchable record of every channel.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>Anyone on the team can find what was said, sent or scheduled with a client in one place, instead of digging through four apps.</dd></div>
+        <div class="case-row"><dt>Before</dt><dd>A one-person tree-care company finding work by word of mouth and phone calls, with nowhere online to send people.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A public website for removal, pruning, storm-damage clean-up and stump grinding, with the service area and an estimate form that takes photos of the job. Behind it, an owner-only back office is being built in stages: sorting requests, quotes, booking and job records.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>The site is live, so customers can see the work and ask for an estimate any time, with photos, instead of trying to describe a tree over the phone. The back office comes next, one stage at a time.</dd></div>
       </dl>
-      <figure class="case-visual" data-player="search" data-name="the search example" aria-labelledby="srch-cap">
+      <figure class="case-visual" data-player="scene" data-name="the estimate request" aria-labelledby="tree-cap">
         <div class="mini-head">
-          <figcaption class="case-visual-cap" id="srch-cap">One search, every channel</figcaption>
+          <figcaption class="case-visual-cap" id="tree-cap">From a search to an estimate request</figcaption>
           <button type="button" class="ctl play-ctl" hidden></button>
         </div>
-        <p class="srch-box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg><span class="sr-only">Example search: </span><span data-typed>boiler inspection</span><span class="srch-caret" aria-hidden="true"></span></p>
-        <ul class="srch-hits">
-          <li class="srch-hit rv"><span class="srch-src">Email</span><span>Re: <mark>boiler inspection</mark> date</span><span class="srch-meta">Dana &middot; Mon</span></li>
-          <li class="srch-hit rv is-pressed" data-open><span class="srch-src">Calendar</span><span><mark>Boiler inspection</mark>, Thursday 10:00&nbsp;AM</span><span class="srch-meta">Invite</span></li>
-          <li class="srch-hit rv"><span class="srch-src">Teams</span><span>&ldquo;<mark>Inspector</mark> confirmed for Thursday&rdquo;</span><span class="srch-meta">Sam &middot; Tue</span></li>
-          <li class="srch-hit rv"><span class="srch-src">Files</span><span><mark>Inspection</mark> checklist (PDF)</span><span class="srch-meta">Shared folder</span></li>
-        </ul>
-        <p class="srch-peek rv"><strong>Thursday, 10:00&nbsp;AM</strong> &middot; Boiler room &middot; the inspector and the building super are invited</p>
-        <p class="mini-note">Example search with made-up entries.</p>
+        <ol class="flow">
+          <li data-beat="1" data-do="chip">Find the company</li>
+          <li data-beat="4" data-do="chip">Ask for an estimate</li>
+          <li data-beat="8" data-do="chip">The owner gets one clear request</li>
+        </ol>
+        <div class="scene">
+          <div class="sc-panel co-site">
+            <p class="co-url">sample-treecare.example</p>
+            <div class="co-body">
+              <p class="co-hero rv" data-beat="2"><strong>Safe tree work, done right</strong>Serving the county and nearby towns</p>
+              <ul class="co-tiles rv" data-beat="2"><li>Removal</li><li>Pruning</li><li>Storm clean-up</li></ul>
+              <span class="sc-btn sc-btn-primary co-cta is-pressed rv" aria-hidden="true" data-beat="3">Get a free estimate</span>
+            </div>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Estimate form</p>
+            <ul class="sc-rows fm-rows">
+              <li class="sc-row rv" data-beat="5"><span class="fm-k">Job</span><span>Leaning oak by the house</span></li>
+              <li class="sc-row rv" data-beat="5"><span class="fm-k">Town</span><span>Sampleton</span></li>
+              <li class="sc-row rv" data-beat="6"><span class="fm-k">Photos</span><span class="fm-photos" role="img" aria-label="Two photos attached"><i></i><i></i></span></li>
+            </ul>
+            <p class="sc-bar"><span>Best time: mornings</span><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="7" data-do="add:is-pressed">Send</span></p>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Owner&rsquo;s inbox</p>
+            <div class="sc-note rv" data-beat="9">
+              <p class="mini-label">New estimate request</p>
+              <p><strong>Removal</strong> &middot; leaning oak by the house &middot; Sampleton &middot; 2 photos &middot; mornings</p>
+            </div>
+            <p class="sc-status sc-status-open rv" data-beat="10">Next stage: sort requests and send quotes from the back office</p>
+          </div>
+        </div>
+        <p class="mini-note">Demo: made-up company, town and request.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="project-card" id="cleaning">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-platform">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11h-1V3c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v8H8c-2.76 0-5 2.24-5 5v7h18v-7c0-2.76-2.24-5-5-5zm3 10h-2v-3c0-.55-.45-1-1-1s-1 .45-1 1v3h-2v-3c0-.55-.45-1-1-1s-1 .45-1 1v3H9v-3c0-.55-.45-1-1-1s-1 .45-1 1v3H5v-5c0-1.65 1.35-3 3-3h8c1.65 0 3 1.35 3 3v5z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Home cleaning service</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Home services</span>
+            <span class="badge badge-highlight">Live</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>A solo cleaning business booking by text and phone, explaining prices one call at a time.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A website where customers choose the kind of clean and the size of their home, see an estimate, request a time and pay a deposit online. Customers get a private page to check their bookings, and the owner gets a dashboard of requests, schedule and payments.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Customers get a price idea and book without a phone call, and the owner sees every request, booking and deposit in one place.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="scene" data-name="the cleaning booking" aria-labelledby="cl-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="cl-cap">Pick, price, book</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ol class="flow">
+          <li data-beat="1" data-do="chip">Pick the clean</li>
+          <li data-beat="4" data-do="chip">See the estimate</li>
+          <li data-beat="6" data-do="chip">Choose a time</li>
+          <li data-beat="9" data-do="chip">The owner&rsquo;s dashboard</li>
+        </ol>
+        <div class="scene">
+          <div class="sc-panel">
+            <p class="mini-label">Book a clean</p>
+            <p class="cl-seg rv" data-beat="2"><span class="sc-btn" aria-hidden="true">Standard</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="3" data-do="add:is-pressed">Deep</span><span class="sc-btn" aria-hidden="true">Move-out</span></p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="3"><span>Bedrooms</span><strong class="sc-num" data-beat="3" data-do="count" data-from="1">3</strong></li>
+              <li class="sc-row rv" data-beat="3"><span>Bathrooms</span><strong class="sc-num" data-beat="3" data-do="count" data-from="1">2</strong></li>
+              <li class="sc-row sc-total rv" data-beat="5"><span>Estimate</span><span class="sc-price">from <strong data-beat="5" data-do="count">$180</strong></span></li>
+            </ul>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Choose a time</p>
+            <ul class="cl-slots rv" data-beat="7">
+              <li>Tue 9 AM</li><li class="is-picked" data-beat="7" data-do="add:is-picked">Thu 9 AM</li><li>Thu 1 PM</li><li>Fri 9 AM</li>
+            </ul>
+            <p class="sc-bar"><span>Deposit holds the time</span><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="8" data-do="add:is-pressed">Pay deposit</span></p>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Owner&rsquo;s dashboard</p>
+            <ul class="sc-rows">
+              <li class="sc-row cl-new is-marked rv" data-beat="10" data-do="add:is-marked"><span>Thu 9:00 &middot; Deep clean</span><span class="sc-done">Deposit paid</span></li>
+              <li class="sc-row"><span>Fri 1:00 &middot; Standard</span><span class="sc-price">Booked</span></li>
+              <li class="sc-row"><span>Mon 9:00 &middot; Move-out</span><span class="sc-price">Request</span></li>
+            </ul>
+            <p class="sc-status rv" data-beat="11">The customer can check the booking from their own page</p>
+          </div>
+        </div>
+        <p class="mini-note">Demo: made-up prices, times and bookings.</p>
       </figure>
     </div>
   </article>
@@ -322,6 +560,74 @@
 <section class="sb-section" id="food" aria-labelledby="food-h">
 <h2 class="section-label" id="food-h">Food</h2>
 <div class="projects">
+
+  <article class="project-card" id="deli">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-platform">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Neighborhood deli</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Food</span>
+            <span class="badge badge-highlight">Live</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>Orders only by phone or at the counter.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>An order-ahead app. Customers order and pay on their phone, the kitchen works the queue on a tablet, and the owner sees the day&rsquo;s sales, orders, customers and menu. It is connected to the shop&rsquo;s register system, so the menu, sold-out items and orders stay in step.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Live. Customers order without calling or waiting in line, and the kitchen sees each order as soon as it is paid.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="scene" data-name="how deli ordering works" aria-labelledby="deli-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="deli-cap">One order, three screens</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ol class="flow">
+          <li data-beat="1" data-do="chip">Order on a phone</li>
+          <li data-beat="6" data-do="chip">Pay ahead</li>
+          <li data-beat="8" data-do="chip">Kitchen tablet</li>
+          <li data-beat="13" data-do="chip">The owner&rsquo;s day</li>
+        </ol>
+        <div class="scene">
+          <div class="sc-panel">
+            <p class="mini-label">Customer&rsquo;s phone</p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="2"><span>Turkey club</span><span class="sc-price">$11.50</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="3" data-do="add:is-pressed">Add</span></li>
+              <li class="sc-row rv" data-beat="2"><span>Egg and cheese roll</span><span class="sc-price">$5.25</span><span class="sc-btn" aria-hidden="true">Add</span></li>
+              <li class="sc-row rv" data-beat="2"><span>Iced coffee</span><span class="sc-price">$3.75</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="4" data-wait="900" data-do="add:is-pressed">Add</span></li>
+            </ul>
+            <p class="sc-bar rv" data-beat="3"><span><strong data-beat="4" data-do="count" data-from="1">2</strong> items</span><strong data-beat="4" data-do="count" data-from="11.5">$15.25</strong><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="7" data-do="add:is-pressed">Pay $15.25</span></p>
+            <p class="sc-status rv" data-beat="12">Your order #042 is ready for pickup</p>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Kitchen tablet</p>
+            <div class="kt-ticket rv" data-beat="9">
+              <p class="dl-num">#042</p>
+              <p class="kt-items">Turkey club &middot; Iced coffee</p>
+              <ol class="sc-steps" aria-label="Order status">
+                <li class="is-lit" data-beat="9" data-do="add:is-lit">New</li>
+                <li class="is-lit" data-beat="10" data-wait="900" data-do="add:is-lit">Making</li>
+                <li class="is-lit" data-beat="11" data-wait="1100" data-do="add:is-lit">Ready</li>
+              </ol>
+            </div>
+            <p class="sc-done rv" data-beat="9">Sent to the register</p>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Owner &middot; today</p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="14"><span>Orders</span><strong class="sc-num" data-beat="14" data-do="count" data-from="36">37</strong></li>
+              <li class="sc-row rv" data-beat="14"><span>Sales</span><strong class="sc-num" data-beat="14" data-do="count" data-from="597.15">$612.40</strong></li>
+              <li class="sc-row rv" data-beat="14"><span>Top seller</span><span class="sc-price">Turkey club</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="mini-note">Demo: made-up menu, prices, order and totals.</p>
+      </figure>
+    </div>
+  </article>
 
   <article class="project-card" id="bakery">
     <div class="project-info">
@@ -386,62 +692,6 @@
     </div>
   </article>
 
-  <article class="project-card" id="deli">
-    <div class="project-info">
-      <div class="project-header">
-        <div class="project-mark mark-platform">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
-        </div>
-        <div>
-          <h3 class="project-name">Neighborhood deli</h3>
-          <div class="badges">
-            <span class="badge badge-platform">Food</span>
-            <span class="badge badge-private">In progress</span>
-          </div>
-        </div>
-      </div>
-      <dl class="case">
-        <div class="case-row"><dt>Before</dt><dd>Orders only by phone or at the counter.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>A customer ordering app, now running on a test version of the site before it goes live.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>Not live yet. When it launches, customers will be able to order without calling or waiting in line.</dd></div>
-      </dl>
-      <figure class="case-visual" data-player="scene" data-name="how deli ordering will work" aria-labelledby="deli-cap">
-        <div class="mini-head">
-          <figcaption class="case-visual-cap" id="deli-cap">How ordering will work</figcaption>
-          <button type="button" class="ctl play-ctl" hidden></button>
-        </div>
-        <ol class="flow">
-          <li data-beat="1" data-do="chip">Open the menu on a phone</li>
-          <li data-beat="3" data-do="chip">Pick items</li>
-          <li data-beat="6" data-do="chip">Place the order</li>
-          <li data-beat="9" data-do="chip">Pick it up</li>
-        </ol>
-        <div class="scene">
-          <div class="sc-panel">
-            <p class="mini-label">Menu</p>
-            <ul class="sc-rows">
-              <li class="sc-row rv" data-beat="2"><span>Turkey club</span><span class="sc-price">$11.50</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="4" data-do="add:is-pressed">Add</span></li>
-              <li class="sc-row rv" data-beat="2"><span>Egg and cheese roll</span><span class="sc-price">$5.25</span><span class="sc-btn" aria-hidden="true">Add</span></li>
-              <li class="sc-row rv" data-beat="2"><span>Iced coffee</span><span class="sc-price">$3.75</span><span class="sc-btn is-pressed" aria-hidden="true" data-beat="5" data-wait="900" data-do="add:is-pressed">Add</span></li>
-            </ul>
-            <p class="dl-cart rv" data-beat="4"><span><strong data-beat="5" data-do="count" data-from="1">2</strong> in cart</span><strong data-beat="5" data-do="count" data-from="11.5">$15.25</strong><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="7" data-do="add:is-pressed">Place order</span></p>
-          </div>
-          <div class="sc-panel rv" data-beat="8">
-            <p class="mini-label">Order sent to the deli</p>
-            <p class="dl-num">Order #042</p>
-            <ul class="sc-rows">
-              <li class="sc-row"><span>Turkey club</span><span class="sc-price">$11.50</span></li>
-              <li class="sc-row"><span>Iced coffee</span><span class="sc-price">$3.75</span></li>
-              <li class="sc-row sc-total"><span>Total</span><span class="sc-price">$15.25</span></li>
-            </ul>
-            <p class="sc-status rv" data-beat="10">Pickup at 12:15&nbsp;PM &middot; show this at the counter</p>
-          </div>
-        </div>
-        <p class="mini-note">Demo: made-up menu, prices and order. The real app is on a test site and not live yet.</p>
-      </figure>
-    </div>
-  </article>
-
   <article class="project-card" id="boards">
     <div class="project-info">
       <div class="project-header">
@@ -449,17 +699,17 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
         </div>
         <div>
-          <h3 class="project-name">Menu boards and price labels</h3>
+          <h3 class="project-name">Menu screens and e-ink price labels</h3>
           <div class="badges">
             <span class="badge badge-platform">Caf&eacute;s &middot; retail</span>
-            <span class="badge badge-private">Prototype</span>
+            <span class="badge badge-private">Almost done &middot; showcase</span>
           </div>
         </div>
       </div>
       <dl class="case">
         <div class="case-row"><dt>Before</dt><dd>A price change means updating the register, reprinting the menu and swapping the little shelf tags by hand.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>A prototype that reads prices and sold-out items from the register and updates the TV menu boards and the small electronic price labels in the case. It only shows what the register says; it never sets a price.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>Running on test data, not yet in a shop. The goal: change a price once, and every screen in the shop follows.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A system that reads prices and sold-out items from the shop&rsquo;s ordering app and updates the TV menu boards and the small electronic price labels in the case. It only shows what the register says; it never sets a price.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Almost done, shown here as a showcase on test data. Change a price once, and the menu screens and shelf labels follow.</dd></div>
       </dl>
       <figure class="case-visual" data-player="boards" data-name="the price change" aria-labelledby="boards-cap">
         <div class="mini-head">
@@ -491,7 +741,7 @@
             </div>
           </div>
         </div>
-        <p class="mini-note">Prototype on made-up items and prices.</p>
+        <p class="mini-note">Showcase on made-up items and prices.</p>
       </figure>
     </div>
   </article>
@@ -499,60 +749,231 @@
 </div>
 </section>
 
-<!-- ═══════ MARKETING & CUSTOMER MESSAGES ═══════ -->
-<section class="sb-section" id="messages" aria-labelledby="messages-h">
-<h2 class="section-label" id="messages-h">Marketing &amp; customer messages</h2>
+<!-- ═══════ OFFICES &amp; PROPERTY ═══════ -->
+<section class="sb-section" id="offices" aria-labelledby="offices-h">
+<h2 class="section-label" id="offices-h">Offices &amp; property</h2>
 <div class="projects">
 
-  <article class="project-card" id="reviews">
+  <article class="project-card" id="firm">
     <div class="project-info">
       <div class="project-header">
-        <div class="project-mark mark-app">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <div class="project-mark mark-infra">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
         </div>
         <div>
-          <h3 class="project-name">Review replies for our own shop</h3>
+          <h3 class="project-name">Building-services engineering firm</h3>
           <div class="badges">
-            <span class="badge badge-platform">Retail &middot; online</span>
+            <span class="badge badge-platform">Building services</span>
+            <span class="badge badge-highlight">Live &middot; ongoing</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>A fast-moving team that works by phone and conversation, with client details scattered across email, calendars, Microsoft Teams and chat threads.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>AI assistants with controlled access to the firm&rsquo;s email, calendar, files and Teams, plus a customer list and reporting &mdash; and one searchable record of every channel.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Anyone on the team can find what was said, sent or scheduled with a client in one place, instead of digging through four apps.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="search" data-name="the search example" aria-labelledby="srch-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="srch-cap">One search, every channel</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <p class="srch-box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg><span class="sr-only">Example search: </span><span data-typed>boiler inspection</span><span class="srch-caret" aria-hidden="true"></span></p>
+        <ul class="srch-hits">
+          <li class="srch-hit rv"><span class="srch-src">Email</span><span>Re: <mark>boiler inspection</mark> date</span><span class="srch-meta">Dana &middot; Mon</span></li>
+          <li class="srch-hit rv is-pressed" data-open><span class="srch-src">Calendar</span><span><mark>Boiler inspection</mark>, Thursday 10:00&nbsp;AM</span><span class="srch-meta">Invite</span></li>
+          <li class="srch-hit rv"><span class="srch-src">Teams</span><span>&ldquo;<mark>Inspector</mark> confirmed for Thursday&rdquo;</span><span class="srch-meta">Sam &middot; Tue</span></li>
+          <li class="srch-hit rv"><span class="srch-src">Files</span><span><mark>Inspection</mark> checklist (PDF)</span><span class="srch-meta">Shared folder</span></li>
+        </ul>
+        <p class="srch-peek rv"><strong>Thursday, 10:00&nbsp;AM</strong> &middot; Boiler room &middot; the inspector and the building super are invited</p>
+        <p class="mini-note">Example search with made-up entries.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="project-card" id="ops">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-infra">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Operations hub for a building-services firm</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Construction &middot; field service</span>
+            <span class="badge badge-private">Almost done &middot; showcase</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>Material requests, deliveries, stock, customers, staff and money tracked in separate spreadsheets, apps and email threads.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>One system that follows the work from a request in the field to delivery on site: logistics, inventory, customer records, staff and finance in one place, with each step approved and logged.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Almost done, shown here as a showcase. The aim: one place to see where every request, delivery and job stands.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="scene" data-name="the material request" aria-labelledby="ops-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="ops-cap">From the field to the job site</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ol class="flow">
+          <li data-beat="1" data-do="chip">The field asks</li>
+          <li data-beat="4" data-do="chip">The office approves</li>
+          <li data-beat="7" data-do="chip">Ordered and tracked</li>
+          <li data-beat="11" data-do="chip">Delivered to the job</li>
+        </ol>
+        <div class="scene">
+          <div class="sc-panel">
+            <p class="mini-label">Request from the field</p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="2"><span>Pipe hangers</span><span class="sc-price">&times; 24</span></li>
+              <li class="sc-row rv" data-beat="2"><span>2-inch valves</span><span class="sc-price">&times; 2</span></li>
+              <li class="sc-row rv" data-beat="2"><span>Need by</span><span class="sc-price">Thursday</span></li>
+            </ul>
+            <p class="sc-bar"><span>Job 118 &middot; mechanical room</span><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="3" data-do="add:is-pressed">Send</span></p>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Office</p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="5"><span>Pipe hangers</span><span class="sc-price">10 in stock &middot; order 14</span></li>
+              <li class="sc-row rv" data-beat="5"><span>2-inch valves</span><span class="sc-price">2 in stock</span></li>
+            </ul>
+            <p class="sc-bar"><span>Within budget</span><span class="sc-btn sc-btn-primary is-pressed" aria-hidden="true" data-beat="6" data-do="add:is-pressed">Approve</span></p>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Tracking</p>
+            <ol class="sc-steps sc-steps-col" aria-label="Request status">
+              <li class="is-lit" data-beat="7" data-do="add:is-lit">Approved</li>
+              <li class="is-lit" data-beat="8" data-do="add:is-lit">Ordered</li>
+              <li class="is-lit" data-beat="9" data-do="add:is-lit">Picked from stock</li>
+              <li class="is-lit" data-beat="10" data-do="add:is-lit">Out for delivery</li>
+              <li class="is-lit" data-beat="11" data-do="add:is-lit">Delivered</li>
+            </ol>
+            <p class="sc-status rv" data-beat="12">Delivered Thursday, 7:40 AM &middot; cost added to Job 118</p>
+          </div>
+        </div>
+        <p class="mini-note">Demo: made-up job, parts and times.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="project-card" id="rental">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-platform">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Rental management app</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Property</span>
+            <span class="badge badge-private">Almost finished</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>A small landlord keeping leases, rent, receipts and repair requests across texts, email and paper.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>One app for the landlord, assigned staff and renters: properties and units, leases signed on screen, rent paid online or recorded when it arrives as cash or a check, a running ledger, and repair requests tracked until they&rsquo;re fixed. Each person sees only what is theirs.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Almost finished, running as a private pilot on made-up records. Renters use it free, and the owner sees every unit, lease and payment in one place.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="scene" data-name="the rental walk-through" aria-labelledby="rh-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="rh-cap">A unit, start to finish</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ol class="flow">
+          <li data-beat="1" data-do="chip">Set up the unit</li>
+          <li data-beat="4" data-do="chip">Renter signs</li>
+          <li data-beat="7" data-do="chip">Rent paid online</li>
+          <li data-beat="10" data-do="chip">Repair tracked to done</li>
+        </ol>
+        <div class="scene">
+          <div class="sc-panel">
+            <p class="mini-label">Unit 2B &middot; two bedrooms</p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="2"><span>Rent</span><span class="sc-price">$1,450 a month</span></li>
+              <li class="sc-row rv" data-beat="2"><span>Starts</span><span class="sc-price">January 1</span></li>
+              <li class="sc-row rv" data-beat="3"><span>Includes</span><span class="sc-price">Trash, one driveway spot</span></li>
+            </ul>
+            <div class="rh-sign rv" data-beat="5">
+              <svg class="rh-ink" viewBox="0 0 200 48" aria-hidden="true"><path d="M8 30 C 18 12, 30 10, 32 26 S 42 40, 52 20 L 60 34 S 74 12, 86 26 S 100 38, 112 18 S 130 30, 142 24 S 170 14, 192 26"/></svg>
+              <span class="sc-done">Lease signed &middot; copy saved</span>
+            </div>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Ledger</p>
+            <ul class="sc-rows">
+              <li class="sc-row rv" data-beat="6"><span>January rent</span><span class="sc-price">$1,450.00</span></li>
+              <li class="sc-row rv" data-beat="8"><span>Paid online</span><span class="sc-done">Jan 1</span></li>
+              <li class="sc-row sc-total rv" data-beat="9"><span>Balance</span><span class="sc-price"><strong data-beat="9" data-do="count" data-from="1450">$0.00</strong></span></li>
+            </ul>
+          </div>
+          <div class="sc-panel">
+            <p class="mini-label">Repair request</p>
+            <p class="rh-req rv" data-beat="11">&ldquo;The kitchen sink is leaking.&rdquo;</p>
+            <ol class="sc-steps" aria-label="Repair status">
+              <li class="is-lit" data-beat="11" data-do="add:is-lit">Sent</li>
+              <li class="is-lit" data-beat="12" data-do="add:is-lit">Assigned</li>
+              <li class="is-lit" data-beat="13" data-wait="1000" data-do="add:is-lit">Fixed</li>
+            </ol>
+            <p class="sc-status rv" data-beat="13">The renter sees each step</p>
+          </div>
+        </div>
+        <p class="mini-note">Demo: made-up unit, renter, amounts and request.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="project-card" id="inbox">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-orchestration">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.34 3-3 3s-3-1.34-3-3H5V5h14v10z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Inbox clean-up and a morning report</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Any small business</span>
             <span class="badge badge-highlight">Live</span>
           </div>
         </div>
       </div>
       <dl class="case">
-        <div class="case-row"><dt>Before</dt><dd>Customer reviews answered by hand when there was time, or not at all.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>An hourly check for new reviews. Five-star reviews get a thank-you in the owner&rsquo;s own voice. Anything that needs judgment gets a suggested reply sent to the owner, and nothing is posted until the owner says go.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>Happy customers hear back within the hour, and nothing risky goes out alone. In its first eight days it sent six replies: three on its own and three after the owner&rsquo;s OK.</dd></div>
+        <div class="case-row"><dt>Before</dt><dd>An inbox full of receipts, shipping notices and promotions, with the few emails that matter buried in between.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A morning clean-up that files old, low-value mail into labelled folders and blocks known scams, then sends one short report of what needs the owner. Starred mail and new unread mail stay put, and a weekly check makes sure the filters aren&rsquo;t hiding anything important.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>The day starts with a short list instead of a full inbox. Nothing is deleted: anything filed can be put back.</dd></div>
       </dl>
-      <figure class="case-visual" data-player="reviews" data-name="the review replies" aria-labelledby="reviews-cap">
+      <figure class="case-visual" data-player="inbox" data-name="the morning clean-up" aria-labelledby="inbox-cap">
         <div class="mini-head">
-          <figcaption class="case-visual-cap" id="reviews-cap">Happy reviews thanked, the rest wait for you</figcaption>
+          <figcaption class="case-visual-cap" id="inbox-cap">Eight emails, sorted before you sit down</figcaption>
           <button type="button" class="ctl play-ctl" hidden></button>
         </div>
-        <ol class="review-list">
-          <li class="review rv">
-            <p class="review-head"><span class="review-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Sam R.</p>
-            <p class="review-text">&ldquo;Fast shipping and packed perfectly. Will buy again!&rdquo;</p>
-            <p class="review-reply rv">Thanks so much, Sam! Glad it got to you safe. See you at the next show.</p>
-            <p class="review-status review-status-ok rv">Posted on its own</p>
-          </li>
-          <li class="review rv">
-            <p class="review-head"><span class="review-stars" role="img" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> Priya K.</p>
-            <p class="review-text">&ldquo;Great card, but the box was a little dented.&rdquo;</p>
-            <p class="review-reply rv">Thank you, Priya, and sorry about the box. We&rsquo;ve switched to sturdier mailers.</p>
-            <p class="review-status review-status-ok rv" data-wait="Waiting for the owner: suggested reply above">Posted after the owner&rsquo;s OK</p>
-            <span class="review-approve is-pressed rv" aria-hidden="true">Approved</span>
-          </li>
-          <li class="review review-hold rv">
-            <p class="review-head"><span class="review-stars" role="img" aria-label="2 out of 5 stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> Alex M.</p>
-            <p class="review-text">&ldquo;Card arrived bent. Not happy.&rdquo;</p>
-            <p class="review-reply review-draft rv">Suggested: Sorry it arrived like that. I&rsquo;ve messaged you to arrange a replacement or a refund.</p>
-            <p class="review-status rv">Waiting for the owner. Nothing is posted.</p>
-          </li>
-        </ol>
-        <p class="mini-note">Demo: made-up customers and reviews. Nothing is posted.</p>
+        <ul class="ib-list">
+          <li class="ib-row" data-bin="you"><span class="ib-from">Sample Supply Co.</span><span class="ib-subj">Invoice 1042 is due Friday</span><span class="ib-tag ib-tag-you rv">Needs you</span></li>
+          <li class="ib-row is-filed" data-bin="cleared"><span class="ib-from">Weekly Deals</span><span class="ib-subj">48 hours only: 20% off everything</span><span class="ib-tag rv">Promotions</span></li>
+          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Parcel tracking</span><span class="ib-subj">Your package was delivered</span><span class="ib-tag rv">Orders</span></li>
+          <li class="ib-row" data-bin="you"><span class="ib-from">Jordan (customer)</span><span class="ib-subj">Can I move my pickup to 3 PM?</span><span class="ib-tag ib-tag-you rv">Needs you</span></li>
+          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Marketplace</span><span class="ib-subj">You made a sale: blue ceramic mug</span><span class="ib-tag rv">Orders</span></li>
+          <li class="ib-row is-filed" data-bin="cleared"><span class="ib-from">Prize Department</span><span class="ib-subj">You&rsquo;ve won a gift card! Claim now</span><span class="ib-tag ib-tag-scam rv">Scam, blocked</span></li>
+          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Label service</span><span class="ib-subj">Receipt for 3 shipping labels</span><span class="ib-tag rv">Orders</span></li>
+          <li class="ib-row is-filed" data-bin="cleared"><span class="ib-from">Webinar invite</span><span class="ib-subj">7 tips to grow your business</span><span class="ib-tag rv">Promotions</span></li>
+        </ul>
+        <div class="ib-report rv">
+          <p class="mini-label">Morning report</p>
+          <p><strong data-count="you">2</strong> need you: an invoice due Friday and a pickup change.</p>
+          <p><strong data-count="orders">3</strong> order and shipping emails filed. <strong data-count="cleared">3</strong> promotions and scams cleared.</p>
+        </div>
+        <p class="mini-note">Demo: made-up senders and emails. Nothing is deleted.</p>
       </figure>
     </div>
   </article>
+
+</div>
+</section>
+
+<!-- ═══════ MARKETING &amp; CUSTOMER MESSAGES ═══════ -->
+<section class="sb-section" id="messages" aria-labelledby="messages-h">
+<h2 class="section-label" id="messages-h">Marketing &amp; customer messages</h2>
+<div class="projects">
 
   <article class="project-card" id="social">
     <div class="project-info">
@@ -736,58 +1157,6 @@
           </ol>
         </figure>
       </div>
-    </div>
-  </article>
-
-</div>
-</section>
-
-<!-- ═══════ OFFICE & ADMIN ═══════ -->
-<section class="sb-section" id="office" aria-labelledby="office-h">
-<h2 class="section-label" id="office-h">Office &amp; admin</h2>
-<div class="projects">
-
-  <article class="project-card" id="inbox">
-    <div class="project-info">
-      <div class="project-header">
-        <div class="project-mark mark-orchestration">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.34 3-3 3s-3-1.34-3-3H5V5h14v10z"/></svg>
-        </div>
-        <div>
-          <h3 class="project-name">Inbox clean-up and a morning report</h3>
-          <div class="badges">
-            <span class="badge badge-platform">Any small business</span>
-            <span class="badge badge-highlight">Live</span>
-          </div>
-        </div>
-      </div>
-      <dl class="case">
-        <div class="case-row"><dt>Before</dt><dd>An inbox full of receipts, shipping notices and promotions, with the few emails that matter buried in between.</dd></div>
-        <div class="case-row"><dt>What we built</dt><dd>A morning clean-up that files old, low-value mail into labelled folders and blocks known scams, then sends one short report of what needs the owner. Starred mail and new unread mail stay put, and a weekly check makes sure the filters aren&rsquo;t hiding anything important.</dd></div>
-        <div class="case-row"><dt>What changed</dt><dd>The day starts with a short list instead of a full inbox. Nothing is deleted: anything filed can be put back.</dd></div>
-      </dl>
-      <figure class="case-visual" data-player="inbox" data-name="the morning clean-up" aria-labelledby="inbox-cap">
-        <div class="mini-head">
-          <figcaption class="case-visual-cap" id="inbox-cap">Eight emails, sorted before you sit down</figcaption>
-          <button type="button" class="ctl play-ctl" hidden></button>
-        </div>
-        <ul class="ib-list">
-          <li class="ib-row" data-bin="you"><span class="ib-from">Sample Supply Co.</span><span class="ib-subj">Invoice 1042 is due Friday</span><span class="ib-tag ib-tag-you rv">Needs you</span></li>
-          <li class="ib-row is-filed" data-bin="cleared"><span class="ib-from">Weekly Deals</span><span class="ib-subj">48 hours only: 20% off everything</span><span class="ib-tag rv">Promotions</span></li>
-          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Parcel tracking</span><span class="ib-subj">Your package was delivered</span><span class="ib-tag rv">Orders</span></li>
-          <li class="ib-row" data-bin="you"><span class="ib-from">Jordan (customer)</span><span class="ib-subj">Can I move my pickup to 3 PM?</span><span class="ib-tag ib-tag-you rv">Needs you</span></li>
-          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Marketplace</span><span class="ib-subj">You made a sale: blue ceramic mug</span><span class="ib-tag rv">Orders</span></li>
-          <li class="ib-row is-filed" data-bin="cleared"><span class="ib-from">Prize Department</span><span class="ib-subj">You&rsquo;ve won a gift card! Claim now</span><span class="ib-tag ib-tag-scam rv">Scam, blocked</span></li>
-          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Label service</span><span class="ib-subj">Receipt for 3 shipping labels</span><span class="ib-tag rv">Orders</span></li>
-          <li class="ib-row is-filed" data-bin="cleared"><span class="ib-from">Webinar invite</span><span class="ib-subj">7 tips to grow your business</span><span class="ib-tag rv">Promotions</span></li>
-        </ul>
-        <div class="ib-report rv">
-          <p class="mini-label">Morning report</p>
-          <p><strong data-count="you">2</strong> need you: an invoice due Friday and a pickup change.</p>
-          <p><strong data-count="orders">3</strong> order and shipping emails filed. <strong data-count="cleared">3</strong> promotions and scams cleared.</p>
-        </div>
-        <p class="mini-note">Demo: made-up senders and emails. Nothing is deleted.</p>
-      </figure>
     </div>
   </article>
 

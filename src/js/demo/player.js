@@ -31,6 +31,8 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
 
   const setState = (s) => {
     root.dataset.state = s;
+    // Lets a wrapper (chapter tabs) move on when this demo finishes.
+    if (s === 'ended') root.dispatchEvent(new CustomEvent('player:ended', { bubbles: true }));
     if (!button) return;
     const verb = s === 'playing' ? 'Pause' : s === 'ended' ? 'Replay' : 'Play';
     // Static icon markup only; the visible verb and the demo name go in as text.
@@ -108,6 +110,16 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
     },
   };
 
+  // A demo inside a hidden chapter panel must not start just because its
+  // (invisible) box is on screen; the chapter tabs call wake() when it shows.
+  let onScreen = false;
+  ctl.wake = () => {
+    if (!onScreen || root.closest('[hidden]')) return;
+    if (state() === 'ready' && autoplay) ctl.play();
+    else if (state() === 'paused' && !userPaused) ctl.play();
+  };
+  ctl.sleep = () => ctl.pause(false);
+
   players.set(root, ctl);
   if (reducedMotion()) {
     // Markup already shows the end state; no controls, no timers.
@@ -133,12 +145,9 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
 
   new IntersectionObserver(
     ([entry]) => {
-      if (entry.isIntersecting) {
-        if (state() === 'ready' && autoplay) ctl.play();
-        else if (state() === 'paused' && !userPaused) ctl.play();
-      } else if (state() === 'playing') {
-        ctl.pause(false);
-      }
+      onScreen = entry.isIntersecting;
+      if (onScreen) ctl.wake();
+      else ctl.sleep();
     },
     { threshold },
   ).observe(root);

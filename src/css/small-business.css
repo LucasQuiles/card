@@ -780,6 +780,7 @@
 
 .sc-done {
   font-size: 0.75rem;
+  white-space: nowrap;
   color: var(--text-secondary);
 }
 
@@ -818,6 +819,85 @@
   border-style: dashed;
   border-color: var(--demo-accent-border);
   background: var(--demo-accent-bg);
+}
+
+/* Bottom bar of a mock screen: a summary on the left, the button to tap on
+   the right (cart → Pay, form → Send, request → Approve). */
+.sc-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  margin-top: var(--space-2_5);
+  padding-top: var(--space-2_5);
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.sc-bar strong,
+.sc-num {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.sc-bar .sc-btn { margin-left: auto; }
+
+/* A row the demo points at (the new booking, the item just added). */
+.sc-row.is-marked {
+  background: var(--tint-08);
+  box-shadow: var(--ring-active);
+}
+
+/* Status steps: New → Making → Ready, Sent → Assigned → Fixed. Each lights
+   when the demo adds .is-lit; the one that just lit gives a small pop. */
+.sc-steps {
+  list-style: none;
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-2_5);
+  font-size: 0.6875rem;
+}
+
+.sc-steps li {
+  flex: 1;
+  padding: var(--space-1) var(--space-1_5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  text-align: center;
+  color: var(--text-tertiary);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.sc-steps li.is-lit {
+  border-color: var(--text-primary);
+  background: var(--tint-10);
+  color: var(--text-primary);
+}
+
+:is([data-state='playing'], [data-state='paused']) .sc-steps li.is-lit { animation: sc-tap 0.55s var(--ease-entrance); }
+
+.sc-steps-col { flex-direction: column; }
+.sc-steps-col li { text-align: left; }
+
+/* What comes next, not done yet. */
+.sc-status-open {
+  border: 1px dashed var(--border-hover);
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+/* A small uppercase tag at the end of a row. */
+.ms-tag,
+.sp-pick {
+  padding: 0 var(--space-1_5);
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-row);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-primary);
 }
 
 /* Scene: the illustrated panels under a demo's step rail. */
@@ -921,26 +1001,7 @@
   50% { opacity: 0.45; }
 }
 
-/* ─── Deli: menu → cart → order ticket ─── */
-.dl-cart {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2_5);
-  margin-top: var(--space-2_5);
-  padding-top: var(--space-2_5);
-  border-top: 1px solid var(--border);
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-}
-
-.dl-cart strong {
-  font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-
-.dl-cart .sc-btn { margin-left: auto; }
-
+/* ─── Deli: the order number on the ticket ─── */
 .dl-num {
   margin-bottom: var(--space-1_5);
   font-size: 1.125rem;
@@ -1268,8 +1329,8 @@
   color: var(--text-primary);
 }
 
-/* ─── Contractor: Quote → Sign → Contract tabs ─── */
-.ct-tabs {
+/* ─── Tabs: the contractor's Quote → Sign → Contract, and chapter cards ─── */
+.tabs {
   display: flex;
   gap: var(--space-1);
   margin-bottom: var(--space-3);
@@ -1279,9 +1340,9 @@
   background: var(--bg);
 }
 
-.ct-tabs[hidden] { display: none; }
+.tabs[hidden] { display: none; }
 
-.ct-tabs [role='tab'] {
+.tabs [role='tab'] {
   flex: 1;
   padding: var(--space-2);
   border: 0;
@@ -1295,9 +1356,9 @@
   transition: background 0.25s ease, color 0.25s ease;
 }
 
-.ct-tabs [role='tab']:hover { color: var(--text-primary); }
+.tabs [role='tab']:hover { color: var(--text-primary); }
 
-.ct-tabs [aria-selected='true'] {
+.tabs [aria-selected='true'] {
   background: var(--tint-12);
   color: var(--text-primary);
 }
@@ -1305,16 +1366,37 @@
 .ct-panel { min-height: 11rem; }
 
 /* Applied as a panel is revealed, so each tab change slides in once. */
-.ct-panel:not([hidden]) { animation: panel-in 0.4s var(--ease-entrance); }
+.tab-panel:not([hidden]) { animation: panel-in 0.4s var(--ease-entrance); }
 
-.ct-panel + .ct-panel:not([hidden]) { margin-top: var(--space-3); }
+.tab-panel + .tab-panel:not([hidden]) { margin-top: var(--space-3); }
 
 /* With tabs on, the panels share one grid cell: the stage is always as tall
    as the tallest panel, so switching tabs never moves the page. Hidden
    panels keep their space but stay invisible (and out of the a11y tree). */
-.ct-tabs:not([hidden]) + .ct-stage { display: grid; }
-.ct-tabs:not([hidden]) + .ct-stage > .ct-panel { grid-area: 1 / 1; margin-top: 0; }
-.ct-tabs:not([hidden]) + .ct-stage > .ct-panel[hidden] { display: block; visibility: hidden; }
+.tabs:not([hidden]) + .tab-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tabs:not([hidden]) + .tab-stage > .tab-panel { grid-area: 1 / 1; margin-top: 0; }
+.tabs:not([hidden]) + .tab-stage > .tab-panel[hidden] { display: block; visibility: hidden; }
+
+/* Chapter cards: more tabs than fit on a phone, so the strip scrolls
+   sideways instead of squeezing the labels. */
+.chap-tabs {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chap-tabs::-webkit-scrollbar { display: none; }
+
+.chap-tabs [role='tab'] {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+
+/* Without JS every chapter shows; keep them apart. */
+.chapters:not(.is-tabbed) .tab-panel + .tab-panel { margin-top: var(--space-4); }
 
 @keyframes panel-in {
   from { opacity: 0; transform: translateX(var(--space-2)); }
@@ -1695,7 +1777,8 @@
   visibility: hidden;
 }
 
-:is([data-state='ready'], [data-state='playing'], [data-state='paused']) .chat-typing { display: flex; }
+/* The typing row keeps its slot after the chat ends, so the card does not shrink. */
+:is([data-state='ready'], [data-state='playing'], [data-state='paused'], [data-state='ended']) .chat-typing { display: flex; }
 .chat-typing.is-on { visibility: visible; }
 
 .chat-typing span {
@@ -1958,6 +2041,222 @@
   border-color: var(--tint-45);
 }
 
+/* ─── Card selling: buyer messages and the shipping run ─── */
+.ms-rows .sc-row { align-items: baseline; }
+.ms-seen .ms-text { color: var(--text-tertiary); }
+
+.ms-tag-seen {
+  border-color: var(--border-hover);
+  color: var(--text-tertiary);
+}
+
+.sp-labels {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1_5);
+}
+
+.sp-label {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-1_5);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  font-size: 0.625rem;
+  color: var(--text-secondary);
+}
+
+/* Address lines and a barcode, drawn. */
+.sp-lines {
+  height: var(--space-4);
+  background: repeating-linear-gradient(to bottom, var(--tint-12) 0 0.125rem, transparent 0.125rem 0.375rem);
+}
+
+.sp-code {
+  height: var(--space-3);
+  background: repeating-linear-gradient(90deg, var(--text-primary) 0 0.0625rem, transparent 0.0625rem 0.1875rem, var(--text-primary) 0.1875rem 0.3125rem, transparent 0.3125rem 0.4375rem);
+}
+
+.sp-done { margin-top: var(--space-3); }
+
+/* ─── Collectors' app: shelf, feed, market ─── */
+.tk-shelf {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1_5);
+}
+
+.tk-shelf li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--text-secondary);
+  transition:
+    opacity 0.45s var(--ease-entrance),
+    transform 0.45s var(--ease-entrance),
+    visibility 0.45s;
+}
+
+.tk-shelf li.tk-new {
+  border-color: var(--text-primary);
+  box-shadow: var(--ring-active);
+  color: var(--text-primary);
+}
+
+/* A plush, roughly: a round body with two ears. */
+.tk-i {
+  position: relative;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: 50% 50% 45% 45%;
+  background: var(--tk-c);
+}
+
+.tk-i::before,
+.tk-i::after {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  width: var(--space-2_5);
+  height: var(--space-2_5);
+  border-radius: 50%;
+  background: var(--tk-c);
+}
+
+.tk-i::before { left: 0; }
+.tk-i::after { right: 0; }
+.tk-i-1 { --tk-c: var(--sample-brand-2); }
+.tk-i-2 { --tk-c: var(--sample-brand-1); }
+.tk-i-3 { --tk-c: var(--sample-brand-4); }
+.tk-i-4 { --tk-c: var(--sample-brand-2); }
+.tk-i-5 { --tk-c: var(--sample-brand-3); }
+.tk-i-6 { --tk-c: var(--tint-70); }
+
+.tk-post {
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.tk-post strong {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.tk-likes { font-variant-numeric: tabular-nums; }
+
+.tk-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* ─── Tree care: the estimate form ─── */
+.fm-rows .sc-row > :first-child { margin-right: 0; }
+
+.fm-k {
+  min-width: var(--space-12);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.fm-photos {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.fm-photos i {
+  width: var(--space-6);
+  height: var(--space-5);
+  border-radius: var(--radius-xs);
+  background: linear-gradient(160deg, var(--sample-brand-4), var(--sample-brand-5));
+}
+
+/* ─── Cleaning: the kind of clean, the time slots ─── */
+.cl-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.cl-slots {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1_5);
+  font-size: 0.75rem;
+}
+
+.cl-slots li {
+  padding: var(--space-1_5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  text-align: center;
+  color: var(--text-secondary);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.cl-slots li.is-picked {
+  border-color: var(--text-primary);
+  background: var(--tint-12);
+  box-shadow: var(--ring-active);
+  color: var(--text-primary);
+}
+
+/* ─── Deli: the kitchen ticket ─── */
+.kt-ticket {
+  padding: var(--space-2_5);
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-row);
+}
+
+.kt-items {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.kt-ticket + .sc-done { margin-top: var(--space-2_5); }
+
+/* ─── Rentals: the signed lease, the repair request ─── */
+.rh-sign {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2_5);
+  padding-top: var(--space-2_5);
+  border-top: 1px solid var(--border);
+}
+
+.rh-ink {
+  width: 100%;
+  max-width: 10rem;
+  height: var(--space-8);
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rh-req {
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--text-primary);
+}
+
 /* ─── Responsive ─── */
 @media (max-width: 860px) {
   .sb-hero-grid {
@@ -2045,9 +2344,32 @@
   }
 
   .srch-hit > :nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+
+  /* Chapters keep their own height on phones: one tall chapter would
+     otherwise leave a screen of empty space under the short ones. */
+  .chapters .tabs:not([hidden]) + .tab-stage > .tab-panel[hidden] { display: none; }
+
+  /* The shipping choice drops under its order when the row is full. */
+  .sp-orders .sc-row { flex-wrap: wrap; }
 }
 
 @media (max-width: 480px) {
+  /* Phones: cards reach the page gutter, so their text lines up with the
+     headings and the demos get the width back. */
+  .sb-section .projects {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .case-visual { padding: var(--space-3); }
+
+  /* A chapter's demo sits flat in the card: the tabs already frame it. */
+  .chapters .case-visual {
+    padding: var(--space-2) 0 0;
+    border: 0;
+    background: none;
+  }
+
   /* Sender and folder share the top line; the subject gets the full width. */
   .ib-row {
     grid-template-columns: 1fr auto;
@@ -2064,7 +2386,7 @@
   .tour-btns { flex-wrap: wrap; }
 
   /* Contractor tabs stay on one line on the narrowest phones. */
-  .ct-tabs [role='tab'] {
+  .tabs [role='tab'] {
     padding: var(--space-2) var(--space-1);
     font-size: 0.75rem;
     white-space: nowrap;

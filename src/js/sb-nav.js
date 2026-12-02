@@ -44,12 +44,22 @@ export function initNav() {
 }
 
 const TOUR = [
-  ['shop-game', 'Local game and book shop. These checks now run on the shop’s own computer, all day.'],
-  ['shop-own', 'Our own card shop. Every listing is checked daily; big price swings wait for a person.'],
-  ['contractor', 'Contractor. Quote, two signatures and the signed contract, all on a phone. Click the steps to look closer.'],
+  ['tcg', 'Card selling, start to finish. Five chapters play in turn: the schedule, pricing, messages, reviews and shipping. Tap a chapter to jump to it.'],
+  ['trinkets', 'A collectors’ app: shelf, feed and market. Almost done, shown as a showcase.'],
+  ['contractor', 'Contractor. Quote, two signatures and the signed contract, all on a phone. Tap the steps to look closer.'],
+  ['tree', 'Tree-care company. The live site turns a search into a clear estimate request, photos included.'],
+  ['cleaning', 'Cleaning service. Customers pick the clean, see an estimate, choose a time and pay a deposit.'],
+  ['deli', 'Deli. One order goes from the customer’s phone to the kitchen tablet to the owner’s numbers.'],
+  ['bakery', 'Bakery. The brand, the cottage-food law research, and the order page still being built.'],
+  ['boards', 'Menu screens and shelf labels. Change a price once and every screen follows.'],
   ['firm', 'Engineering firm. One search finds a client’s emails, meetings, chats and files.'],
+  ['ops', 'Operations hub. A request from the field is approved, ordered, tracked and delivered in one place.'],
+  ['rental', 'Rentals. One unit from lease to rent to a repair, and the renter sees each step.'],
+  ['inbox', 'Inbox. Eight emails sorted before the owner sits down, then one short report.'],
+  ['social', 'Social accounts. A week of posts, three networks, one daily digest.'],
+  ['coach', 'Coach. A demo website built during one conversation.'],
   ['whatsapp', 'WhatsApp assistant. It answers and books on its own, and asks the owner before anything risky.'],
-  ['demos', 'Your turn. Both demos run on made-up data, right in your browser.'],
+  ['demos', 'Your turn. These demos run on made-up data, right in your browser.'],
 ];
 
 export function initTour() {
@@ -76,11 +86,16 @@ export function initTour() {
     text.textContent = words;
     prev.disabled = k === 0;
     next.textContent = k === TOUR.length - 1 ? 'Finish' : 'Next';
-    const demo = target.querySelector('[data-player]');
+    // A chapter card starts again from its first chapter; any other card
+    // replays its demo once it has scrolled into view.
+    const chapters = target.querySelector('[data-chapters]');
+    const demo = chapters || target.querySelector('[data-player]');
     (demo || target).scrollIntoView({ block: demo ? 'center' : 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
     clearTimeout(replayTimer);
+    if (reducedMotion()) return;
     const ctl = players.get(demo);
-    if (ctl && !reducedMotion()) replayTimer = setTimeout(() => ctl.replay(), 700);
+    if (chapters?.restart) replayTimer = setTimeout(chapters.restart, 700);
+    else if (ctl) replayTimer = setTimeout(() => ctl.replay(), 700);
   };
 
   const end = () => {
