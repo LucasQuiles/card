@@ -211,7 +211,45 @@ function chat(root) {
   });
 }
 
-const KINDS = { feed, day, loop, contract, search, steps: stepsList, chat };
+/* Review replies: a 5-star review is thanked on its own; a 4-star one waits
+   with a suggested reply until the owner approves it; a 2-star one stays held.
+   The markup holds the finished state, so the waiting text and the Approve
+   label are swapped in by reset() and swapped back by the steps. */
+function reviews(root) {
+  const [r1, r2, r3] = root.querySelectorAll('.review');
+  const part = (r, sel) => r.querySelector(sel);
+  const status2 = part(r2, '.review-status');
+  const approve = part(r2, '.review-approve');
+  const done = { status: status2.textContent, approve: approve.textContent };
+  const reveal = (r) => [[0, () => on(r)], [700, () => on(part(r, '.review-reply'))], [350, () => on(part(r, '.review-status'))]];
+  const steps = [
+    [400, () => {}], ...reveal(r1),
+    [1300, () => {}], ...reveal(r2),
+    [500, () => on(approve)],
+    [1100, () => {
+      approve.textContent = done.approve;
+      approve.classList.add('is-pressed');
+      part(r2, '.review-reply').classList.remove('review-draft');
+      status2.textContent = done.status;
+      status2.classList.add('review-status-ok');
+    }],
+    [1300, () => {}], ...reveal(r3),
+  ];
+  createPlayer(root, {
+    steps,
+    threshold: 0.3,
+    reset() {
+      root.querySelectorAll('.rv').forEach(off);
+      approve.textContent = 'Approve';
+      approve.classList.remove('is-pressed');
+      part(r2, '.review-reply').classList.add('review-draft');
+      status2.textContent = status2.dataset.wait;
+      status2.classList.remove('review-status-ok');
+    },
+  });
+}
+
+const KINDS = { feed, day, loop, contract, search, steps: stepsList, chat, reviews };
 
 export function initDemos() {
   document.querySelectorAll('[data-player]').forEach((root) => KINDS[root.dataset.player]?.(root));

@@ -567,6 +567,79 @@
   color: var(--text-primary);
 }
 
+/* ─── Review replies: thanked on its own / waits for the owner ─── */
+.review-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.review {
+  position: relative;
+  padding: var(--space-2_5) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.review-hold { border-color: var(--demo-accent-border); }
+
+.review-head {
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.review-stars {
+  margin-right: var(--space-1);
+  letter-spacing: 0.08em;
+  color: var(--demo-accent);
+}
+
+.review-text { color: var(--text-secondary); }
+
+.review-reply {
+  margin-top: var(--space-2);
+  padding: var(--space-1_5) var(--space-2_5);
+  border-left: 2px solid var(--border-hover);
+  background: var(--tint-05);
+  color: var(--text-primary);
+}
+
+.review-reply.review-draft {
+  border-left-color: var(--demo-accent);
+  background: var(--demo-accent-bg);
+  font-style: italic;
+}
+
+.review-status {
+  margin-top: var(--space-1_5);
+  font-size: 0.6875rem;
+  color: var(--demo-accent);
+}
+
+.review-status-ok { color: var(--text-secondary); }
+
+/* The owner's Approve tap: decoration only (aria-hidden), the status line
+   carries the meaning. */
+.review-approve {
+  position: absolute;
+  top: var(--space-2_5);
+  right: var(--space-3);
+  padding: var(--space-0_5) var(--space-2_5);
+  border: 1px solid var(--demo-accent-border);
+  border-radius: var(--radius-row);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-medium);
+  color: var(--demo-accent);
+}
+
+.review-approve.is-pressed {
+  border-color: var(--border-hover);
+  background: var(--tint-08);
+  color: var(--text-secondary);
+}
+
 /* ─── Contractor: Quote → Sign → Contract tabs ─── */
 .ct-tabs {
   display: flex;
