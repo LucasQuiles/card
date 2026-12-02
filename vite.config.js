@@ -43,6 +43,7 @@ export default defineConfig({
         portfolio: resolve(__dirname, 'src/portfolio.html'),
         smallBusiness: resolve(__dirname, 'src/small-business.html'),
         formsDemo: resolve(__dirname, 'src/forms-demo.html'),
+        pricingDemo: resolve(__dirname, 'src/pricing-demo.html'),
       },
     },
   },

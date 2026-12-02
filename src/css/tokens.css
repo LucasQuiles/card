@@ -26,6 +26,7 @@
   --fw-semibold: 600;
   --fw-bold: 700;
   --font-sans: 'Inter', -apple-system, blinkmacsystemfont, sans-serif;
+  --font-mono: ui-monospace, sfmono-regular, menlo, monospace;   /* pricing demo report text */
 
   /* Spacing (4px base, rem) */
   --space-1: 0.25rem;

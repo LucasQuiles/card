@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Card-shop pricing demo — Quiles Studio</title>
+<meta name="description" content="A read-only daily pricing dashboard for a trading-card shop, on a made-up catalogue with an illustrative pricing rule. Nothing is sent.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+
+<aside class="demo-banner demo-banner-sticky" aria-label="Demo notice"><strong>Demo &mdash; nothing is sent</strong> Made-up cards, prices and market data. Read-only; nothing here touches a real store.</aside>
+
+<header class="page-header">
+  <a href="./small-business.html" class="back-link">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/>
+    </svg>
+    Small business work
+  </a>
+  <h1 class="page-title">Card-shop pricing</h1>
+  <p class="page-subtitle">What a shop owner sees each morning: every listing checked against the market, suggested price changes, and big swings held back for a person to decide.</p>
+</header>
+
+<main class="demo-main">
+
+<section class="demo-panel" aria-labelledby="summary-title">
+  <h2 class="demo-title" id="summary-title">Today&rsquo;s summary</h2>
+  <p class="demo-lede">Catalogue: &ldquo;Synthetic Demo: Prism Vault&rdquo; &mdash; 9 made-up listings across 7 made-up cards.</p>
+  <ul class="demo-tiles" data-tiles></ul>
+  <pre class="demo-report" data-report aria-label="Daily report text"></pre>
+</section>
+
+<section class="demo-panel" aria-labelledby="rule-title">
+  <p class="demo-banner"><strong>Illustrative demo</strong> This rule is a simple stand-in for the demo. A real shop&rsquo;s pricing rules are its own and stay private.</p>
+  <h2 class="demo-title" id="rule-title">The rule used here</h2>
+  <ol class="demo-rule">
+    <li>Aim for 3% under the market price, rounded to the nearest 5&cent;.</li>
+    <li>If the change is under 2%, leave the price alone.</li>
+    <li>If the change is over 20% either way, don&rsquo;t change it &mdash; flag it for a person to review.</li>
+    <li>Skip anything that&rsquo;s out of stock.</li>
+  </ol>
+</section>
+
+<section class="demo-panel" aria-labelledby="listings-title">
+  <h2 class="demo-title" id="listings-title">Listings</h2>
+  <div class="demo-table-wrap" role="region" aria-labelledby="listings-caption" tabindex="0">
+    <table class="demo-table">
+      <caption id="listings-caption">Made-up listings with suggested prices. &ldquo;Market&rdquo; is fake reference data.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Card</th>
+          <th scope="col">Printing</th>
+          <th scope="col">Condition</th>
+          <th scope="col" class="num">Qty</th>
+          <th scope="col" class="num">Current</th>
+          <th scope="col" class="num">Market (fake)</th>
+          <th scope="col" class="num">Suggested</th>
+          <th scope="col" class="num">Change</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody data-rows></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-footer">
+  <div class="footer-divider"></div>
+  <div class="footer-cta">Repricing by hand?</div>
+  <p class="footer-text">We set up daily pricing and reporting like this for our own shop. It runs across eBay, TCGplayer and Mercari.</p>
+  <div class="footer-actions">
+    <a href="./small-business.html" class="btn btn-secondary">Back to small business work</a>
+    <a href="./index.html" class="btn btn-primary">Contact Card</a>
+  </div>
+  <%- poweredBy %>
+</footer>
+
+<script type="module" src="js/pricing-demo.entry.js"></script>
+
+</body>
+</html>

@@ -1,7 +1,7 @@
-/* demos.css — demo-page styles (forms-demo.html).
+/* demos.css — shared by forms-demo.html and pricing-demo.html.
    Loaded after portfolio.css (sub-page shell: header, footer, buttons).
-   Adds the demo chrome: sticky banner, panels, form controls, signature pad
-   and totals. */
+   Adds the demo chrome: sticky banner, panels, form controls, signature pad,
+   totals, and the pricing dashboard's tiles and table. */
 
 /* ─── Sticky banner: always visible while scrolling a demo ─── */
 .demo-banner-sticky {
@@ -156,7 +156,8 @@
   accent-color: var(--accent);
 }
 
-.demo-form :is(input, select, textarea):focus-visible {
+.demo-form :is(input, select, textarea):focus-visible,
+.demo-table-wrap:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -364,9 +365,119 @@
   border: 1px solid var(--border);
 }
 
+/* ─── Pricing dashboard ─── */
+.demo-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+}
+
+.demo-tile {
+  display: grid;
+  gap: var(--space-0_5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--tint-03);
+}
+
+.demo-tile-value {
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+}
+
+.demo-tile-label {
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-report {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.demo-rule {
+  display: grid;
+  gap: var(--space-1_5);
+  padding-left: var(--space-5);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.demo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+}
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.demo-table caption {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  text-align: left;
+}
+
+.demo-table th,
+.demo-table td {
+  padding: var(--space-2_5) var(--space-3);
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.demo-table th {
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.demo-table td {
+  color: var(--text-secondary);
+}
+
+.demo-table .num {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-action {
+  white-space: nowrap;
+  font-weight: var(--fw-semibold);
+}
+
+.demo-action-raise,
+.demo-action-lower {
+  color: var(--text-primary);
+}
+
+.demo-action-review {
+  color: var(--demo-accent);
+}
+
 /* ─── Responsive ─── */
 @media (max-width: 760px) {
   .demo-gallery { grid-template-columns: repeat(2, 1fr); }
+  .demo-tiles { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 700px) {
