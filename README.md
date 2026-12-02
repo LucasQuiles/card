@@ -1,7 +1,14 @@
 # Quiles Studio — Digital Business Card
 
-Static two-page card (index + portfolio) live at
-**https://lucasquiles.github.io/card/**
+Static card site live at **https://lucasquiles.github.io/card/**
+
+| Page | Purpose |
+|------|---------|
+| `index.html` | Contact card |
+| `portfolio.html` | Technical portfolio |
+| `small-business.html` | Small-business case studies (client names withheld) |
+| `forms-demo.html` | Digital forms demo: fictional data, PDFs built in the browser, nothing sent |
+| `pricing-demo.html` | Card-shop pricing demo: made-up catalogue, illustrative rule, read-only |
 
 ## Stack
 
@@ -10,6 +17,7 @@ Static two-page card (index + portfolio) live at
 - Stylelint enforces tokens (no raw hex/rgb, no stray `px`, no `!important`)
 - Native ES modules; `prefers-reduced-motion` guards throughout
 - WCAG AA verified (axe-core, 0 violations)
+- Demo PDFs use `pdf-lib`, loaded on demand; demos make no network requests
 
 ## Develop
 
