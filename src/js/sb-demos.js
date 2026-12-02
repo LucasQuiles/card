@@ -156,29 +156,74 @@ function contract(root) {
   });
 }
 
-/* Engineering firm: a query types itself, then hits arrive from each channel. */
+/* Engineering firm: a query types itself, hits arrive from each channel,
+   then the calendar hit is opened to show its details. */
 function search(root) {
   const typed = root.querySelector('[data-typed]');
   const text = typed.textContent;
   const hits = [...root.querySelectorAll('.srch-hit')];
+  const open = root.querySelector('[data-open]');
+  const peek = root.querySelector('.srch-peek');
   const steps = [[500, () => root.classList.add('is-typing')]];
   for (let k = 1; k <= text.length; k += 1) steps.push([k === 1 ? 300 : 70, () => { typed.textContent = text.slice(0, k); }]);
   steps.push([350, () => root.classList.remove('is-typing')]);
   hits.forEach((h) => steps.push([380, () => on(h)]));
+  steps.push([900, () => open.classList.add('is-pressed')], [350, () => on(peek)]);
   createPlayer(root, {
     steps,
     reset() {
       typed.textContent = '';
       hits.forEach(off);
+      off(peek);
+      open.classList.remove('is-pressed');
       root.classList.remove('is-typing');
     },
   });
 }
 
-/* Plain step lists: each step appears in order. */
-function stepsList(root) {
-  const els = [...root.querySelectorAll('.rv')];
-  createPlayer(root, { steps: els.map((el, k) => [k ? 450 : 250, () => on(el)]), reset: () => els.forEach(off) });
+/* Scenes: the timeline lives in the markup. Each [data-beat] element runs at
+   its beat number, lowest first; elements sharing a beat cascade 120 ms apart
+   in page order. data-wait on a beat's first element is the pause before it
+   (ms, default 650). data-do is what happens: nothing → reveal the .rv part ·
+   chip → light this step of the .flow rail · add:<class> → add a class (a tap,
+   a highlight) · count → count up from data-from (default 0) to the number
+   the element already shows. */
+function scene(root) {
+  const chips = [...root.querySelectorAll('.flow > li')];
+  const beats = [...root.querySelectorAll('[data-beat]')]
+    .map((el, i) => ({ el, i, at: Number(el.dataset.beat), act: el.dataset.do ?? 'reveal' }))
+    .sort((a, b) => a.at - b.at || a.i - b.i);
+  const counter = (el) => {
+    const [, pre, num, post] = el.textContent.match(/^(\D*)([\d.,]+)(.*)$/);
+    const dp = (num.split('.')[1] ?? '').length;
+    const fmt = (n) => pre + n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + post;
+    return { fmt, from: Number(el.dataset.from ?? 0), to: Number(num.replace(/,/g, '')) };
+  };
+  const counts = new Map(beats.filter((b) => b.act === 'count').map((b) => [b.el, counter(b.el)]));
+  const added = beats.filter((b) => b.act.startsWith('add:'));
+  const run = (b) => {
+    if (b.act === 'chip') toggleOnly(chips, chips.indexOf(b.el));
+    else if (b.act.startsWith('add:')) b.el.classList.add(b.act.slice(4));
+    else if (b.act === 'count') {
+      const c = counts.get(b.el);
+      countTo(b.el, c.from, c.to, c.fmt, 600);
+    } else on(b.el);
+  };
+  const steps = beats.map((b, k) => [
+    k && b.at === beats[k - 1].at ? 120 : Number(b.el.dataset.wait ?? 650),
+    () => run(b),
+  ]);
+  steps.push([1400, () => toggleOnly(chips, -1)]);
+  createPlayer(root, {
+    steps,
+    threshold: 0.25,
+    reset() {
+      root.querySelectorAll('.rv').forEach(off);
+      added.forEach((b) => b.el.classList.remove(b.act.slice(4)));
+      counts.forEach((c, el) => countTo(el, c.from, c.from, c.fmt, 1));
+      toggleOnly(chips, -1);
+    },
+  });
 }
 
 /* WhatsApp: the conversation plays while the diagram lights the step the
@@ -254,7 +299,7 @@ function reviews(root) {
    refresh. Then the muffin is switched to sold out and the board follows. */
 function boards(root) {
   const usd = (n) => `$${n.toFixed(2)}`;
-  const [reg, tv] = root.querySelectorAll('.mb-rows');
+  const [reg, tv] = root.querySelectorAll('.sc-rows');
   const latteReg = reg.querySelector('[data-item=latte]');
   const latteTv = tv.querySelector('[data-item=latte]');
   const muffinTv = tv.querySelector('[data-item=muffin]');
@@ -320,7 +365,7 @@ function inbox(root) {
   });
 }
 
-const KINDS = { feed, day, loop, contract, search, steps: stepsList, chat, reviews, boards, inbox };
+const KINDS = { feed, day, loop, contract, search, scene, chat, reviews, boards, inbox };
 
 export function initDemos() {
   document.querySelectorAll('[data-player]').forEach((root) => KINDS[root.dataset.player]?.(root));

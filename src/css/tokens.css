@@ -185,4 +185,12 @@
   --size-switch-h: 14px;
   --size-tag-min: 12rem;          /* e-paper shelf label minimum width */
   --size-tag-bezel: 4px;          /* e-paper label's dark device frame */
+
+  /* A made-up bakery palette: the only brand colours on the page, shown as
+     swatches in the bakery demo. Not the client's real brand. */
+  --sample-brand-1: #f3e6d3;      /* cream */
+  --sample-brand-2: #d9a066;      /* crust */
+  --sample-brand-3: #a8574a;      /* berry */
+  --sample-brand-4: #8a9a74;      /* sage */
+  --sample-brand-5: #4a3426;      /* cocoa */
 }

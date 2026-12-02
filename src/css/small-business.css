@@ -310,14 +310,21 @@
    list to assistive tech; the chevrons are decoration on ::before. */
 .flow {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: stretch;
   gap: var(--space-2) var(--space-6);
 }
 
 .flow li {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--space-1_5);
+  text-align: center;
   padding: var(--space-1_5) var(--space-3);
   border: 1px solid var(--border-hover);
   border-radius: var(--radius-row);
@@ -356,7 +363,7 @@
 
 .flow-state {
   display: inline-block;
-  margin-left: var(--space-1_5);
+  flex-basis: 100%;
   font-size: 0.6875rem;
   font-weight: var(--fw-semibold);
   letter-spacing: 0.04em;
@@ -651,6 +658,395 @@
   color: var(--text-tertiary);
 }
 
+/* ─── Mock UI parts shared by the demos (registers, menus, apps) ───
+   Panels, priced rows, small buttons that get tapped, tick lists, status
+   lines and notes. Each demo below adds only what is particular to it. */
+.sc-panel {
+  padding: var(--space-2_5) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+}
+
+.sc-rows {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+}
+
+.sc-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1_5);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.sc-row > :first-child { margin-right: auto; }
+
+.sc-price {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.sc-row.sc-total {
+  margin-top: var(--space-1);
+  border-top: 1px dashed var(--border-hover);
+  border-radius: 0;
+  font-weight: var(--fw-medium);
+}
+
+.sc-total .sc-price { color: var(--text-primary); }
+
+/* A button in a mock app. It is drawn, not real: the demo "taps" it by
+   adding .is-pressed, which presses it in and leaves it filled. */
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-0_5) var(--space-2_5);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-row);
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  color: var(--text-primary);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.sc-btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.sc-btn.is-pressed {
+  border-color: var(--text-primary);
+  background: var(--tint-12);
+  animation: sc-tap 0.55s var(--ease-entrance);
+}
+
+.sc-btn-primary.is-pressed { background: var(--accent-hover); }
+
+@keyframes sc-tap {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 var(--tint-45); }
+  30% { transform: scale(0.92); }
+  100% { transform: scale(1); box-shadow: 0 0 0 var(--space-2) transparent; }
+}
+
+/* Ticked list: a drawn check before each item. */
+.sc-ticks {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1_5);
+  font-size: 0.8125rem;
+}
+
+.sc-ticks li,
+.sc-done {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.sc-ticks li::before,
+.sc-done::before {
+  content: '';
+  flex: none;
+  width: var(--space-1_5);
+  height: var(--space-2_5);
+  margin-left: var(--space-0_5);
+  border-right: 2px solid var(--text-primary);
+  border-bottom: 2px solid var(--text-primary);
+  transform: translateY(calc(-1 * var(--space-0_5))) rotate(45deg);
+}
+
+.sc-done {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* The line that says where something stands now. */
+.sc-status {
+  margin-top: var(--space-2_5);
+  padding: var(--space-1_5) var(--space-2_5);
+  border-radius: var(--radius-row);
+  background: var(--tint-08);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+/* A summary card inside a panel (digest, draft). */
+.sc-note {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-2_5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--tint-05);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.sc-note .mini-label { margin-bottom: var(--space-0_5); }
+
+.sc-note strong {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* Waiting for a person: the amber of every "held" state on the page. */
+.sc-note-hold {
+  border-style: dashed;
+  border-color: var(--demo-accent-border);
+  background: var(--demo-accent-bg);
+}
+
+/* Scene: the illustrated panels under a demo's step rail. */
+.scene {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+  margin-top: var(--space-4);
+}
+
+/* ─── Bakery: brand, the law questions, the order page in progress ─── */
+.bk-word {
+  margin-bottom: var(--space-2);
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.bk-swatches {
+  list-style: none;
+  display: flex;
+  gap: var(--space-1_5);
+  margin-bottom: var(--space-2_5);
+}
+
+.bk-swatches li {
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+}
+
+.bk-swatches li:nth-child(1) { background: var(--sample-brand-1); }
+.bk-swatches li:nth-child(2) { background: var(--sample-brand-2); }
+.bk-swatches li:nth-child(3) { background: var(--sample-brand-3); }
+.bk-swatches li:nth-child(4) { background: var(--sample-brand-4); }
+.bk-swatches li:nth-child(5) { background: var(--sample-brand-5); }
+
+.bk-type {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.bk-aa {
+  font-size: 1.375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.bk-wire {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2_5);
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-xs);
+}
+
+.bk-wire-bar {
+  width: 45%;
+  height: var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--tint-12);
+}
+
+.bk-wire-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1_5);
+}
+
+.bk-wire-cards i {
+  aspect-ratio: 1;
+  border-radius: var(--radius-xs);
+  background: var(--tint-08);
+}
+
+.bk-wire-cta {
+  justify-self: start;
+  padding: 0 var(--space-2_5);
+  border: 1px dashed var(--text-tertiary);
+  border-radius: var(--radius-row);
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+}
+
+/* Still being built: the wireframe breathes, slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  .bk-wire > * { animation: sc-breathe 2.6s ease-in-out infinite; }
+  .bk-wire > :nth-child(2) { animation-delay: 0.3s; }
+  .bk-wire > :nth-child(3) { animation-delay: 0.6s; }
+}
+
+@keyframes sc-breathe {
+  50% { opacity: 0.45; }
+}
+
+/* ─── Deli: menu → cart → order ticket ─── */
+.dl-cart {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  margin-top: var(--space-2_5);
+  padding-top: var(--space-2_5);
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.dl-cart strong {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.dl-cart .sc-btn { margin-left: auto; }
+
+.dl-num {
+  margin-bottom: var(--space-1_5);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* ─── Social: the week's queue → three networks → the digest ─── */
+.so-days {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+}
+
+.so-days li {
+  display: grid;
+  grid-template-columns: var(--space-9) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.so-day {
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.so-post {
+  overflow: hidden;
+  padding: var(--space-0_5) var(--space-2);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  transition:
+    opacity 0.45s var(--ease-entrance),
+    transform 0.45s var(--ease-entrance),
+    visibility 0.45s,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.so-days li.is-marked .so-post {
+  border-color: var(--text-primary);
+  box-shadow: var(--ring-active);
+}
+
+/* ─── Coach: the conversation beside the site it produces ─── */
+.co-chat { padding: var(--space-3); }
+
+.co-site {
+  overflow: hidden;
+  padding: 0;
+}
+
+.co-url {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1_5) var(--space-2_5);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+}
+
+/* Three window dots before the address. */
+.co-url::before {
+  content: '';
+  width: var(--space-1_5);
+  height: var(--space-1_5);
+  margin-right: var(--space-4);
+  border-radius: 50%;
+  background: var(--tint-12);
+  box-shadow: var(--space-2_5) 0 0 var(--tint-12), calc(2 * var(--space-2_5)) 0 0 var(--tint-12);
+}
+
+.co-body {
+  display: grid;
+  gap: var(--space-2_5);
+  padding: var(--space-3);
+}
+
+.co-hero {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.co-hero strong {
+  display: block;
+  margin-bottom: var(--space-0_5);
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.co-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1_5);
+}
+
+.co-tiles li {
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.co-cta { justify-self: start; }
+
+.co-site .sc-note { margin-top: 0; }
+
 /* ─── Menu boards: register → TV board + e-paper label ─── */
 .mb {
   display: grid;
@@ -664,56 +1060,26 @@
   gap: var(--space-3);
 }
 
-.mb-panel {
-  padding: var(--space-2_5) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-row);
-}
-
 .mb-tv { background: var(--tint-03); }
 
-.mb-rows {
-  list-style: none;
-  display: grid;
-  gap: var(--space-1);
-  font-size: 0.8125rem;
-}
-
-.mb-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-1_5);
-  border-radius: var(--radius-xs);
-  color: var(--text-primary);
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-.mb-row > :first-child { margin-right: auto; }
-
-.mb-price {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
-}
-
 /* The register field being edited: a quiet ring, like a focused input. */
-.mb-row.is-editing {
+.sc-row.is-editing {
   background: var(--tint-05);
   box-shadow: var(--ring-active);
 }
 
-.mb-row.is-editing .mb-price { color: var(--text-primary); }
+.sc-row.is-editing .sc-price { color: var(--text-primary); }
 
 /* A board row that just changed glows once. */
-.mb-row.is-flash { animation: mb-flash 1.1s var(--ease-entrance); }
+.sc-row.is-flash { animation: mb-flash 1.1s var(--ease-entrance); }
 
 @keyframes mb-flash {
   from { background: var(--tint-12); }
   to { background: transparent; }
 }
 
-.mb-row.is-out > :first-child,
-.mb-row.is-out .mb-price {
+.sc-row.is-out > :first-child,
+.sc-row.is-out .sc-price {
   text-decoration: line-through;
   color: var(--text-tertiary);
 }
@@ -1089,32 +1455,45 @@
   color: var(--demo-accent);
 }
 
-.ct-sent {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+.ct-done {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  align-items: start;
 }
+
+.ct-sent { gap: var(--space-2); }
 
 .ct-sent li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1_5);
-  padding: var(--space-1) var(--space-2_5);
-  border: 1px solid var(--border-hover);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
   border-radius: var(--radius-row);
-  font-size: 0.75rem;
 }
 
-.ct-sent li::before {
-  content: '';
-  width: var(--space-1_5);
-  height: var(--space-2_5);
-  margin-top: calc(-1 * var(--space-0_5));
-  border-right: 2px solid var(--text-primary);
-  border-bottom: 2px solid var(--text-primary);
-  transform: rotate(45deg);
+.ct-sent-meta {
+  grid-column: 2;
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+}
+
+/* The finished documents carry what makes them finished. */
+.ct-doc-sig {
+  width: 70%;
+  height: auto;
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ct-doc-total {
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 /* ─── Engineering firm: one search, every channel ─── */
@@ -1160,12 +1539,51 @@
 
 .srch-hit {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  transition:
+    opacity 0.45s var(--ease-entrance),
+    transform 0.45s var(--ease-entrance),
+    visibility 0.45s,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-row);
   font-size: 0.8125rem;
+}
+
+.srch-hit mark {
+  padding: 0 var(--space-0_5);
+  border-radius: var(--radius-xs);
+  background: var(--demo-accent-bg);
+  color: inherit;
+}
+
+.srch-meta {
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--text-tertiary);
+}
+
+.srch-hit.is-pressed {
+  border-color: var(--text-primary);
+  box-shadow: var(--ring-active);
+}
+
+.srch-peek {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--text-primary);
+  border-radius: 0 var(--radius-row) var(--radius-row) 0;
+  background: var(--tint-05);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.srch-peek strong {
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
 }
 
 .srch-src {
@@ -1551,17 +1969,37 @@
     gap: var(--space-1);
   }
 
+  /* Phone: the rail becomes a tight numbered list, so the picture under it
+     starts near the top of the screen. */
   .flow {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-5);
+    grid-auto-flow: row;
+    gap: var(--space-1_5);
+    counter-reset: flow;
   }
 
-  .flow li + li::before {
-    top: calc(-1 * var(--space-3_5));
-    left: 50%;
-    transform: translateX(-50%) rotate(135deg);
+  .flow li {
+    justify-content: flex-start;
+    padding-left: var(--space-8);
+    text-align: left;
+    counter-increment: flow;
   }
+
+  .flow li::before,
+  .flow li + li::before {
+    content: counter(flow);
+    position: absolute;
+    top: 50%;
+    left: var(--space-3);
+    width: auto;
+    height: auto;
+    border: 0;
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-tertiary);
+    transform: translateY(-50%);
+  }
+
+  .flow-state { flex-basis: auto; }
 
   /* Day timeline: label above its track. */
   .day-lane {
@@ -1575,12 +2013,20 @@
 
   .ct-sigs { grid-template-columns: 1fr; }
 
-  .ct-doc { width: 7.5rem; }
+  .ct-doc {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .ct-done { grid-template-columns: 1fr; }
 
   .srch-hit {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--space-2);
   }
+
+  .srch-hit > :nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
 }
 
 @media (max-width: 480px) {
@@ -1598,4 +2044,11 @@
   .ib-tag { grid-area: 1 / 2; }
 
   .tour-btns { flex-wrap: wrap; }
+
+  /* Contractor tabs stay on one line on the narrowest phones. */
+  .ct-tabs [role='tab'] {
+    padding: var(--space-2) var(--space-1);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
 }
