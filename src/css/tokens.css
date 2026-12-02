@@ -162,5 +162,20 @@
   --size-photo-preview: 240px;    /* checklist photo preview max height */
   --size-chat-max: 400px;         /* mock WhatsApp chat column */
   --size-bubble-max: 85%;         /* chat bubble max width (of the chat column) */
-  --size-dot: 10px;               /* schedule dots in the shop-automation visual */
+  --size-dot: 10px;               /* tick size on the shop day timeline */
+
+  /* ── Small-business polish: hero phone, sticky nav, micro-demos, tour ── */
+  --size-phone: 340px;            /* hero notification phone width */
+  --radius-phone: 32px;           /* phone body corner (rounder than any card) */
+  --size-hero-mark: 68px;         /* Q mark above the hero title (half the landing logo) */
+  --size-day-label: 250px;        /* label column of the shop's day timeline */
+  --size-nav-offset: 72px;        /* scroll-margin so anchors clear the sticky nav */
+  --size-tour-max: 680px;         /* guided-tour bar width */
+  --size-ink-height: 48px;        /* drawn signature height in the contractor demo */
+  --nav-bg: rgb(0 0 0 / 82%);     /* sticky nav backdrop over scrolling content */
+  --nav-blur: 12px;               /* sticky nav backdrop blur */
+  --shadow-phone: 0 30px 90px rgb(0 0 0 / 70%), 0 0 0 1px rgb(255 255 255 / 6%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  --shadow-tour: 0 12px 40px rgb(0 0 0 / 60%);
+  --ring-active: 0 0 0 3px rgb(255 255 255 / 9%);      /* the step a demo is on right now */
+  --ring-hold: 0 0 0 3px rgb(245 158 11 / 16%);        /* a step waiting for a person */
 }

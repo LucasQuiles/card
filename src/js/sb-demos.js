@@ -1,0 +1,218 @@
+// sb-demos.js — the self-playing micro-demos on small-business.html.
+// Each function turns one [data-player] figure into a short timeline for
+// player.js. The figure's HTML is already the finished picture; reset() rewinds
+// it to the first frame and the steps rebuild it. All data shown is made up.
+import { createPlayer, countTo, reducedMotion, on, off } from './demo/player.js';
+
+const toggleOnly = (list, i, cls = 'is-active') => list.forEach((el, k) => el.classList.toggle(cls, k === i));
+
+/* Hero: a sample day of notifications arriving on the owner's phone. */
+function feed(root) {
+  const items = [...root.querySelectorAll('.feed-item')];
+  const clock = root.querySelector('[data-clock]');
+  const steps = items.map((li, k) => [k ? 1500 : 700, () => {
+    on(li);
+    clock.textContent = li.querySelector('time').dataset.t;
+  }]);
+  createPlayer(root, {
+    steps,
+    threshold: 0.2,
+    reset() {
+      items.forEach(off);
+      clock.textContent = '7:00 AM';
+    },
+  });
+}
+
+/* Game shop: a playhead sweeps 6 AM → 10 PM and each scheduled check fires
+   as it passes. Tick positions come from the inline --at (percent of the day),
+   so the no-JS picture and the animation share one source. */
+function day(root) {
+  const ticks = [...root.querySelectorAll('.day-track .day-tick')]
+    .map((el) => ({ el, at: parseFloat(el.style.getPropertyValue('--at')) }))
+    .sort((a, b) => a.at - b.at);
+  const week = root.querySelector('.day-tick-week');
+  const clock = root.querySelector('[data-clock]');
+  const MS = 55; // per 1% of the day: the full sweep takes about 5.5 s
+  const hour = (pct) => {
+    const h = Math.round(6 + pct * 0.16);
+    return h === 12 ? 'Noon' : h < 12 ? `${h} AM` : `${h - 12} PM`;
+  };
+  const move = (to, from) => {
+    root.style.setProperty('--dur', `${Math.round((to - from) * MS)}ms`);
+    root.style.setProperty('--p', to);
+  };
+  const steps = [[400, () => move(ticks[0].at, 0)]];
+  let prev = 0;
+  ticks.forEach((t, k) => {
+    const next = k + 1 < ticks.length ? ticks[k + 1].at : 100;
+    steps.push([(t.at - prev) * MS, () => {
+      on(t.el);
+      clock.textContent = hour(t.at);
+      move(next, t.at);
+    }]);
+    prev = t.at;
+  });
+  steps.push([(100 - prev) * MS, () => { clock.textContent = hour(100); }], [600, () => on(week)]);
+  createPlayer(root, {
+    steps,
+    reset() {
+      ticks.forEach((t) => off(t.el));
+      off(week);
+      root.style.setProperty('--dur', '0ms');
+      root.style.setProperty('--p', 0);
+      clock.textContent = hour(0);
+    },
+  });
+}
+
+/* Our card shop: three made-up cards walk the loop; the big swing stops at
+   the "wait for a person" step, then one report sums it up. */
+function loop(root) {
+  const stages = [...root.querySelectorAll('.loop-steps li')];
+  const cards = [...root.querySelectorAll('.loop-card')];
+  const report = root.querySelector('.loop-report');
+  const steps = [];
+  for (const card of cards) {
+    steps.push(
+      [500, () => { toggleOnly(cards, cards.indexOf(card)); toggleOnly(stages, 0); }],
+      [420, () => toggleOnly(stages, 1)],
+      [420, () => toggleOnly(stages, 2)],
+    );
+    if (card.classList.contains('loop-card-hold')) steps.push([420, () => toggleOnly(stages, 3)]);
+    steps.push([320, () => on(card.querySelector('.loop-result'))]);
+  }
+  steps.push(
+    [600, () => { toggleOnly(cards, -1); toggleOnly(stages, 4); }],
+    [420, () => on(report)],
+    [1000, () => toggleOnly(stages, -1)],
+  );
+  createPlayer(root, {
+    steps,
+    reset() {
+      toggleOnly(stages, -1);
+      toggleOnly(cards, -1);
+      cards.forEach((c) => off(c.querySelector('.loop-result')));
+      off(report);
+    },
+  });
+}
+
+/* Contractor: Quote → Sign → Contract as real tabs. It plays through once;
+   clicking a tab takes over and shows that step finished. */
+function contract(root) {
+  const tablist = root.querySelector('[role=tablist]');
+  const tabs = [...tablist.querySelectorAll('[role=tab]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const items = [...root.querySelectorAll('.ct-item')];
+  const prices = items.map((li) => Number(li.querySelector('.ct-price').textContent.replace(/\D/g, '')));
+  const total = root.querySelector('[data-total]');
+  const inks = [...root.querySelectorAll('.ct-ink')];
+  const sent = [...panels[2].querySelectorAll('.rv')];
+  const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const select = (i) => tabs.forEach((t, k) => {
+    t.setAttribute('aria-selected', String(k === i));
+    t.tabIndex = k === i ? 0 : -1;
+    panels[k].hidden = k !== i;
+  });
+
+  let sum = 0;
+  const steps = [[300, () => select(0)]];
+  items.forEach((li, k) => steps.push([650, () => {
+    on(li);
+    countTo(total, sum, sum + prices[k], usd, 450);
+    sum += prices[k];
+  }]));
+  steps.push([1400, () => select(1)], [400, () => on(inks[0])], [1500, () => on(inks[1])], [1700, () => select(2)]);
+  sent.forEach((el) => steps.push([450, () => on(el)]));
+
+  tablist.hidden = false;
+  const ctl = createPlayer(root, {
+    steps,
+    reset() {
+      sum = 0;
+      items.forEach(off);
+      inks.forEach(off);
+      sent.forEach(off);
+      total.textContent = usd(0);
+      select(0);
+    },
+  });
+  if (reducedMotion()) select(0);
+
+  const take = (i) => {
+    if (!['ended', 'static'].includes(root.dataset.state)) ctl.finish();
+    select(i);
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => take(i)));
+  tablist.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined || i < 0) return;
+    e.preventDefault();
+    const to = (n + tabs.length) % tabs.length;
+    take(to);
+    tabs[to].focus();
+  });
+}
+
+/* Engineering firm: a query types itself, then hits arrive from each channel. */
+function search(root) {
+  const typed = root.querySelector('[data-typed]');
+  const text = typed.textContent;
+  const hits = [...root.querySelectorAll('.srch-hit')];
+  const steps = [[500, () => root.classList.add('is-typing')]];
+  for (let k = 1; k <= text.length; k += 1) steps.push([k === 1 ? 300 : 70, () => { typed.textContent = text.slice(0, k); }]);
+  steps.push([350, () => root.classList.remove('is-typing')]);
+  hits.forEach((h) => steps.push([380, () => on(h)]));
+  createPlayer(root, {
+    steps,
+    reset() {
+      typed.textContent = '';
+      hits.forEach(off);
+      root.classList.remove('is-typing');
+    },
+  });
+}
+
+/* Plain step lists: each step appears in order. */
+function stepsList(root) {
+  const els = [...root.querySelectorAll('.rv')];
+  createPlayer(root, { steps: els.map((el, k) => [k ? 450 : 250, () => on(el)]), reset: () => els.forEach(off) });
+}
+
+/* WhatsApp: the conversation plays while the diagram lights the step the
+   assistant is on. The cake request stops at "Owner approval" until the
+   owner's OK arrives. */
+function chat(root) {
+  const [m1, m2, m3, m4, note, m6] = root.querySelectorAll('.chat .rv');
+  const msgs = [m1, m2, m3, m4, note, m6];
+  const typing = root.querySelector('.chat-typing');
+  const stages = [...root.querySelectorAll('.agent-step')];
+  const at = (i, held = false) => {
+    toggleOnly(stages, i);
+    toggleOnly(stages, held ? i : -1, 'is-held');
+  };
+  const think = [[450, () => at(1)], [450, () => { at(2); on(typing); }]];
+  const steps = [
+    [400, () => { on(m1); at(0); }], ...think, [800, () => { off(typing); on(m2); at(4); }],
+    [1300, () => { on(m3); at(0); }], ...think, [800, () => { off(typing); on(m4); at(3, true); }],
+    [1900, () => { on(note); at(3); }], [500, () => { at(4); on(typing); }], [800, () => { off(typing); on(m6); }],
+    [1200, () => at(-1)],
+  ];
+  createPlayer(root, {
+    steps,
+    threshold: 0.25,
+    reset() {
+      msgs.forEach(off);
+      off(typing);
+      at(-1);
+    },
+  });
+}
+
+const KINDS = { feed, day, loop, contract, search, steps: stepsList, chat };
+
+export function initDemos() {
+  document.querySelectorAll('[data-player]').forEach((root) => KINDS[root.dataset.player]?.(root));
+}

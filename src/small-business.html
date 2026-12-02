@@ -35,7 +35,7 @@
 </head>
 <body>
 
-<header class="page-header">
+<header class="sb-hero">
   <a href="./index.html" class="back-link">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/>
@@ -43,31 +43,63 @@
     Back to Card
   </a>
 
-  <div class="page-logo">
-    <img src="./assets/q-mark-white.svg" alt="Q." width="136" height="100">
+  <div class="sb-hero-grid">
+    <div class="sb-hero-text">
+      <img class="sb-hero-mark" src="./assets/q-mark-white.svg" alt="Q." width="68" height="50">
+      <h1 class="sb-title">Small business work</h1>
+      <p class="sb-lede">Automation we&rsquo;ve set up for owner-run businesses &mdash; a local game and book shop, our own shop, a contractor, a bakery and a deli. For each: what it was like before, what we built, and what changed.</p>
+      <p class="sb-privacy">Client names are left out on purpose. Every demo on this page runs in your browser on made-up data.</p>
+      <div class="sb-hero-actions">
+        <button type="button" class="btn btn-primary" data-tour-start hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5l11 7-11 7z"/></svg>
+          Take the 1-minute tour
+        </button>
+        <a href="#demos" class="btn btn-secondary">Try the demos</a>
+      </div>
+    </div>
+
+    <figure class="phone" data-player="feed" data-name="sample notifications" aria-labelledby="phone-cap">
+      <div class="phone-body">
+        <div class="phone-top" aria-hidden="true">
+          <span class="phone-clock" data-clock>9:00 PM</span>
+          <span class="phone-day">Today</span>
+        </div>
+        <ol class="feed" aria-label="Sample notifications">
+          <li class="feed-item rv"><a href="#shop-game"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="feed-body"><span class="feed-app">Shop PC</span><span class="feed-text">New orders checked</span></span><time class="feed-time" data-t="8:00 AM">8:00 AM</time></a></li>
+          <li class="feed-item rv"><a href="#whatsapp"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></span><span class="feed-body"><span class="feed-app">WhatsApp assistant</span><span class="feed-text">Pickup booked for Saturday, 9:00&nbsp;AM</span></span><time class="feed-time" data-t="9:03 AM">9:03 AM</time></a></li>
+          <li class="feed-item feed-item-hold rv"><a href="#shop-own"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></span><span class="feed-body"><span class="feed-app">Daily pricing</span><span class="feed-text">Big price changes are waiting for your OK</span></span><time class="feed-time" data-t="10:30 AM">10:30 AM</time></a></li>
+          <li class="feed-item rv"><a href="#contractor"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span class="feed-body"><span class="feed-app">Quotes &amp; contracts</span><span class="feed-text">Signed by both sides. Contract and receipt emailed.</span></span><time class="feed-time" data-t="1:40 PM">1:40 PM</time></a></li>
+          <li class="feed-item rv"><a href="#shop-game"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span><span class="feed-body"><span class="feed-app">Shop PC</span><span class="feed-text">Buyer messages checked</span></span><time class="feed-time" data-t="6:00 PM">6:00 PM</time></a></li>
+          <li class="feed-item rv"><a href="#shop-game"><span class="feed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg></span><span class="feed-body"><span class="feed-app">Daily report</span><span class="feed-text">Today&rsquo;s report is ready</span></span><time class="feed-time" data-t="9:00 PM">9:00 PM</time></a></li>
+        </ol>
+      </div>
+      <figcaption class="phone-cap" id="phone-cap">
+        <span>A sample day of notifications from the projects below, so the owner doesn&rsquo;t have to check. Times and details are made up. Tap one to jump to that project.</span>
+        <button type="button" class="ctl play-ctl" hidden></button>
+      </figcaption>
+    </figure>
   </div>
+</header>
 
-  <h1 class="page-title">Small business work</h1>
-  <p class="page-subtitle">Automation we&rsquo;ve set up for owner-run businesses &mdash; a local game and book shop, our own shop, a contractor, a bakery and a deli. For each: what it was like before, what we built, and what changed.</p>
-  <p class="sb-privacy">Client names are left out on purpose. The demos below run in your browser on made-up data.</p>
-
-  <nav class="sb-jump" aria-label="On this page">
+<nav class="sb-nav" aria-label="On this page">
+  <div class="sb-nav-inner">
     <a href="#shops">Local shops</a>
     <a href="#trades">Trades &amp; services</a>
     <a href="#food">Food</a>
     <a href="#messages">Marketing &amp; messages</a>
     <a href="#demos">Try the demos</a>
     <a href="#first-day">How a first day works</a>
-  </nav>
-</header>
+  </div>
+</nav>
 
 <main>
 
 <!-- ═══════ LOCAL SHOPS ═══════ -->
-<h2 class="section-label" id="shops">Local shops we&rsquo;ve automated</h2>
+<section class="sb-section" id="shops" aria-labelledby="shops-h">
+<h2 class="section-label" id="shops-h">Local shops we&rsquo;ve automated</h2>
 <div class="projects">
 
-  <article class="project-card">
+  <article class="project-card" id="shop-game">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-app">
@@ -86,19 +118,37 @@
         <div class="case-row"><dt>What we built</dt><dd>Automation installed on the shop&rsquo;s own PC. It checks for new orders five times a day, sends the owner a daily report, checks buyer messages twice a day and runs a weekly inventory scan.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>The routine checks now run on a schedule on the shop&rsquo;s own computer, and the owner gets a report every day. We also watched a live card-scanning job and printed its pull list.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">What runs on the shop&rsquo;s PC</figcaption>
-        <ul class="schedule">
-          <li><span class="schedule-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="schedule-text"><strong>New orders checked</strong> 5 times a day</span></li>
-          <li><span class="schedule-dots" aria-hidden="true"><span></span><span></span></span><span class="schedule-text"><strong>Buyer messages checked</strong> twice a day</span></li>
-          <li><span class="schedule-dots" aria-hidden="true"><span></span></span><span class="schedule-text"><strong>Report to the owner</strong> once a day</span></li>
-          <li><span class="schedule-dots schedule-dots-week" aria-hidden="true"><span></span></span><span class="schedule-text"><strong>Inventory scan</strong> once a week</span></li>
+      <figure class="case-visual" data-player="day" data-name="the shop&rsquo;s day" aria-labelledby="day-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="day-cap">A day on the shop&rsquo;s PC</figcaption>
+          <span class="day-clock" data-clock aria-hidden="true">10 PM</span>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <div class="day-axis" aria-hidden="true"><span>6 AM</span><span>Noon</span><span>6 PM</span><span>10 PM</span></div>
+        <ul class="day-lanes">
+          <li class="day-lane">
+            <span class="day-label"><strong>New orders checked</strong> 5 times a day</span>
+            <span class="day-track" aria-hidden="true"><i class="day-tick" style="--at:12.5"></i><i class="day-tick" style="--at:31.25"></i><i class="day-tick" style="--at:50"></i><i class="day-tick" style="--at:68.75"></i><i class="day-tick" style="--at:87.5"></i></span>
+          </li>
+          <li class="day-lane">
+            <span class="day-label"><strong>Buyer messages checked</strong> twice a day</span>
+            <span class="day-track" aria-hidden="true"><i class="day-tick" style="--at:18.75"></i><i class="day-tick" style="--at:75"></i></span>
+          </li>
+          <li class="day-lane">
+            <span class="day-label"><strong>Report to the owner</strong> once a day</span>
+            <span class="day-track" aria-hidden="true"><i class="day-tick day-tick-report" style="--at:93.75"></i></span>
+          </li>
+          <li class="day-lane">
+            <span class="day-label"><strong>Inventory scan</strong> once a week</span>
+            <span class="day-week" aria-hidden="true"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i class="day-tick day-tick-week">S</i></span>
+          </li>
         </ul>
+        <p class="mini-note">Example times. How often each check runs is what the shop&rsquo;s PC actually does.</p>
       </figure>
     </div>
   </article>
 
-  <article class="project-card">
+  <article class="project-card" id="shop-own">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-app">
@@ -117,15 +167,25 @@
         <div class="case-row"><dt>What we built</dt><dd>Daily automated pricing and reporting across our live listings, buyer-message handling, and a shipping-label workflow &mdash; across eBay, TCGplayer and Mercari.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>Prices get checked every day and the results arrive as one report, instead of a store-by-store chore.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">Daily pricing loop</figcaption>
-        <ol class="flow">
+      <figure class="case-visual" data-player="loop" data-name="the pricing loop" aria-labelledby="loop-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="loop-cap">Daily pricing loop</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ol class="flow loop-steps">
           <li>Check every live listing</li>
           <li>Compare with the market</li>
           <li>Suggest new prices</li>
-          <li>Big changes wait for a person</li>
+          <li class="loop-gate">Big changes wait for a person</li>
           <li>One daily report</li>
         </ol>
+        <ul class="loop-cards" aria-label="Three made-up cards going through the loop">
+          <li class="loop-card"><span class="loop-name">Prism Warden #10</span><span class="loop-result rv">Raise to $13.75</span></li>
+          <li class="loop-card"><span class="loop-name">Vault Sigil #12</span><span class="loop-result rv">Leave at $9.00</span></li>
+          <li class="loop-card loop-card-hold"><span class="loop-name">Lumen Badger #4</span><span class="loop-result rv">&minus;26%: waits for a person</span></li>
+        </ul>
+        <p class="loop-report rv">Daily report: 1 raise, 1 left alone, 1 waiting for a person.</p>
+        <p class="mini-note">Demo: made-up cards and prices, the same ones as in the pricing demo.</p>
       </figure>
       <a href="./pricing-demo.html" class="project-link">
         Try the pricing demo (made-up cards)
@@ -135,12 +195,14 @@
   </article>
 
 </div>
+</section>
 
 <!-- ═══════ TRADES & SERVICES ═══════ -->
-<h2 class="section-label" id="trades">Trades &amp; services</h2>
+<section class="sb-section" id="trades" aria-labelledby="trades-h">
+<h2 class="section-label" id="trades-h">Trades &amp; services</h2>
 <div class="projects">
 
-  <article class="project-card">
+  <article class="project-card" id="contractor">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-infra">
@@ -159,15 +221,48 @@
         <div class="case-row"><dt>What we built</dt><dd>An order form that works on a phone and adds up the line items as the customer ticks them. Both the homeowner and the contractor sign on screen, and each gets an email with the fully signed New York home-improvement contract and an itemized receipt as PDFs.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>Quotes and signatures happen on a phone, and both sides get the signed paperwork by email automatically. It has been used on a real job.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">From quote to signed contract</figcaption>
-        <ol class="flow">
-          <li>Customer picks the work</li>
-          <li>Total adds itself up</li>
-          <li>Homeowner signs</li>
-          <li>Contractor signs</li>
-          <li>Contract + receipt emailed to both</li>
-        </ol>
+      <figure class="case-visual" data-player="contract" data-name="quote to contract" aria-labelledby="ct-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="ct-cap">From quote to signed contract</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <div class="ct-tabs" role="tablist" aria-label="Quote to contract steps" hidden>
+          <button type="button" role="tab" id="ct-tab-1" aria-controls="ct-panel-1" aria-selected="false" tabindex="-1">1. Quote</button>
+          <button type="button" role="tab" id="ct-tab-2" aria-controls="ct-panel-2" aria-selected="false" tabindex="-1">2. Sign</button>
+          <button type="button" role="tab" id="ct-tab-3" aria-controls="ct-panel-3" aria-selected="true">3. Contract</button>
+        </div>
+        <div class="ct-panel" id="ct-panel-1" role="tabpanel" aria-labelledby="ct-tab-1">
+          <ul class="ct-items">
+            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Remove old cabinets</span><span class="ct-price">$900</span></li>
+            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Install new cabinets</span><span class="ct-price">$3,200</span></li>
+            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Paint kitchen walls</span><span class="ct-price">$1,100</span></li>
+            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Tile backsplash</span><span class="ct-price">$1,400</span></li>
+          </ul>
+          <p class="ct-total">Total adds itself up <strong data-total>$6,600</strong></p>
+        </div>
+        <div class="ct-panel" id="ct-panel-2" role="tabpanel" aria-labelledby="ct-tab-2">
+          <div class="ct-sigs">
+            <div class="ct-sig">
+              <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M6 34 C 14 8, 24 8, 26 30 S 38 44, 46 24 S 58 6, 64 28 S 78 40, 88 22 S 102 14, 110 30 S 126 38, 136 20 L 144 28 S 166 36, 194 16"/></svg>
+              <span class="ct-sig-who">Homeowner signs &middot; Jordan Sample</span>
+            </div>
+            <div class="ct-sig">
+              <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M8 30 C 18 12, 30 10, 32 26 S 42 40, 52 20 L 60 34 S 74 12, 86 26 S 100 38, 112 18 S 130 30, 142 24 S 170 14, 192 26"/></svg>
+              <span class="ct-sig-who">Contractor signs &middot; Pat Example</span>
+            </div>
+          </div>
+        </div>
+        <div class="ct-panel" id="ct-panel-3" role="tabpanel" aria-labelledby="ct-tab-3">
+          <div class="ct-docs">
+            <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><span class="ct-doc-name">Signed contract (PDF)</span><span class="ct-stamp">Demo</span></div>
+            <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><span class="ct-doc-name">Itemized receipt (PDF)</span><span class="ct-stamp">Demo</span></div>
+          </div>
+          <ul class="ct-sent">
+            <li class="rv">Emailed to the homeowner</li>
+            <li class="rv">Emailed to the contractor</li>
+          </ul>
+        </div>
+        <p class="mini-note">Demo: made-up company, homeowner and prices.</p>
       </figure>
       <a href="./forms-demo.html" class="project-link">
         Try the digital forms demos
@@ -176,7 +271,7 @@
     </div>
   </article>
 
-  <article class="project-card">
+  <article class="project-card" id="firm">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-infra">
@@ -195,25 +290,32 @@
         <div class="case-row"><dt>What we built</dt><dd>AI assistants with controlled access to the firm&rsquo;s email, calendar, files and Teams, plus a customer list and reporting &mdash; and one searchable record of every channel.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>Anyone on the team can find what was said, sent or scheduled with a client in one place, instead of digging through four apps.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">Many channels, one record</figcaption>
-        <ol class="flow">
-          <li>Email, calendar, files, Teams</li>
-          <li>Assistant with controlled access</li>
-          <li>One searchable record</li>
-          <li>Customer list and reports</li>
-        </ol>
+      <figure class="case-visual" data-player="search" data-name="the search example" aria-labelledby="srch-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="srch-cap">One search, every channel</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <p class="srch-box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg><span class="sr-only">Example search: </span><span data-typed>boiler inspection</span><span class="srch-caret" aria-hidden="true"></span></p>
+        <ul class="srch-hits">
+          <li class="srch-hit rv"><span class="srch-src">Email</span><span>Re: boiler inspection date</span></li>
+          <li class="srch-hit rv"><span class="srch-src">Calendar</span><span>Boiler inspection, Thursday 10:00&nbsp;AM</span></li>
+          <li class="srch-hit rv"><span class="srch-src">Teams</span><span>&ldquo;Inspector confirmed for Thursday&rdquo;</span></li>
+          <li class="srch-hit rv"><span class="srch-src">Files</span><span>Inspection checklist (PDF)</span></li>
+        </ul>
+        <p class="mini-note">Example search with made-up entries.</p>
       </figure>
     </div>
   </article>
 
 </div>
+</section>
 
 <!-- ═══════ FOOD ═══════ -->
-<h2 class="section-label" id="food">Food</h2>
+<section class="sb-section" id="food" aria-labelledby="food-h">
+<h2 class="section-label" id="food-h">Food</h2>
 <div class="projects">
 
-  <article class="project-card">
+  <article class="project-card" id="bakery">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-platform">
@@ -233,18 +335,21 @@
         <div class="case-row"><dt>What we built</dt><dd>A brand identity and design system, research into the state&rsquo;s cottage-food law, and an order page.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>The bakery now has one consistent look to use everywhere, and a clear picture of what the law allows it to sell from home. The order page is still being built.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">Where it stands</figcaption>
+      <figure class="case-visual" data-player="steps" data-name="where the bakery project stands" aria-labelledby="bakery-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="bakery-cap">Where it stands</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
         <ol class="flow">
-          <li>Brand and design system <span class="flow-state">Done</span></li>
-          <li>Cottage-food law research <span class="flow-state">Done</span></li>
-          <li>Order page <span class="flow-state flow-state-open">In progress</span></li>
+          <li class="rv">Brand and design system <span class="flow-state">Done</span></li>
+          <li class="rv">Cottage-food law research <span class="flow-state">Done</span></li>
+          <li class="rv flow-open">Order page <span class="flow-state flow-state-open">In progress</span></li>
         </ol>
       </figure>
     </div>
   </article>
 
-  <article class="project-card">
+  <article class="project-card" id="deli">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-platform">
@@ -263,25 +368,30 @@
         <div class="case-row"><dt>What we built</dt><dd>A customer ordering app, now running on a test version of the site before it goes live.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>Not live yet. When it launches, customers will be able to order without calling or waiting in line.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">How ordering will work</figcaption>
+      <figure class="case-visual" data-player="steps" data-name="how deli ordering will work" aria-labelledby="deli-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="deli-cap">How ordering will work</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
         <ol class="flow">
-          <li>Open the menu on a phone</li>
-          <li>Pick items</li>
-          <li>Place the order</li>
-          <li>Pick it up</li>
+          <li class="rv">Open the menu on a phone</li>
+          <li class="rv">Pick items</li>
+          <li class="rv">Place the order</li>
+          <li class="rv">Pick it up</li>
         </ol>
       </figure>
     </div>
   </article>
 
 </div>
+</section>
 
 <!-- ═══════ MARKETING & CUSTOMER MESSAGES ═══════ -->
-<h2 class="section-label" id="messages">Marketing &amp; customer messages</h2>
+<section class="sb-section" id="messages" aria-labelledby="messages-h">
+<h2 class="section-label" id="messages-h">Marketing &amp; customer messages</h2>
 <div class="projects">
 
-  <article class="project-card">
+  <article class="project-card" id="social">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-orchestration">
@@ -300,18 +410,21 @@
         <div class="case-row"><dt>What we built</dt><dd>Scheduled posting, follower growth and a daily digest across X, LinkedIn and Instagram.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>Posts go out on schedule, and the owner reads one short summary each day instead of checking three apps.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">One routine, three networks</figcaption>
+      <figure class="case-visual" data-player="steps" data-name="the posting routine" aria-labelledby="social-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="social-cap">One routine, three networks</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
         <ol class="flow">
-          <li>Posts scheduled ahead</li>
-          <li>Published on X, LinkedIn, Instagram</li>
-          <li>Daily digest to the owner</li>
+          <li class="rv">Posts scheduled ahead</li>
+          <li class="rv">Published on X, LinkedIn, Instagram</li>
+          <li class="rv">Daily digest to the owner</li>
         </ol>
       </figure>
     </div>
   </article>
 
-  <article class="project-card">
+  <article class="project-card" id="coach">
     <div class="project-info">
       <div class="project-header">
         <div class="project-mark mark-orchestration">
@@ -330,12 +443,15 @@
         <div class="case-row"><dt>What we built</dt><dd>A demo website built live during one conversation, plus an assistant that drafts emails and does research.</dd></div>
         <div class="case-row"><dt>What changed</dt><dd>The owner saw a working site take shape during the conversation, with an assistant ready to take on email drafts and research.</dd></div>
       </dl>
-      <figure class="case-visual">
-        <figcaption class="case-visual-cap">One conversation</figcaption>
+      <figure class="case-visual" data-player="steps" data-name="the one-conversation build" aria-labelledby="coach-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="coach-cap">One conversation</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
         <ol class="flow">
-          <li>Talk through the business</li>
-          <li>Demo site built while we talk</li>
-          <li>Assistant drafts emails and research</li>
+          <li class="rv">Talk through the business</li>
+          <li class="rv">Demo site built while we talk</li>
+          <li class="rv">Assistant drafts emails and research</li>
         </ol>
       </figure>
     </div>
@@ -361,62 +477,71 @@
         <div class="case-row"><dt>What changed</dt><dd>Routine questions get answered right away, and the owner only steps in for what needs a person &mdash; anything risky waits for their OK.</dd></div>
       </dl>
 
-      <figure class="case-visual agent-diagram" aria-labelledby="agent-diagram-cap">
-        <figcaption class="case-visual-cap" id="agent-diagram-cap">How the assistant works</figcaption>
-        <ol class="agent-steps">
-          <li class="agent-step">
-            <span class="agent-step-title">A message comes in</span>
-            <span class="agent-step-text">A customer, or the owner, writes on WhatsApp.</span>
-          </li>
-          <li class="agent-step">
-            <span class="agent-step-title">The assistant reads it</span>
-            <span class="agent-step-text">It works out what is being asked and what it needs to look up or do.</span>
-          </li>
-          <li class="agent-step">
-            <span class="agent-step-title">It uses the business&rsquo;s tools</span>
-            <ul class="agent-tools" aria-label="Tools">
-              <li>Calendar</li>
-              <li>Email</li>
-              <li>Orders</li>
-              <li>Files</li>
-            </ul>
-          </li>
-          <li class="agent-step agent-step-gate">
-            <span class="agent-step-title">Owner approval</span>
-            <span class="agent-step-text">Anything risky waits for the owner&rsquo;s OK before it happens.</span>
-          </li>
-          <li class="agent-step">
-            <span class="agent-step-title">The reply goes back</span>
-            <span class="agent-step-text">The answer arrives in the same WhatsApp chat.</span>
-          </li>
-        </ol>
-      </figure>
+      <div class="wa" data-player="chat" data-name="the WhatsApp conversation">
+        <div class="mini-head wa-head">
+          <p class="demo-banner"><strong>Demo</strong> Mock-up of a test conversation. The business, the customer and every detail are made up.</p>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
 
-      <figure class="chat-demo" aria-labelledby="chat-demo-cap">
-        <p class="demo-banner"><strong>Demo</strong> Mock-up of a test conversation. The business, the customer and every detail are made up.</p>
-        <ol class="chat" aria-label="Mock WhatsApp conversation">
-          <li class="chat-msg chat-in"><span class="sr-only">Customer: </span>Hi! Can I get a dozen everything bagels for pickup Saturday morning?<span class="chat-time">9:02</span></li>
-          <li class="chat-msg chat-out"><span class="sr-only">Assistant: </span>Sure. A dozen everything bagels for Saturday. What time works best &mdash; 8, 9 or 10&nbsp;AM?<span class="chat-time">9:02</span></li>
-          <li class="chat-msg chat-in"><span class="sr-only">Customer: </span>9, please. Could you also do a custom birthday cake for Sunday?<span class="chat-time">9:03</span></li>
-          <li class="chat-msg chat-out"><span class="sr-only">Assistant: </span>You&rsquo;re booked for 9:00&nbsp;AM Saturday. For the custom cake, I&rsquo;ve asked the owner to confirm &mdash; I&rsquo;ll message you back here.<span class="chat-time">9:03</span></li>
-          <li class="chat-note">Owner approved the cake order</li>
-          <li class="chat-msg chat-out"><span class="sr-only">Assistant: </span>Good news &mdash; the owner can do the cake for Sunday. You&rsquo;ll get a reminder the day before.<span class="chat-time">9:11</span></li>
-        </ol>
-        <figcaption class="chat-cap" id="chat-demo-cap">Demo: the assistant takes an order, books a pickup time, and checks with the owner before agreeing to a custom job.</figcaption>
-      </figure>
+        <figure class="chat-demo" aria-labelledby="chat-demo-cap">
+          <ol class="chat" aria-label="Mock WhatsApp conversation">
+            <li class="chat-msg chat-in rv"><span class="sr-only">Customer: </span>Hi! Can I get a dozen everything bagels for pickup Saturday morning?<span class="chat-time">9:02</span></li>
+            <li class="chat-msg chat-out rv"><span class="sr-only">Assistant: </span>Sure. A dozen everything bagels for Saturday. What time works best &mdash; 8, 9 or 10&nbsp;AM?<span class="chat-time">9:02</span></li>
+            <li class="chat-msg chat-in rv"><span class="sr-only">Customer: </span>9, please. Could you also do a custom birthday cake for Sunday?<span class="chat-time">9:03</span></li>
+            <li class="chat-msg chat-out rv"><span class="sr-only">Assistant: </span>You&rsquo;re booked for 9:00&nbsp;AM Saturday. For the custom cake, I&rsquo;ve asked the owner to confirm &mdash; I&rsquo;ll message you back here.<span class="chat-time">9:03</span></li>
+            <li class="chat-note rv">Owner approved the cake order</li>
+            <li class="chat-msg chat-out rv"><span class="sr-only">Assistant: </span>Good news &mdash; the owner can do the cake for Sunday. You&rsquo;ll get a reminder the day before.<span class="chat-time">9:11</span></li>
+            <li class="chat-typing" aria-hidden="true"><span></span><span></span><span></span></li>
+          </ol>
+          <figcaption class="chat-cap" id="chat-demo-cap">Demo: the assistant takes an order, books a pickup time, and checks with the owner before agreeing to a custom job.</figcaption>
+        </figure>
+
+        <figure class="case-visual agent-diagram" aria-labelledby="agent-diagram-cap">
+          <figcaption class="case-visual-cap" id="agent-diagram-cap">How the assistant works</figcaption>
+          <ol class="agent-steps">
+            <li class="agent-step">
+              <span class="agent-step-title">A message comes in</span>
+              <span class="agent-step-text">A customer, or the owner, writes on WhatsApp.</span>
+            </li>
+            <li class="agent-step">
+              <span class="agent-step-title">The assistant reads it</span>
+              <span class="agent-step-text">It works out what is being asked and what it needs to look up or do.</span>
+            </li>
+            <li class="agent-step">
+              <span class="agent-step-title">It uses the business&rsquo;s tools</span>
+              <ul class="agent-tools" aria-label="Tools">
+                <li>Calendar</li>
+                <li>Email</li>
+                <li>Orders</li>
+                <li>Files</li>
+              </ul>
+            </li>
+            <li class="agent-step agent-step-gate">
+              <span class="agent-step-title">Owner approval</span>
+              <span class="agent-step-text">Anything risky waits for the owner&rsquo;s OK before it happens.</span>
+            </li>
+            <li class="agent-step">
+              <span class="agent-step-title">The reply goes back</span>
+              <span class="agent-step-text">The answer arrives in the same WhatsApp chat.</span>
+            </li>
+          </ol>
+        </figure>
+      </div>
     </div>
   </article>
 
 </div>
+</section>
 
 <!-- ═══════ DEMOS ═══════ -->
-<h2 class="section-label" id="demos">Try the demos</h2>
+<section class="sb-section" id="demos" aria-labelledby="demos-h">
+<h2 class="section-label" id="demos-h">Try the demos</h2>
 <div class="projects sb-demos">
 
   <a class="project-card sb-demo-card" href="./forms-demo.html">
     <span class="project-info">
       <span class="sb-demo-title">Digital forms</span>
-      <span class="sb-demo-text">A contractor quote with two signatures, a booking form, a pre-order form and a job checklist with a photo. Fill one in, sign it, and download the PDF it makes.</span>
+      <span class="sb-demo-text">A contractor quote with two signatures, a booking form, a pre-order form and a job checklist with a photo. Fill one in, sign it, and download the PDF it makes &mdash; or press &ldquo;Watch it fill itself&rdquo;.</span>
       <span class="sb-demo-note">Runs in your browser &middot; nothing is sent</span>
     </span>
   </a>
@@ -424,7 +549,7 @@
   <a class="project-card sb-demo-card" href="./pricing-demo.html">
     <span class="project-info">
       <span class="sb-demo-title">Card-shop pricing</span>
-      <span class="sb-demo-text">A daily pricing dashboard on a made-up catalogue: listings, suggested price changes, and the summary the owner would get each morning.</span>
+      <span class="sb-demo-text">Watch a daily pricing check run on a made-up catalogue: each listing checked, new prices suggested, and big changes held for a person.</span>
       <span class="sb-demo-note">Made-up cards and prices &middot; illustrative rule</span>
     </span>
   </a>
@@ -432,15 +557,17 @@
   <a class="project-card sb-demo-card" href="#whatsapp">
     <span class="project-info">
       <span class="sb-demo-title">WhatsApp assistant</span>
-      <span class="sb-demo-text">How the assistant decides what to do, and a mock-up conversation where it takes an order and checks with the owner.</span>
+      <span class="sb-demo-text">A mock-up conversation where the assistant takes an order and checks with the owner, shown next to how it decides what to do.</span>
       <span class="sb-demo-note">On this page &middot; mock-up</span>
     </span>
   </a>
 
 </div>
+</section>
 
 <!-- ═══════ FIRST DAY ═══════ -->
-<h2 class="section-label" id="first-day">How a first day works</h2>
+<section class="sb-section" id="first-day" aria-labelledby="first-day-h">
+<h2 class="section-label" id="first-day-h">How a first day works</h2>
 <div class="projects">
   <ol class="first-day">
     <li class="first-day-step">
@@ -465,8 +592,18 @@
     </li>
   </ol>
 </div>
+</section>
 
 </main>
+
+<div class="tour" role="region" aria-label="Guided tour" hidden>
+  <p class="tour-text" aria-live="polite"><span class="tour-count" data-tour-count></span> <span data-tour-text></span></p>
+  <div class="tour-btns">
+    <button type="button" class="ctl" data-tour-prev>Back</button>
+    <button type="button" class="btn btn-primary tour-next" data-tour-next>Next</button>
+    <button type="button" class="ctl" data-tour-close>End tour</button>
+  </div>
+</div>
 
 <footer class="page-footer">
   <div class="footer-divider"></div>

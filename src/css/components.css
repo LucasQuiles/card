@@ -331,3 +331,61 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* ─── Self-playing demos (shared: small-business page + both demo pages) ──
+   player.js writes data-state on the demo root. The markup is the END state;
+   while a demo is ready/playing/paused, every `.rv` part stays hidden until a
+   step marks it `.is-on`. data-state="ended" or "static" (reduced motion)
+   shows the finished picture. visibility (not just opacity) keeps unplayed
+   parts out of hit-testing and contrast checks. */
+.rv {
+  transition:
+    opacity 0.45s var(--ease-entrance),
+    transform 0.45s var(--ease-entrance),
+    visibility 0.45s;
+}
+
+:is([data-state='ready'], [data-state='playing'], [data-state='paused']) .rv:not(.is-on) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--space-1_5));
+}
+
+/* Small control button. player.js fills `.ctl.play-ctl` with Pause / Play /
+   Replay and unhides it; the guided tour reuses the same skin. */
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  padding: var(--space-1) var(--space-2_5);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-row);
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ctl:hover {
+  color: var(--text-primary);
+  border-color: var(--tint-45);
+}
+
+.ctl[hidden] { display: none; }
+
+.ctl svg {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+/* Header strip of a demo: caption on the left, control on the right. */
+.mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
