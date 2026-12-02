@@ -640,10 +640,11 @@
   color: var(--text-secondary);
 }
 
-/* Small uppercase label inside a micro-demo panel (register, board, report). */
+/* Label inside a micro-demo panel (register, board, report): the demo
+   caption's look (.case-visual-cap) one step tighter. */
 .mini-label {
   margin-bottom: var(--space-1_5);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: var(--fw-medium);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -721,15 +722,16 @@
   padding: 0 var(--space-1_5);
   border: 1px solid var(--demo-accent-border);
   border-radius: var(--radius-xs);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
+  white-space: nowrap;
   color: var(--demo-accent);
 }
 
 /* Sold-out switch on the register (decoration; the label says what it is). */
 .mb-switch {
   position: relative;
-  width: var(--space-6);
-  height: var(--space-3_5);
+  width: var(--size-switch-w);
+  height: var(--size-switch-h);
   border-radius: var(--radius-row);
   background: var(--tint-12);
   transition: background 0.3s ease;
@@ -740,8 +742,8 @@
   position: absolute;
   top: var(--space-0_5);
   left: var(--space-0_5);
-  width: calc(var(--space-3_5) - var(--space-1));
-  height: calc(var(--space-3_5) - var(--space-1));
+  width: calc(var(--size-switch-h) - 2 * var(--space-0_5));
+  height: calc(var(--size-switch-h) - 2 * var(--space-0_5));
   border-radius: 50%;
   background: var(--text-secondary);
   transition: transform 0.3s var(--ease-entrance), background 0.3s ease;
@@ -751,7 +753,7 @@
 
 .mb-switch.is-on::after {
   background: var(--demo-accent);
-  transform: translateX(calc(var(--space-6) - var(--space-3_5)));
+  transform: translateX(calc(var(--size-switch-w) - var(--size-switch-h)));
 }
 
 .mb-switch-label {
@@ -767,9 +769,9 @@
   grid-template-columns: 1fr auto;
   align-items: end;
   justify-self: start;
-  min-width: 12rem;
+  min-width: var(--size-tag-min);
   padding: var(--space-2) var(--space-3);
-  border: var(--space-1) solid var(--eink-ink);
+  border: var(--size-tag-bezel) solid var(--eink-ink);
   border-radius: var(--radius-xs);
   background: var(--eink-paper);
   outline: 1px solid var(--border-hover);
@@ -779,8 +781,7 @@
 .mb-tag .mini-label {
   grid-column: 1 / -1;
   margin-bottom: var(--space-0_5);
-  color: var(--eink-ink);
-  opacity: 0.6;
+  color: var(--eink-ink-muted);
 }
 
 .mb-tag-name { font-size: 0.8125rem; }
@@ -818,7 +819,7 @@
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
   color: var(--text-primary);
-  transition: opacity 0.4s ease, background 0.3s ease;
+  transition: background 0.3s ease;
 }
 
 .ib-row + .ib-row { border-top: 1px solid var(--border); }
@@ -828,7 +829,10 @@
   box-shadow: inset var(--space-0_5) 0 0 var(--text-primary);
 }
 
-.ib-row.is-filed { opacity: 0.45; }
+.ib-row.is-filed .ib-from,
+.ib-row.is-filed .ib-subj { color: var(--text-tertiary); }
+
+.ib-row.is-filed .ib-from { font-weight: var(--fw-regular); }
 
 .ib-from {
   overflow: hidden;
@@ -848,7 +852,7 @@
   padding: var(--space-0_5) var(--space-2);
   border: 1px solid var(--border-hover);
   border-radius: var(--radius-xs);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   white-space: nowrap;
   color: var(--text-secondary);
 }
@@ -1580,14 +1584,18 @@
 }
 
 @media (max-width: 480px) {
+  /* Sender and folder share the top line; the subject gets the full width. */
   .ib-row {
     grid-template-columns: 1fr auto;
-    row-gap: 0;
+    gap: var(--space-0_5) var(--space-2);
   }
 
-  .ib-subj { grid-column: 1; }
+  .ib-subj {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
 
-  .ib-tag { grid-row: 1 / 3; grid-column: 2; }
+  .ib-tag { grid-area: 1 / 2; }
 
   .tour-btns { flex-wrap: wrap; }
 }

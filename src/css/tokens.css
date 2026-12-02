@@ -180,4 +180,9 @@
   --ring-hold: 0 0 0 3px rgb(245 158 11 / 16%);        /* a step waiting for a person */
   --eink-paper: #e8e6e0;          /* e-paper shelf label: the one light surface, a real device */
   --eink-ink: #16161a;            /* e-paper text, and the black frame of its refresh flash */
+  --eink-ink-muted: #55555a;      /* e-paper caption: ~6:1 on --eink-paper */
+  --size-switch-w: 24px;          /* sold-out toggle on the mock register */
+  --size-switch-h: 14px;
+  --size-tag-min: 12rem;          /* e-paper shelf label minimum width */
+  --size-tag-bezel: 4px;          /* e-paper label's dark device frame */
 }

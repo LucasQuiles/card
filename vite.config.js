@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { readFileSync } from 'fs';
+import { renderRows, renderTiles, renderReport } from './src/js/pricing-model.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -11,6 +12,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const partials = {
   quickActions: readFileSync(resolve(__dirname, 'src/partials/quick-actions.html'), 'utf-8'),
   poweredBy: readFileSync(resolve(__dirname, 'src/partials/powered-by.html'), 'utf-8'),
+  // The pricing demo's finished dashboard, rendered from the same module the
+  // page script animates, so the static markup can never drift from the data.
+  // (The dev server reads it at startup; restart after editing the model.)
+  pricingRows: renderRows(),
+  pricingTiles: renderTiles(),
+  pricingReport: renderReport(),
 };
 
 function htmlPartials() {
@@ -23,9 +30,10 @@ function htmlPartials() {
       handler(html) {
         // Replacement functions (not strings) so `$` in partials is never
         // interpreted as a String.replace special pattern.
-        return html
-          .replace(/<%-\s*quickActions\s*-?%>/g, () => partials.quickActions)
-          .replace(/<%-\s*poweredBy\s*-?%>/g, () => partials.poweredBy);
+        return html.replace(/<%-\s*(\w+)\s*-?%>/g, (token, name) => {
+          if (!(name in partials)) throw new Error(`Unknown HTML partial: ${token}`);
+          return partials[name];
+        });
       },
     },
   };

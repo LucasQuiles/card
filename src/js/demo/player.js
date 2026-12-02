@@ -61,7 +61,8 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
   };
   // CSS transitions and animations already in flight (a playhead gliding, a
   // panel sliding in) freeze and resume with the timeline.
-  const motion = () => root.getAnimations({ subtree: true });
+  // The control button's own hover transitions are left alone.
+  const motion = () => root.getAnimations({ subtree: true }).filter((a) => !a.effect?.target?.closest?.('.play-ctl'));
   const resumeMotion = () => motion().forEach((a) => a.playState === 'paused' && a.play());
 
   const ctl = {
@@ -146,7 +147,8 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
 }
 
 /** Count a number up (or down) in an element over `ms`; format(n) renders it.
-    A new count on the same node cancels the one in flight. */
+    A new count on the same node cancels the one in flight. The count holds
+    while its demo is paused, like the CSS motion around it. */
 const counting = new WeakMap();
 export function countTo(node, from, to, format, ms = 600) {
   cancelAnimationFrame(counting.get(node));
@@ -154,8 +156,12 @@ export function countTo(node, from, to, format, ms = 600) {
     node.textContent = format(to);
     return;
   }
-  const t0 = performance.now();
+  const host = node.closest('[data-state]');
+  let t0 = performance.now();
+  let last = t0;
   const frame = (now) => {
+    if (host?.dataset.state === 'paused') t0 += now - last;
+    last = now;
     const p = Math.min(1, (now - t0) / ms);
     node.textContent = format(from + (to - from) * (1 - (1 - p) ** 4));
     if (p < 1) counting.set(node, requestAnimationFrame(frame));
