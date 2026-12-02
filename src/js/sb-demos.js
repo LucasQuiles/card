@@ -249,7 +249,78 @@ function reviews(root) {
   });
 }
 
-const KINDS = { feed, day, loop, contract, search, steps: stepsList, chat, reviews };
+/* Menu boards: the latte price is edited once at the register; the TV board
+   row flashes to the new price and the e-paper label does its black-white
+   refresh. Then the muffin is switched to sold out and the board follows. */
+function boards(root) {
+  const usd = (n) => `$${n.toFixed(2)}`;
+  const [reg, tv] = root.querySelectorAll('.mb-rows');
+  const latteReg = reg.querySelector('[data-item=latte]');
+  const latteTv = tv.querySelector('[data-item=latte]');
+  const muffinTv = tv.querySelector('[data-item=muffin]');
+  const toggle = reg.querySelector('.mb-switch');
+  const tag = root.querySelector('.mb-tag');
+  const price = (el) => el.querySelector('[data-price]');
+  const latte = [latteReg, latteTv, tag].map(price);
+  const [from, to] = [4.5, Number(latte[0].textContent.slice(1))];
+  const steps = [
+    [600, () => latteReg.classList.add('is-editing')],
+    [450, () => countTo(latte[0], from, to, usd, 500)],
+    [800, () => {
+      latteReg.classList.remove('is-editing');
+      latteTv.classList.add('is-flash');
+      latte[1].textContent = usd(to);
+    }],
+    [450, () => tag.classList.add('is-refresh')],
+    [300, () => { latte[2].textContent = usd(to); }],
+    [1000, () => toggle.classList.add('is-on')],
+    [450, () => {
+      muffinTv.classList.add('is-out', 'is-flash');
+      on(muffinTv.querySelector('.mb-soldout'));
+    }],
+  ];
+  createPlayer(root, {
+    steps,
+    reset() {
+      latte.forEach((el) => countTo(el, from, from, usd, 1));
+      [latteReg, latteTv, muffinTv].forEach((el) => el.classList.remove('is-editing', 'is-flash', 'is-out'));
+      tag.classList.remove('is-refresh');
+      toggle.classList.remove('is-on');
+      root.querySelectorAll('.rv').forEach(off);
+    },
+  });
+}
+
+/* Inbox: each email gets its folder in turn; filed ones dim. The morning
+   report then counts up what was sorted. Counts come from the markup. */
+function inbox(root) {
+  const rows = [...root.querySelectorAll('.ib-row')];
+  const counts = [...root.querySelectorAll('[data-count]')];
+  const totals = counts.map((c) => rows.filter((r) => r.dataset.bin === c.dataset.count).length);
+  const report = root.querySelector('.ib-report');
+  const whole = (n) => String(Math.round(n));
+  const steps = rows.map((row, k) => [k ? 380 : 500, () => {
+    toggleOnly(rows, k, 'is-scan');
+    on(row.querySelector('.ib-tag'));
+    row.classList.toggle('is-filed', row.dataset.bin !== 'you');
+  }]);
+  steps.push([600, () => {
+    toggleOnly(rows, -1, 'is-scan');
+    on(report);
+    counts.forEach((c, k) => countTo(c, 0, totals[k], whole, 700));
+  }]);
+  createPlayer(root, {
+    steps,
+    threshold: 0.3,
+    reset() {
+      rows.forEach((r) => r.classList.remove('is-filed', 'is-scan'));
+      root.querySelectorAll('.rv').forEach(off);
+      counts.forEach((c) => countTo(c, 0, 0, whole, 1));
+    },
+  });
+}
+
+const KINDS = { feed, day, loop, contract, search, steps: stepsList, chat, reviews, boards, inbox };
 
 export function initDemos() {
   document.querySelectorAll('[data-player]').forEach((root) => KINDS[root.dataset.player]?.(root));

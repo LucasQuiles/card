@@ -39,6 +39,10 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
   };
   const state = () => root.dataset.state;
 
+  // `left` is what remains of the current step's wait after a pause, so a
+  // resume picks up mid-beat instead of restarting the step.
+  let dueAt = 0;
+  let left = null;
   const tick = () => {
     if (i >= steps.length) {
       timer = null;
@@ -46,18 +50,26 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
       return;
     }
     const [wait, fn] = steps[i];
+    const ms = left ?? wait;
+    left = null;
+    dueAt = performance.now() + ms;
     timer = setTimeout(() => {
       i += 1;
       fn();
       tick();
-    }, wait);
+    }, ms);
   };
+  // CSS transitions and animations already in flight (a playhead gliding, a
+  // panel sliding in) freeze and resume with the timeline.
+  const motion = () => root.getAnimations({ subtree: true });
+  const resumeMotion = () => motion().forEach((a) => a.playState === 'paused' && a.play());
 
   const ctl = {
     root,
     play() {
       if (state() === 'playing') return;
       if (state() === 'ended') ctl.rewind();
+      if (state() === 'paused') resumeMotion();
       userPaused = false;
       setState('playing');
       tick();
@@ -66,12 +78,16 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
       if (state() !== 'playing') return;
       clearTimeout(timer);
       timer = null;
+      left = Math.max(0, dueAt - performance.now());
+      motion().forEach((a) => a.pause());
       userPaused = byUser;
       setState('paused');
     },
     rewind() {
       clearTimeout(timer);
       timer = null;
+      left = null;
+      resumeMotion();
       i = 0;
       reset();
       setState('ready');
@@ -84,6 +100,8 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
     finish() {
       clearTimeout(timer);
       timer = null;
+      left = null;
+      resumeMotion();
       while (i < steps.length) steps[i++][1]();
       setState('ended');
     },

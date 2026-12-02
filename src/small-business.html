@@ -87,6 +87,7 @@
     <a href="#trades">Trades &amp; services</a>
     <a href="#food">Food</a>
     <a href="#messages">Marketing &amp; messages</a>
+    <a href="#office">Office &amp; admin</a>
     <a href="#demos">Try the demos</a>
     <a href="#first-day">How a first day works</a>
   </div>
@@ -231,36 +232,38 @@
           <button type="button" role="tab" id="ct-tab-2" aria-controls="ct-panel-2" aria-selected="false" tabindex="-1">2. Sign</button>
           <button type="button" role="tab" id="ct-tab-3" aria-controls="ct-panel-3" aria-selected="true">3. Contract</button>
         </div>
-        <div class="ct-panel" id="ct-panel-1" role="tabpanel" aria-labelledby="ct-tab-1">
-          <ul class="ct-items">
-            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Remove old cabinets</span><span class="ct-price">$900</span></li>
-            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Install new cabinets</span><span class="ct-price">$3,200</span></li>
-            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Paint kitchen walls</span><span class="ct-price">$1,100</span></li>
-            <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Tile backsplash</span><span class="ct-price">$1,400</span></li>
-          </ul>
-          <p class="ct-total">Total adds itself up <strong data-total>$6,600</strong></p>
-        </div>
-        <div class="ct-panel" id="ct-panel-2" role="tabpanel" aria-labelledby="ct-tab-2">
-          <div class="ct-sigs">
-            <div class="ct-sig">
-              <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M6 34 C 14 8, 24 8, 26 30 S 38 44, 46 24 S 58 6, 64 28 S 78 40, 88 22 S 102 14, 110 30 S 126 38, 136 20 L 144 28 S 166 36, 194 16"/></svg>
-              <span class="ct-sig-who">Homeowner signs &middot; Jordan Sample</span>
-            </div>
-            <div class="ct-sig">
-              <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M8 30 C 18 12, 30 10, 32 26 S 42 40, 52 20 L 60 34 S 74 12, 86 26 S 100 38, 112 18 S 130 30, 142 24 S 170 14, 192 26"/></svg>
-              <span class="ct-sig-who">Contractor signs &middot; Pat Example</span>
+        <div class="ct-stage">
+          <div class="ct-panel" id="ct-panel-1" role="tabpanel" aria-labelledby="ct-tab-1">
+            <ul class="ct-items">
+              <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Remove old cabinets</span><span class="ct-price">$900</span></li>
+              <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Install new cabinets</span><span class="ct-price">$3,200</span></li>
+              <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Paint kitchen walls</span><span class="ct-price">$1,100</span></li>
+              <li class="ct-item"><span class="ct-box" aria-hidden="true"></span><span>Tile backsplash</span><span class="ct-price">$1,400</span></li>
+            </ul>
+            <p class="ct-total">Total adds itself up <strong data-total>$6,600</strong></p>
+          </div>
+          <div class="ct-panel" id="ct-panel-2" role="tabpanel" aria-labelledby="ct-tab-2">
+            <div class="ct-sigs">
+              <div class="ct-sig">
+                <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M6 34 C 14 8, 24 8, 26 30 S 38 44, 46 24 S 58 6, 64 28 S 78 40, 88 22 S 102 14, 110 30 S 126 38, 136 20 L 144 28 S 166 36, 194 16"/></svg>
+                <span class="ct-sig-who">Homeowner signs &middot; Jordan Sample</span>
+              </div>
+              <div class="ct-sig">
+                <svg class="ct-ink" viewBox="0 0 200 48" aria-hidden="true"><path pathLength="1" d="M8 30 C 18 12, 30 10, 32 26 S 42 40, 52 20 L 60 34 S 74 12, 86 26 S 100 38, 112 18 S 130 30, 142 24 S 170 14, 192 26"/></svg>
+                <span class="ct-sig-who">Contractor signs &middot; Pat Example</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="ct-panel" id="ct-panel-3" role="tabpanel" aria-labelledby="ct-tab-3">
-          <div class="ct-docs">
-            <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><span class="ct-doc-name">Signed contract (PDF)</span><span class="ct-stamp">Demo</span></div>
-            <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><span class="ct-doc-name">Itemized receipt (PDF)</span><span class="ct-stamp">Demo</span></div>
+          <div class="ct-panel" id="ct-panel-3" role="tabpanel" aria-labelledby="ct-tab-3">
+            <div class="ct-docs">
+              <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><span class="ct-doc-name">Signed contract (PDF)</span><span class="ct-stamp">Demo</span></div>
+              <div class="ct-doc rv"><span class="ct-doc-lines" aria-hidden="true"></span><span class="ct-doc-name">Itemized receipt (PDF)</span><span class="ct-stamp">Demo</span></div>
+            </div>
+            <ul class="ct-sent">
+              <li class="rv">Emailed to the homeowner</li>
+              <li class="rv">Emailed to the contractor</li>
+            </ul>
           </div>
-          <ul class="ct-sent">
-            <li class="rv">Emailed to the homeowner</li>
-            <li class="rv">Emailed to the contractor</li>
-          </ul>
         </div>
         <p class="mini-note">Demo: made-up company, homeowner and prices.</p>
       </figure>
@@ -379,6 +382,60 @@
           <li class="rv">Place the order</li>
           <li class="rv">Pick it up</li>
         </ol>
+      </figure>
+    </div>
+  </article>
+
+  <article class="project-card" id="boards">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-infra">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Menu boards and price labels</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Caf&eacute;s &middot; retail</span>
+            <span class="badge badge-private">Prototype</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>A price change means updating the register, reprinting the menu and swapping the little shelf tags by hand.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A prototype that reads prices and sold-out items from the register and updates the TV menu boards and the small electronic price labels in the case. It only shows what the register says; it never sets a price.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>Running on test data, not yet in a shop. The goal: change a price once, and every screen in the shop follows.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="boards" data-name="the price change" aria-labelledby="boards-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="boards-cap">Change it once, every screen follows</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <div class="mb">
+          <div class="mb-panel">
+            <p class="mini-label">Register</p>
+            <ul class="mb-rows">
+              <li class="mb-row" data-item="latte"><span>Latte</span><span class="mb-price" data-price>$4.75</span></li>
+              <li class="mb-row" data-item="muffin"><span>Blueberry muffin</span><span class="mb-switch is-on" aria-hidden="true"></span><span class="mb-switch-label">Sold out</span></li>
+              <li class="mb-row"><span>Iced tea</span><span class="mb-price">$3.00</span></li>
+            </ul>
+          </div>
+          <div class="mb-screens">
+            <div class="mb-panel mb-tv">
+              <p class="mini-label">Menu board</p>
+              <ul class="mb-rows">
+                <li class="mb-row" data-item="latte"><span>Latte</span><span class="mb-price" data-price>$4.75</span></li>
+                <li class="mb-row is-out" data-item="muffin"><span>Blueberry muffin</span><span class="mb-price">$3.25</span><span class="mb-soldout rv">Sold out</span></li>
+                <li class="mb-row"><span>Iced tea</span><span class="mb-price">$3.00</span></li>
+              </ul>
+            </div>
+            <div class="mb-tag" data-item="latte">
+              <span class="mini-label">Shelf label</span>
+              <span class="mb-tag-name">Latte</span>
+              <span class="mb-tag-price" data-price>$4.75</span>
+            </div>
+          </div>
+        </div>
+        <p class="mini-note">Prototype on made-up items and prices.</p>
       </figure>
     </div>
   </article>
@@ -577,6 +634,58 @@
           </ol>
         </figure>
       </div>
+    </div>
+  </article>
+
+</div>
+</section>
+
+<!-- ═══════ OFFICE & ADMIN ═══════ -->
+<section class="sb-section" id="office" aria-labelledby="office-h">
+<h2 class="section-label" id="office-h">Office &amp; admin</h2>
+<div class="projects">
+
+  <article class="project-card" id="inbox">
+    <div class="project-info">
+      <div class="project-header">
+        <div class="project-mark mark-orchestration">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.34 3-3 3s-3-1.34-3-3H5V5h14v10z"/></svg>
+        </div>
+        <div>
+          <h3 class="project-name">Inbox clean-up and a morning report</h3>
+          <div class="badges">
+            <span class="badge badge-platform">Any small business</span>
+            <span class="badge badge-highlight">Live</span>
+          </div>
+        </div>
+      </div>
+      <dl class="case">
+        <div class="case-row"><dt>Before</dt><dd>An inbox full of receipts, shipping notices and promotions, with the few emails that matter buried in between.</dd></div>
+        <div class="case-row"><dt>What we built</dt><dd>A morning clean-up that files old, low-value mail into labelled folders and blocks known scams, then sends one short report of what needs the owner. Starred mail and new unread mail stay put, and a weekly check makes sure the filters aren&rsquo;t hiding anything important.</dd></div>
+        <div class="case-row"><dt>What changed</dt><dd>The day starts with a short list instead of a full inbox. Nothing is deleted: anything filed can be put back.</dd></div>
+      </dl>
+      <figure class="case-visual" data-player="inbox" data-name="the morning clean-up" aria-labelledby="inbox-cap">
+        <div class="mini-head">
+          <figcaption class="case-visual-cap" id="inbox-cap">Eight emails, sorted before you sit down</figcaption>
+          <button type="button" class="ctl play-ctl" hidden></button>
+        </div>
+        <ul class="ib-list">
+          <li class="ib-row" data-bin="you"><span class="ib-from">Sample Supply Co.</span><span class="ib-subj">Invoice 1042 is due Friday</span><span class="ib-tag ib-tag-you rv">Needs you</span></li>
+          <li class="ib-row is-filed" data-bin="filed"><span class="ib-from">Weekly Deals</span><span class="ib-subj">48 hours only: 20% off everything</span><span class="ib-tag rv">Promotions</span></li>
+          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Parcel tracking</span><span class="ib-subj">Your package was delivered</span><span class="ib-tag rv">Orders</span></li>
+          <li class="ib-row" data-bin="you"><span class="ib-from">Jordan (customer)</span><span class="ib-subj">Can I move my pickup to 3 PM?</span><span class="ib-tag ib-tag-you rv">Needs you</span></li>
+          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Marketplace</span><span class="ib-subj">You made a sale: blue ceramic mug</span><span class="ib-tag rv">Orders</span></li>
+          <li class="ib-row is-filed" data-bin="filed"><span class="ib-from">Prize Department</span><span class="ib-subj">You&rsquo;ve won a gift card! Claim now</span><span class="ib-tag ib-tag-scam rv">Scam, blocked</span></li>
+          <li class="ib-row is-filed" data-bin="orders"><span class="ib-from">Label service</span><span class="ib-subj">Receipt for 3 shipping labels</span><span class="ib-tag rv">Orders</span></li>
+          <li class="ib-row is-filed" data-bin="filed"><span class="ib-from">Webinar invite</span><span class="ib-subj">7 tips to grow your business</span><span class="ib-tag rv">Promotions</span></li>
+        </ul>
+        <div class="ib-report rv">
+          <p class="mini-label">Morning report</p>
+          <p><strong data-count="you">2</strong> need you: an invoice due Friday and a pickup change.</p>
+          <p><strong data-count="orders">3</strong> order and shipping emails filed. <strong data-count="filed">3</strong> promotions and scams cleared.</p>
+        </div>
+        <p class="mini-note">Demo: made-up senders and emails. Nothing is deleted.</p>
+      </figure>
     </div>
   </article>
 

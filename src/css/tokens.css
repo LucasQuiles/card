@@ -178,4 +178,6 @@
   --shadow-tour: 0 12px 40px rgb(0 0 0 / 60%);
   --ring-active: 0 0 0 3px rgb(255 255 255 / 9%);      /* the step a demo is on right now */
   --ring-hold: 0 0 0 3px rgb(245 158 11 / 16%);        /* a step waiting for a person */
+  --eink-paper: #e8e6e0;          /* e-paper shelf label: the one light surface, a real device */
+  --eink-ink: #16161a;            /* e-paper text, and the black frame of its refresh flash */
 }

@@ -640,6 +640,246 @@
   color: var(--text-secondary);
 }
 
+/* Small uppercase label inside a micro-demo panel (register, board, report). */
+.mini-label {
+  margin-bottom: var(--space-1_5);
+  font-size: 0.625rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* ─── Menu boards: register → TV board + e-paper label ─── */
+.mb {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.mb-screens {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.mb-panel {
+  padding: var(--space-2_5) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+}
+
+.mb-tv { background: var(--tint-03); }
+
+.mb-rows {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+}
+
+.mb-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1_5);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.mb-row > :first-child { margin-right: auto; }
+
+.mb-price {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+/* The register field being edited: a quiet ring, like a focused input. */
+.mb-row.is-editing {
+  background: var(--tint-05);
+  box-shadow: var(--ring-active);
+}
+
+.mb-row.is-editing .mb-price { color: var(--text-primary); }
+
+/* A board row that just changed glows once. */
+.mb-row.is-flash { animation: mb-flash 1.1s var(--ease-entrance); }
+
+@keyframes mb-flash {
+  from { background: var(--tint-12); }
+  to { background: transparent; }
+}
+
+.mb-row.is-out > :first-child,
+.mb-row.is-out .mb-price {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+.mb-soldout {
+  padding: 0 var(--space-1_5);
+  border: 1px solid var(--demo-accent-border);
+  border-radius: var(--radius-xs);
+  font-size: 0.625rem;
+  color: var(--demo-accent);
+}
+
+/* Sold-out switch on the register (decoration; the label says what it is). */
+.mb-switch {
+  position: relative;
+  width: var(--space-6);
+  height: var(--space-3_5);
+  border-radius: var(--radius-row);
+  background: var(--tint-12);
+  transition: background 0.3s ease;
+}
+
+.mb-switch::after {
+  content: '';
+  position: absolute;
+  top: var(--space-0_5);
+  left: var(--space-0_5);
+  width: calc(var(--space-3_5) - var(--space-1));
+  height: calc(var(--space-3_5) - var(--space-1));
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform 0.3s var(--ease-entrance), background 0.3s ease;
+}
+
+.mb-switch.is-on { background: var(--demo-accent-border); }
+
+.mb-switch.is-on::after {
+  background: var(--demo-accent);
+  transform: translateX(calc(var(--space-6) - var(--space-3_5)));
+}
+
+.mb-switch-label {
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+/* E-paper shelf label: light, matte, and it refreshes the way e-ink does,
+   a quick black-white blink before the new price settles. */
+.mb-tag {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  justify-self: start;
+  min-width: 12rem;
+  padding: var(--space-2) var(--space-3);
+  border: var(--space-1) solid var(--eink-ink);
+  border-radius: var(--radius-xs);
+  background: var(--eink-paper);
+  outline: 1px solid var(--border-hover);
+  color: var(--eink-ink);
+}
+
+.mb-tag .mini-label {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-0_5);
+  color: var(--eink-ink);
+  opacity: 0.6;
+}
+
+.mb-tag-name { font-size: 0.8125rem; }
+
+.mb-tag-price {
+  font-size: 1.375rem;
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.mb-tag.is-refresh { animation: eink 0.6s steps(1, end); }
+
+@keyframes eink {
+  0% { background: var(--eink-ink); color: var(--eink-paper); }
+  33% { background: var(--eink-paper); color: var(--eink-paper); }
+  66% { background: var(--eink-ink); color: var(--eink-ink); }
+  100% { background: var(--eink-paper); color: var(--eink-ink); }
+}
+
+/* ─── Inbox clean-up: each email gets its folder, then the report ─── */
+.ib-list {
+  list-style: none;
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  overflow: hidden;
+  font-size: 0.8125rem;
+}
+
+.ib-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-primary);
+  transition: opacity 0.4s ease, background 0.3s ease;
+}
+
+.ib-row + .ib-row { border-top: 1px solid var(--border); }
+
+.ib-row.is-scan {
+  background: var(--tint-08);
+  box-shadow: inset var(--space-0_5) 0 0 var(--text-primary);
+}
+
+.ib-row.is-filed { opacity: 0.45; }
+
+.ib-from {
+  overflow: hidden;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ib-subj {
+  overflow: hidden;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ib-tag {
+  padding: var(--space-0_5) var(--space-2);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-xs);
+  font-size: 0.625rem;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.ib-tag-you {
+  border-color: var(--demo-accent-border);
+  background: var(--demo-accent-bg);
+  color: var(--demo-accent);
+}
+
+.ib-tag-scam { text-decoration: line-through; }
+
+.ib-report {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding: var(--space-2_5) var(--space-3);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-row);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.ib-report .mini-label { margin-bottom: 0; }
+
+.ib-report strong {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
 /* ─── Contractor: Quote → Sign → Contract tabs ─── */
 .ct-tabs {
   display: flex;
@@ -674,14 +914,19 @@
   color: var(--text-primary);
 }
 
-.ct-panel {
-  min-height: 11rem;
-  animation: panel-in 0.4s var(--ease-entrance);
-}
+.ct-panel { min-height: 11rem; }
+
+/* Applied as a panel is revealed, so each tab change slides in once. */
+.ct-panel:not([hidden]) { animation: panel-in 0.4s var(--ease-entrance); }
 
 .ct-panel + .ct-panel:not([hidden]) { margin-top: var(--space-3); }
 
-.ct-tabs:not([hidden]) ~ .ct-panel + .ct-panel { margin-top: 0; }
+/* With tabs on, the panels share one grid cell: the stage is always as tall
+   as the tallest panel, so switching tabs never moves the page. Hidden
+   panels keep their space but stay invisible (and out of the a11y tree). */
+.ct-tabs:not([hidden]) + .ct-stage { display: grid; }
+.ct-tabs:not([hidden]) + .ct-stage > .ct-panel { grid-area: 1 / 1; margin-top: 0; }
+.ct-tabs:not([hidden]) + .ct-stage > .ct-panel[hidden] { display: block; visibility: hidden; }
 
 @keyframes panel-in {
   from { opacity: 0; transform: translateX(var(--space-2)); }
@@ -1335,5 +1580,14 @@
 }
 
 @media (max-width: 480px) {
+  .ib-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+  }
+
+  .ib-subj { grid-column: 1; }
+
+  .ib-tag { grid-row: 1 / 3; grid-column: 2; }
+
   .tour-btns { flex-wrap: wrap; }
 }

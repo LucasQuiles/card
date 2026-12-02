@@ -369,6 +369,13 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
+/* Fixed width so Pause / Play / Replay swaps never reflow the caption beside it. */
+.play-ctl {
+  flex: none;
+  justify-content: center;
+  min-width: 5.5rem;
+}
+
 .ctl:hover {
   color: var(--text-primary);
   border-color: var(--tint-45);
