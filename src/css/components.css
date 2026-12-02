@@ -307,3 +307,27 @@
   letter-spacing: -0.02em;
   margin-bottom: var(--space-2);
 }
+
+/* ─── Demo banner (shared: small-business page + both demo pages) ─────────
+   Marks every made-up surface — demo forms, the pricing dashboard, the mock
+   chat — so a screenshot of fake data can never pass as a real business. */
+.demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--demo-accent-border);
+  border-radius: var(--radius-xs);
+  background: var(--demo-accent-bg);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.demo-banner strong {
+  font-weight: var(--fw-semibold);
+  color: var(--demo-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

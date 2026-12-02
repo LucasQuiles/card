@@ -5,9 +5,9 @@ import { readFileSync } from 'fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Shared HTML fragments injected into both pages via `<%- name %>` tokens.
+// Shared HTML fragments injected into every page via `<%- name %>` tokens.
 // A tiny transformIndexHtml plugin keeps this deterministic and dependency-free,
-// and runs for every HTML entry (index + portfolio) in dev and build alike.
+// and runs for every HTML entry in dev and build alike.
 const partials = {
   quickActions: readFileSync(resolve(__dirname, 'src/partials/quick-actions.html'), 'utf-8'),
   poweredBy: readFileSync(resolve(__dirname, 'src/partials/powered-by.html'), 'utf-8'),
@@ -41,6 +41,7 @@ export default defineConfig({
       input: {
         index: resolve(__dirname, 'src/index.html'),
         portfolio: resolve(__dirname, 'src/portfolio.html'),
+        smallBusiness: resolve(__dirname, 'src/small-business.html'),
       },
     },
   },

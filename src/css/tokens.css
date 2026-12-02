@@ -146,4 +146,18 @@
   --size-subtitle-max: 600px; /* .page-subtitle max-width */
   --size-project-mark: 44px;  /* .project-mark w/h */
   --size-project-mark-sm: 38px; /* .project-mark w/h @ max-width:480px */
+
+  /* ── Small-business page + demos support ── */
+
+  /* Demo marker: one amber accent (from the --mark-app family) so the
+     "DEMO — nothing is sent" banner reads as distinct from real content.
+     Text uses the solid tone: ~9:1 on --bg, clears WCAG AA. */
+  --demo-accent: rgb(245 158 11);
+  --demo-accent-bg: rgb(245 158 11 / 8%);
+  --demo-accent-border: rgb(245 158 11 / 35%);
+
+  /* Geometry that doesn't fit the 4px spacing scale. */
+  --size-chat-max: 400px;         /* mock WhatsApp chat column */
+  --size-bubble-max: 85%;         /* chat bubble max width (of the chat column) */
+  --size-dot: 10px;               /* schedule dots in the shop-automation visual */
 }

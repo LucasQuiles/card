@@ -1,4 +1,6 @@
-/* portfolio.css — portfolio.html-only visual rules.
+/* portfolio.css — sub-page shell: portfolio.html's rules, also loaded (before
+   their own sheet) by small-business.html and the demo pages for the shared
+   header, section labels, project cards, badges and footer.
    Loaded after components.css. Transcribed verbatim from portfolio.html's
    \3c style> (lines 16-547); raw color/gradient/shadow literals tokenized per the
    design-system policy (tokens.css is the only SSOT). Rules already extracted
