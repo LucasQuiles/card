@@ -142,6 +142,7 @@ body {
 .card-footer {
   padding: var(--space-4) var(--space-9) var(--space-6);
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2_5);
 }
 
@@ -153,6 +154,12 @@ body {
   justify-content: center;
   padding: var(--space-3) 1.125rem;
   letter-spacing: -0.01em;
+}
+
+/* Third footer link takes its own full-width row so the first two keep
+   their side-by-side layout. */
+.card-footer .btn-wide {
+  flex-basis: 100%;
 }
 
 /* ─── Responsive ─── */
