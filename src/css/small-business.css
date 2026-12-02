@@ -215,6 +215,15 @@
 
 .sb-nav-inner::-webkit-scrollbar { display: none; }
 
+/* With the scrollbar hidden, a faded edge is the only sign the strip scrolls
+   sideways. sb-nav.js sets these classes from the actual scroll position. */
+.sb-nav-inner.more-right { mask-image: linear-gradient(to right, #000 calc(100% - var(--space-12)), transparent); }
+.sb-nav-inner.more-left { mask-image: linear-gradient(to left, #000 calc(100% - var(--space-12)), transparent); }
+
+.sb-nav-inner.more-left.more-right {
+  mask-image: linear-gradient(to right, transparent, #000 var(--space-12), #000 calc(100% - var(--space-12)), transparent);
+}
+
 .sb-nav a {
   flex: none;
   padding: var(--space-1_5) var(--space-3);

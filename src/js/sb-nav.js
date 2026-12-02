@@ -29,13 +29,22 @@ export function initNav() {
     if (section) spy.observe(section);
   });
 
+  // Fade whichever edge still has links beyond it (the scrollbar is hidden).
+  const edges = () => {
+    const max = strip.scrollWidth - strip.clientWidth;
+    strip.classList.toggle('more-left', strip.scrollLeft > 1);
+    strip.classList.toggle('more-right', strip.scrollLeft < max - 1);
+  };
+  strip.addEventListener('scroll', edges, { passive: true });
+  new ResizeObserver(edges).observe(strip);
+
   // Hairline under the nav only once it is actually stuck to the top.
   const hero = document.querySelector('.sb-hero');
   new IntersectionObserver(([e]) => nav.classList.toggle('is-stuck', !e.isIntersecting)).observe(hero);
 }
 
 const TOUR = [
-  ['shop-game', 'Local game and book shop. These checks now run on the shop’s own PC, all day.'],
+  ['shop-game', 'Local game and book shop. These checks now run on the shop’s own computer, all day.'],
   ['shop-own', 'Our own card shop. Every listing is checked daily; big price swings wait for a person.'],
   ['contractor', 'Contractor. Quote, two signatures and the signed contract, all on a phone. Click the steps to look closer.'],
   ['firm', 'Engineering firm. One search finds a client’s emails, meetings, chats and files.'],

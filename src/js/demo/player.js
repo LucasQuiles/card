@@ -98,9 +98,16 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
 
   if (button) {
     button.hidden = false;
+    // A double tap would start and then instantly pause; ignore a second tap
+    // within 400 ms of a start so the demo keeps playing.
+    let startedAt = 0;
     button.addEventListener('click', () => {
-      if (state() === 'playing') ctl.pause();
-      else ctl.play();
+      if (state() !== 'playing') {
+        ctl.play();
+        startedAt = performance.now();
+      } else if (performance.now() - startedAt > 400) {
+        ctl.pause();
+      }
     });
   }
   ctl.rewind();

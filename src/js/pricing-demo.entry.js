@@ -50,8 +50,12 @@ const td = (text, cls = '') => make('td', { className: cls }, text);
 // column width steady while the run plays.
 const result = (text, cls = '') => make('td', { className: cls }, make('span', { className: 'rv', textContent: text }));
 
+// pricing-demo.html carries a snapshot of this finished render (from
+// scripts/snapshot-pricing.py) so the page paints at full height and reads
+// with JavaScript off. The script swaps in its own nodes: same size, no jump.
 const body = document.querySelector('[data-rows]');
 const changeSpans = [];
+const trList = [];
 for (const r of rows) {
   const tr = make('tr', { className: r.action === 'Review' ? 'is-held' : '' });
   const change = result(r.change !== undefined ? pct(r.change) : '—', 'num');
@@ -67,8 +71,9 @@ for (const r of rows) {
     change,
     result(r.note ? `${r.action} (${r.note})` : r.action, `demo-action demo-action-${r.action.toLowerCase()}`),
   );
-  body.append(tr);
+  trList.push(tr);
 }
+body.replaceChildren(...trList);
 
 // Tile values after the first n listings have been checked.
 const tally = (n) => {
@@ -77,13 +82,10 @@ const tally = (n) => {
   return [n, seen.filter((r) => r.qty > 0).length, c('Raise'), c('Lower'), c('Review')];
 };
 const TILE_LABELS = ['Listings checked', 'In stock', 'Raise', 'Lower', 'For review'];
-const tileValues = TILE_LABELS.map((label, k) => {
-  const value = make('span', { className: 'demo-tile-value', textContent: String(tally(rows.length)[k]) });
-  document.querySelector('[data-tiles]').append(
-    make('li', { className: `demo-tile${label === 'For review' ? ' demo-tile-review' : ''}` }, value, make('span', { className: 'demo-tile-label', textContent: label })),
-  );
-  return value;
-});
+const tileValues = TILE_LABELS.map((label, k) => make('span', { className: 'demo-tile-value', textContent: String(tally(rows.length)[k]) }));
+document.querySelector('[data-tiles]').replaceChildren(
+  ...TILE_LABELS.map((label, k) => make('li', { className: `demo-tile${label === 'For review' ? ' demo-tile-review' : ''}` }, tileValues[k], make('span', { className: 'demo-tile-label', textContent: label }))),
+);
 const showTally = (n) => tally(n).forEach((v, k) => { tileValues[k].textContent = String(v); });
 
 const reportLines = [
@@ -93,7 +95,7 @@ const reportLines = [
   `${count('Review')} changes over 20% held for a person to review`,
   `${count('Skip')} listing skipped (out of stock)`,
 ].map((line) => make('span', { className: 'demo-report-line rv', textContent: line }));
-document.querySelector('[data-report]').append(...reportLines);
+document.querySelector('[data-report]').replaceChildren(...reportLines);
 
 const trs = [...body.rows];
 const progress = document.querySelector('[data-progress]');
