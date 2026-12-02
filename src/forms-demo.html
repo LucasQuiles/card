@@ -47,56 +47,98 @@
 <!-- ═══════ A. CONTRACTOR QUOTE ═══════ -->
 <section class="demo-panel" id="quote" aria-labelledby="quote-title">
   <p class="demo-banner"><strong>Demo &mdash; nothing is sent</strong> Fictional contractor, homeowner and prices.</p>
-  <h2 class="demo-title" id="quote-title">Contractor quote &rarr; signed contract</h2>
+  <div class="demo-title-row">
+    <h2 class="demo-title" id="quote-title">Contractor quote &rarr; signed contract</h2>
+    <button type="button" class="btn btn-secondary demo-autofill" data-autofill hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>
+      <span data-autofill-label>Watch it fill itself</span>
+    </button>
+  </div>
   <p class="demo-lede">The homeowner ticks the work they want and the total updates. Then the homeowner signs, the contractor counter-signs, and both get the signed contract and an itemized receipt. In this demo the PDF downloads instead of being emailed.</p>
 
+  <ol class="stepper" data-stepper aria-label="Progress" hidden>
+    <li class="stepper-step"><span class="stepper-dot" aria-hidden="true"></span>Pick the work</li>
+    <li class="stepper-step"><span class="stepper-dot" aria-hidden="true"></span>Homeowner signs</li>
+    <li class="stepper-step"><span class="stepper-dot" aria-hidden="true"></span>Contractor signs</li>
+    <li class="stepper-step"><span class="stepper-dot" aria-hidden="true"></span>Contract ready</li>
+  </ol>
+
   <form class="demo-form" id="quote-form">
-    <fieldset class="demo-fieldset">
-      <legend>Job details</legend>
-      <div class="demo-grid">
-        <label class="demo-field">Contractor <input type="text" name="contractor" value="Sample Renovation Co." readonly></label>
-        <label class="demo-field">Homeowner <input type="text" name="homeowner" value="Jordan Sample" required autocomplete="off"></label>
-        <label class="demo-field demo-field-wide">Property address <input type="text" name="address" value="12 Example Road, Anytown, NY" required autocomplete="off"></label>
-        <label class="demo-field">Quote date <input type="date" name="date" required></label>
-      </div>
-    </fieldset>
+    <div class="step-panel" data-step-panel>
+      <fieldset class="demo-fieldset">
+        <legend>Job details</legend>
+        <div class="demo-grid">
+          <label class="demo-field">Contractor <input type="text" name="contractor" value="Sample Renovation Co." readonly></label>
+          <label class="demo-field">Homeowner <input type="text" name="homeowner" value="Jordan Sample" required autocomplete="off"></label>
+          <label class="demo-field demo-field-wide">Property address <input type="text" name="address" value="12 Example Road, Anytown, NY" required autocomplete="off"></label>
+          <label class="demo-field">Quote date <input type="date" name="date" required></label>
+        </div>
+      </fieldset>
 
-    <fieldset class="demo-fieldset">
-      <legend>Step 1 &mdash; Pick the work</legend>
-      <div class="demo-items" data-items="quote"></div>
-      <dl class="demo-totals">
-        <div><dt>Total (labor)</dt><dd><output name="total" aria-live="polite">$0.00</output></dd></div>
-        <div><dt>Deposit at signing (25%)</dt><dd><output name="deposit">$0.00</output></dd></div>
-        <div><dt>Balance at completion</dt><dd><output name="balance">$0.00</output></dd></div>
-      </dl>
-    </fieldset>
+      <fieldset class="demo-fieldset">
+        <legend>Pick the work</legend>
+        <div class="demo-items" data-items="quote"></div>
+        <dl class="demo-totals">
+          <div><dt>Total (labor)</dt><dd><output name="total">$0.00</output></dd></div>
+          <div><dt>Deposit at signing (25%)</dt><dd><output name="deposit">$0.00</output></dd></div>
+          <div><dt>Balance at completion</dt><dd><output name="balance">$0.00</output></dd></div>
+        </dl>
+      </fieldset>
+    </div>
 
-    <fieldset class="demo-fieldset">
-      <legend>Step 2 &mdash; Homeowner signs</legend>
-      <div class="demo-sig">
-        <canvas class="demo-sigpad" data-sig="homeowner" aria-label="Homeowner signature pad. Draw with a mouse, finger or stylus, or skip it and type your name below." role="img"></canvas>
-        <button type="button" class="demo-link-btn" data-clear="homeowner">Clear signature</button>
-      </div>
-      <div class="demo-grid">
-        <label class="demo-field">Homeowner types full name <input type="text" name="ownerSign" value="Jordan Sample" required autocomplete="off"></label>
-      </div>
-      <label class="demo-check"><input type="checkbox" name="ownerAgree" required> I approve the work and total above (sample wording)</label>
-    </fieldset>
+    <div class="step-panel" data-step-panel>
+      <fieldset class="demo-fieldset">
+        <legend>Homeowner signs</legend>
+        <div class="demo-sig">
+          <canvas class="demo-sigpad" data-sig="homeowner" aria-label="Homeowner signature pad. Draw with a mouse, finger or stylus, or skip it and type your name below." role="img"></canvas>
+          <button type="button" class="demo-link-btn" data-clear="homeowner">Clear signature</button>
+        </div>
+        <div class="demo-grid">
+          <label class="demo-field">Homeowner types full name <input type="text" name="ownerSign" value="Jordan Sample" required autocomplete="off"></label>
+        </div>
+        <label class="demo-check"><input type="checkbox" name="ownerAgree" required> I approve the work and total above (sample wording)</label>
+      </fieldset>
+    </div>
 
-    <fieldset class="demo-fieldset">
-      <legend>Step 3 &mdash; Contractor counter-signs</legend>
-      <div class="demo-sig">
-        <canvas class="demo-sigpad" data-sig="contractor" aria-label="Contractor signature pad. Draw with a mouse, finger or stylus, or skip it and type the name below." role="img"></canvas>
-        <button type="button" class="demo-link-btn" data-clear="contractor">Clear signature</button>
-      </div>
-      <div class="demo-grid">
-        <label class="demo-field">Contractor types full name <input type="text" name="contractorSign" value="Pat Example" required autocomplete="off"></label>
-      </div>
-    </fieldset>
+    <div class="step-panel" data-step-panel>
+      <fieldset class="demo-fieldset">
+        <legend>Contractor counter-signs</legend>
+        <div class="demo-sig">
+          <canvas class="demo-sigpad" data-sig="contractor" aria-label="Contractor signature pad. Draw with a mouse, finger or stylus, or skip it and type the name below." role="img"></canvas>
+          <button type="button" class="demo-link-btn" data-clear="contractor">Clear signature</button>
+        </div>
+        <div class="demo-grid">
+          <label class="demo-field">Contractor types full name <input type="text" name="contractorSign" value="Pat Example" required autocomplete="off"></label>
+        </div>
+      </fieldset>
+    </div>
 
-    <div class="demo-actions">
-      <button type="submit" class="btn btn-primary">Download signed contract + receipt (PDF)</button>
-      <p class="demo-status" role="status"></p>
+    <div class="step-panel" data-step-panel>
+      <div class="demo-review" data-review hidden>
+        <p class="demo-review-line"><span>Work</span><strong data-review-work></strong></p>
+        <p class="demo-review-line"><span>Total</span><strong data-review-total></strong></p>
+        <p class="demo-review-line"><span>Signed by</span><strong data-review-signers></strong></p>
+      </div>
+      <div class="demo-done" data-done hidden>
+        <svg class="demo-done-art" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="demo-done-page" pathLength="1" d="M16 6h22l12 12v40H16z"/>
+          <path class="demo-done-check" pathLength="1" d="M24 36l7 7 14-15"/>
+        </svg>
+        <div class="demo-done-text">
+          <p class="demo-done-title">Contract signed by both sides</p>
+          <p class="demo-done-sub">Two pages, the contract and an itemized receipt, built in your browser. In real use both people get it by email.</p>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button type="submit" class="btn btn-primary">Download signed contract + receipt (PDF)</button>
+        <p class="demo-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="step-nav" data-step-nav hidden>
+      <button type="button" class="btn btn-secondary" data-step-back>Back</button>
+      <p class="demo-status step-status" role="status" data-step-status></p>
+      <button type="button" class="btn btn-primary" data-step-next>Next</button>
     </div>
   </form>
 </section>

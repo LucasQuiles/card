@@ -134,7 +134,7 @@ function contract(root) {
       items.forEach(off);
       inks.forEach(off);
       sent.forEach(off);
-      total.textContent = usd(0);
+      countTo(total, 0, 0, usd, 1); // also cancels a count still running
       select(0);
     },
   });

@@ -7,6 +7,9 @@
 export function createSignaturePad(canvas, { onChange } = {}) {
   const strokes = [];
   let current = null;
+  // Last on-screen size. A pad inside a hidden step measures 0×0, so export
+  // uses the size it had when it was last visible.
+  let size = { width: 0, height: 0 };
   const ctx = canvas.getContext('2d');
 
   const draw = (c, w, h, color) => {
@@ -23,13 +26,15 @@ export function createSignaturePad(canvas, { onChange } = {}) {
   };
 
   const redraw = () => {
-    const { width, height } = canvas.getBoundingClientRect();
+    const { width, height } = size;
     ctx.clearRect(0, 0, width, height);
     draw(ctx, width, height, getComputedStyle(canvas).color);
   };
 
   const resize = () => {
     const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    size = { width, height };
     const dpr = Math.max(window.devicePixelRatio || 1, 1);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -72,9 +77,23 @@ export function createSignaturePad(canvas, { onChange } = {}) {
       redraw();
       onChange?.();
     },
+    /** Draw a stroke point by point over `ms` (for the self-filling demo).
+        points are normalized 0..1; resolves early if stop() returns true. */
+    async playStroke(points, ms, stop = () => false) {
+      const stroke = [];
+      strokes.push(stroke);
+      const t0 = performance.now();
+      while (stroke.length < points.length && !stop()) {
+        const want = Math.ceil(((performance.now() - t0) / ms) * points.length);
+        stroke.push(...points.slice(stroke.length, Math.max(stroke.length + 1, want)));
+        redraw();
+        await new Promise(requestAnimationFrame);
+      }
+      onChange?.();
+    },
     /** PNG bytes of the signature in dark ink on a transparent background. */
     async toPngBytes(ink = '#1b1f2a') {
-      const { width, height } = canvas.getBoundingClientRect();
+      const { width, height } = size;
       const scale = 2;
       const off = document.createElement('canvas');
       off.width = Math.round(width * scale);

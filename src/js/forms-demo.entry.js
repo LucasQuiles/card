@@ -4,6 +4,7 @@
 // below are invented for the demo.
 import { createSignaturePad } from './demo/sig-pad.js';
 import { createPdf, downloadPdf, money } from './demo/pdf-doc.js';
+import { countTo, reducedMotion } from './demo/player.js';
 
 /* ── Fictional data ─────────────────────────────────────────────────── */
 const QUOTE_ITEMS = [
@@ -86,31 +87,129 @@ function renderChecklist(container, items) {
   }
 }
 
-function wireForm(form, { onUpdate, build, filename }) {
+// Totals count to their new value. The <output> keeps the exact figure for
+// screen readers (announced once); a visual twin beside it does the counting,
+// hidden from assistive tech so a count never reads out frame by frame.
+const twins = new WeakMap();
+function show(output, n, fmt = money) {
+  output.value = fmt(n);
+  let twin = twins.get(output);
+  if (!twin) {
+    const node = el('span', { className: 'demo-count', textContent: fmt(n) });
+    node.setAttribute('aria-hidden', 'true');
+    output.classList.add('sr-only');
+    output.before(node);
+    twins.set(output, (twin = { node, n }));
+  }
+  if (twin.n !== n) countTo(twin.node, twin.n, n, fmt, 450);
+  twin.n = n;
+}
+const whole = (n) => String(Math.round(n));
+
+// generate(download) validates, builds the PDF in memory and, when asked,
+// hands it to the browser as a download. onBuilt receives the bytes.
+function wireForm(form, { onUpdate, build, filename, onBuilt }) {
   const status = form.querySelector('.demo-status');
   const button = form.querySelector('button[type=submit]');
   form.querySelectorAll('input[type=date]').forEach((d) => { d.value = today(); });
   form.addEventListener('input', onUpdate);
   form.addEventListener('change', onUpdate);
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const generate = async (download = true) => {
     const problem = onUpdate();
     if (typeof problem === 'string') {
       status.textContent = problem;
-      return;
+      return null;
     }
     button.disabled = true;
     status.textContent = 'Building the PDF in your browser…';
     try {
-      downloadPdf(await build(), filename);
-      status.textContent = `Downloaded ${filename}. Nothing was sent anywhere.`;
+      const bytes = await build();
+      if (download) downloadPdf(bytes, filename);
+      status.textContent = download
+        ? `Downloaded ${filename}. Nothing was sent anywhere.`
+        : `Built ${filename} in your browser. Nothing was sent anywhere.`;
+      onBuilt?.(bytes);
+      return bytes;
     } catch (err) {
       status.textContent = `Could not build the PDF (${err.message}).`;
+      return null;
     } finally {
       button.disabled = false;
     }
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    generate(true);
   });
   onUpdate();
+  return { generate };
+}
+
+// Step-by-step form: one panel at a time, Back / Next, progress dots.
+// Validation is per panel (the form is novalidate so hidden panels never
+// block a submit), and Enter on an early panel moves to the next one.
+function stepper(form, list, { check, onEnter }) {
+  const panels = [...form.querySelectorAll('[data-step-panel]')];
+  const dots = [...list.children];
+  const nav = form.querySelector('[data-step-nav]');
+  const back = nav.querySelector('[data-step-back]');
+  const next = nav.querySelector('[data-step-next]');
+  const status = nav.querySelector('[data-step-status]');
+  let at = 0;
+
+  const problemIn = (i) => {
+    // Controls only: a fieldset holding an invalid control matches :invalid too.
+    const bad = panels[i].querySelector('input:invalid, select:invalid, textarea:invalid');
+    if (bad) return { bad, text: bad.type === 'checkbox' ? 'Tick the box to approve.' : 'Fill in the highlighted field.' };
+    const text = check(i);
+    return text ? { text } : null;
+  };
+  const go = (i, focus = true) => {
+    at = i;
+    panels.forEach((p, k) => { p.hidden = k !== i; });
+    dots.forEach((d, k) => {
+      d.classList.toggle('is-done', k < i);
+      if (k === i) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+    });
+    back.hidden = i === 0;
+    next.hidden = i === panels.length - 1;
+    status.textContent = '';
+    onEnter?.(i);
+    if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    if (focus) panels[i].focus({ preventScroll: true });
+  };
+  const forward = () => {
+    const problem = problemIn(at);
+    if (problem) {
+      status.textContent = problem.text;
+      problem.bad?.focus();
+      return false;
+    }
+    go(at + 1);
+    return true;
+  };
+
+  form.noValidate = true;
+  form.addEventListener('submit', (e) => {
+    // Capture phase: runs before wireForm's submit handler.
+    const blocked = at < panels.length - 1 ? -2 : panels.findIndex((_, k) => problemIn(k));
+    if (blocked === -1) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (blocked === -2) forward();
+    else {
+      go(blocked);
+      status.textContent = problemIn(blocked).text;
+    }
+  }, true);
+  back.addEventListener('click', () => go(at - 1));
+  next.addEventListener('click', forward);
+  panels.forEach((p) => { p.tabIndex = -1; });
+  list.hidden = false;
+  nav.hidden = false;
+  go(0, false);
+  return { go, forward, get at() { return at; } };
 }
 
 const pads = {};
@@ -131,13 +230,23 @@ const sigPng = async (key) => (pads[key].isEmpty() ? null : pads[key].toPngBytes
     const deposit = Math.round(total * 0.25);
     return { total, deposit, balance: total - deposit };
   };
-  wireForm(form, {
+  const done = document.querySelector('[data-done]');
+  const review = document.querySelector('[data-review]');
+  const progress = document.querySelector('[data-stepper]');
+  const quote = wireForm(form, {
     filename: 'demo-contract-and-receipt.pdf',
+    onBuilt() {
+      progress.lastElementChild.classList.add('is-done');
+      done.hidden = false;
+      done.classList.remove('is-shown');
+      void done.offsetWidth; // restart the reveal animation
+      done.classList.add('is-shown');
+    },
     onUpdate() {
       const { total, deposit, balance } = sums();
-      form.elements.total.value = money(total);
-      form.elements.deposit.value = money(deposit);
-      form.elements.balance.value = money(balance);
+      show(form.elements.total, total);
+      show(form.elements.deposit, deposit);
+      show(form.elements.balance, balance);
       return total === 0 ? 'Pick at least one item of work.' : null;
     },
     async build() {
@@ -170,6 +279,120 @@ const sigPng = async (key) => (pads[key].isEmpty() ? null : pads[key].toPngBytes
       return pdf.save();
     },
   });
+
+  {
+    const f = form.elements;
+    const steps = stepper(form, progress, {
+      check: (i) => (i === 0 && sums().total === 0 ? 'Pick at least one item of work.' : null),
+      onEnter(i) {
+        if (i !== 3) return;
+        const work = chosen();
+        review.querySelector('[data-review-work]').textContent = `${work.length} item${work.length === 1 ? '' : 's'}`;
+        review.querySelector('[data-review-total]').textContent = money(sums().total);
+        review.querySelector('[data-review-signers]').textContent = `${f.ownerSign.value} and ${f.contractorSign.value}`;
+        review.hidden = false;
+      },
+    });
+    // Any edit after a contract was built makes it stale.
+    form.addEventListener('change', () => {
+      if (steps.at < 3) {
+        done.hidden = true;
+        progress.lastElementChild.classList.remove('is-done');
+      }
+    });
+
+    /* "Watch it fill itself": the same steps a visitor takes, with made-up
+       values, at reading speed. Stop, or any click or key in the form, ends it
+       where it is. Nothing downloads on its own; the PDF waits behind a button. */
+    const btn = document.querySelector('[data-autofill]');
+    const label = btn.querySelector('[data-autofill-label]');
+    const icon = btn.querySelector('path');
+    const ICON = { play: 'M8 5l11 7-11 7z', stop: 'M7 7h10v10H7z' };
+    const panel = document.getElementById('quote');
+    let running = false;
+    let stop = false;
+    const halted = () => stop;
+    const wait = (ms) => new Promise((r) => { setTimeout(r, reducedMotion() ? 0 : ms); });
+    // Looping cursive-like stroke: a drifting circle traces small loops.
+    const sig = (phase, loops) => Array.from({ length: 140 }, (_, k) => {
+      const t = k / 139;
+      const a = t * Math.PI * 2 * loops + phase;
+      const r = 0.6 + 0.4 * Math.sin(t * 5 + phase);
+      return [0.1 + 0.72 * t + 0.03 * r * Math.cos(a), 0.52 - 0.22 * r * Math.sin(a)];
+    });
+    const underline = Array.from({ length: 20 }, (_, k) => [0.12 + 0.6 * (k / 19), 0.82 - 0.04 * (k / 19)]);
+    const tick = (input, on = true) => {
+      input.checked = on;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const type = async (input, text) => {
+      input.value = '';
+      for (const ch of text) {
+        if (stop) return;
+        input.value += ch;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        await wait(45);
+      }
+    };
+    const play = async () => {
+      steps.go(0, false);
+      panel.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      pads.homeowner.clear();
+      pads.contractor.clear();
+      f.ownerAgree.checked = false;
+      done.hidden = true;
+      form.querySelectorAll('input[name=work]').forEach((c) => tick(c, false));
+      await wait(700);
+      await type(f.homeowner, 'Jordan Sample');
+      for (const id of ['q1', 'q2', 'q3', 'q4']) {
+        await wait(550);
+        if (stop) return;
+        tick(form.querySelector(`input[name=work][value=${id}]`));
+      }
+      await wait(1000);
+      if (stop || !steps.forward()) return;
+      await wait(500);
+      await pads.homeowner.playStroke(sig(0.3, 7), reducedMotion() ? 0 : 1500, halted);
+      await pads.homeowner.playStroke(underline, reducedMotion() ? 0 : 300, halted);
+      await wait(400);
+      if (stop) return;
+      tick(f.ownerAgree);
+      await wait(900);
+      if (stop || !steps.forward()) return;
+      await wait(500);
+      await pads.contractor.playStroke(sig(1.4, 9), reducedMotion() ? 0 : 1500, halted);
+      await wait(900);
+      if (stop || !steps.forward()) return;
+      await wait(700);
+      if (!stop && (await quote.generate(false))) {
+        form.querySelector('.demo-status').textContent = 'Contract built in your browser. Press the button above to download it; nothing was sent.';
+      }
+    };
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      if (running) {
+        stop = true;
+        return;
+      }
+      running = true;
+      stop = false;
+      label.textContent = 'Stop';
+      icon.setAttribute('d', ICON.stop);
+      btn.setAttribute('aria-pressed', 'true');
+      try {
+        await play();
+      } finally {
+        running = false;
+        label.textContent = 'Watch it fill itself';
+        icon.setAttribute('d', ICON.play);
+        btn.removeAttribute('aria-pressed');
+      }
+    });
+    // A visitor taking over ends the auto-fill.
+    const takeOver = (e) => { if (running && e.isTrusted) stop = true; };
+    form.addEventListener('pointerdown', takeOver);
+    form.addEventListener('keydown', takeOver);
+  }
 }
 
 /* ── B. Booking / intake ────────────────────────────────────────────── */
@@ -185,7 +408,7 @@ const sigPng = async (key) => (pads[key].isEmpty() ? null : pads[key].toPngBytes
   wireForm(form, {
     filename: 'demo-booking-confirmation.pdf',
     onUpdate() {
-      form.elements.total.value = money(picked().reduce((a, it) => a + it.price, 0));
+      show(form.elements.total, picked().reduce((a, it) => a + it.price, 0));
       return null;
     },
     async build() {
@@ -219,8 +442,8 @@ const sigPng = async (key) => (pads[key].isEmpty() ? null : pads[key].toPngBytes
     filename: 'demo-preorder-summary.pdf',
     onUpdate() {
       const l = lines();
-      form.elements.count.value = String(l.reduce((a, it) => a + it.qty, 0));
-      form.elements.total.value = money(l.reduce((a, it) => a + it.qty * it.price, 0));
+      show(form.elements.count, l.reduce((a, it) => a + it.qty, 0), whole);
+      show(form.elements.total, l.reduce((a, it) => a + it.qty * it.price, 0));
       return l.length ? null : 'Add at least one item to the order.';
     },
     async build() {

@@ -365,6 +365,213 @@
   border: 1px solid var(--border);
 }
 
+/* ─── Quote stepper (forms page) ───
+   One panel at a time; the dots show where the visitor is. A finished step
+   fills in, the current one gets a ring. */
+.demo-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.demo-title-row [hidden] { display: none; }
+
+.demo-autofill { padding: var(--space-2) var(--space-4); }
+
+.demo-autofill[aria-pressed='true'] {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.stepper {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  scroll-margin-top: var(--space-15);
+}
+
+.stepper[hidden] { display: none; }
+
+.stepper-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text-tertiary);
+  transition: color 0.3s ease;
+}
+
+/* Rail between dots; fills once the step before it is done. */
+.stepper-step + .stepper-step::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-4) / 2);
+  right: calc(50% + var(--space-4));
+  width: calc(100% - var(--space-6));
+  height: var(--space-px);
+  background: linear-gradient(var(--text-primary), var(--text-primary)) left / 0 100% no-repeat, var(--border-hover);
+  transition: background-size 0.5s var(--ease-entrance);
+}
+
+.stepper-step.is-done + .stepper-step::before,
+.stepper-step.is-done + .stepper-step[aria-current]::before { background-size: 100% 100%; }
+
+.stepper-dot {
+  position: relative;
+  width: var(--space-4);
+  height: var(--space-4);
+  border: 1px solid var(--tint-45);
+  border-radius: 50%;
+  background: var(--surface);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stepper-step[aria-current] { color: var(--text-primary); }
+
+.stepper-step[aria-current] .stepper-dot {
+  border-color: var(--text-primary);
+  box-shadow: var(--ring-active);
+}
+
+.stepper-step.is-done { color: var(--text-secondary); }
+
+.stepper-step.is-done .stepper-dot {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+}
+
+.stepper-step.is-done .stepper-dot::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 34%;
+  width: 28%;
+  height: 50%;
+  border-right: 2px solid var(--bg);
+  border-bottom: 2px solid var(--bg);
+  transform: rotate(45deg);
+}
+
+.step-panel {
+  display: grid;
+  gap: var(--space-5);
+  outline: none;
+}
+
+.step-panel[hidden] { display: none; }
+
+.step-panel:not([hidden]) {
+  animation: step-in 0.45s var(--ease-entrance);
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(var(--space-4)); }
+  to { opacity: 1; transform: none; }
+}
+
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.step-nav[hidden],
+.step-nav [hidden] { display: none; }
+
+.step-nav .step-status { flex: 1; }
+
+.step-nav [data-step-next] { margin-left: auto; }
+
+.demo-review {
+  display: grid;
+  gap: var(--space-1_5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--tint-05);
+}
+
+.demo-review[hidden] { display: none; }
+
+.demo-review-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.demo-review-line strong {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* "Contract generated": the page outline draws, then the check, then the
+   card settles. Runs once each time a PDF is built. */
+.demo-done {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--tint-45);
+  border-radius: var(--radius-md);
+  background: var(--tint-05);
+}
+
+.demo-done[hidden] { display: none; }
+
+.demo-done.is-shown { animation: done-in 0.5s var(--ease-entrance); }
+
+@keyframes done-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.demo-done-art {
+  width: var(--space-12);
+  height: var(--space-12);
+}
+
+.demo-done-art path {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.demo-done.is-shown .demo-done-page { animation: draw 0.7s ease-out both; }
+.demo-done.is-shown .demo-done-check { animation: draw 0.4s ease-out 0.6s both; }
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.demo-done-title {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+}
+
+.demo-done-sub {
+  margin-top: var(--space-1);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.demo-count {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ─── Pricing dashboard ─── */
 .demo-tiles {
   list-style: none;
@@ -487,6 +694,7 @@
 
 @media (max-width: 480px) {
   .demo-grid { grid-template-columns: 1fr; }
+  .stepper-step { font-size: 0.6875rem; }
   .demo-gallery { grid-template-columns: 1fr; }
   .demo-fieldset { padding: var(--space-3); }
 

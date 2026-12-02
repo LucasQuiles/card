@@ -120,8 +120,11 @@ export function createPlayer(root, { steps, reset = () => {}, threshold = 0.35, 
   return ctl;
 }
 
-/** Count a number up (or down) in an element over `ms`; format(n) renders it. */
+/** Count a number up (or down) in an element over `ms`; format(n) renders it.
+    A new count on the same node cancels the one in flight. */
+const counting = new WeakMap();
 export function countTo(node, from, to, format, ms = 600) {
+  cancelAnimationFrame(counting.get(node));
   if (reducedMotion()) {
     node.textContent = format(to);
     return;
@@ -129,11 +132,10 @@ export function countTo(node, from, to, format, ms = 600) {
   const t0 = performance.now();
   const frame = (now) => {
     const p = Math.min(1, (now - t0) / ms);
-    const eased = 1 - (1 - p) ** 4;
-    node.textContent = format(from + (to - from) * eased);
-    if (p < 1) requestAnimationFrame(frame);
+    node.textContent = format(from + (to - from) * (1 - (1 - p) ** 4));
+    if (p < 1) counting.set(node, requestAnimationFrame(frame));
   };
-  requestAnimationFrame(frame);
+  counting.set(node, requestAnimationFrame(frame));
 }
 
 export const on = (el) => el && el.classList.add('is-on');
