@@ -379,16 +379,28 @@
   gap: var(--space-4);
 }
 
-/* Axis labels sit over the track column only. */
+/* Axis labels sit over the track column only, each at its time of day
+   (same --at percent scale as the ticks); the end labels hug the edges. */
 .day-axis {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  display: block;
+  height: var(--space-4);
   margin-left: calc(var(--size-day-label) + var(--space-4));
-  margin-bottom: var(--space-1_5);
+  margin-bottom: var(--space-1);
   font-size: 0.625rem;
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
 }
+
+.day-axis span {
+  position: absolute;
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.day-axis span:first-child { transform: none; }
+.day-axis span:last-child { transform: translateX(-100%); }
 
 .day-lanes {
   list-style: none;

@@ -10,7 +10,7 @@ const toggleOnly = (list, i, cls = 'is-active') => list.forEach((el, k) => el.cl
 function feed(root) {
   const items = [...root.querySelectorAll('.feed-item')];
   const clock = root.querySelector('[data-clock]');
-  const steps = items.map((li, k) => [k ? 1500 : 700, () => {
+  const steps = items.map((li, k) => [k ? 1200 : 700, () => {
     on(li);
     clock.textContent = li.querySelector('time').dataset.t;
   }]);
