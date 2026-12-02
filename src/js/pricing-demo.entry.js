@@ -2,6 +2,7 @@
 // Listings follow the synthetic "Prism Vault" catalogue (fictional cards).
 // The "market" column is invented reference data and the rule is an
 // illustrative stand-in, not a real shop's pricing logic. No network calls.
+import { createPlayer, countTo, on, off } from './demo/player.js';
 
 const LISTINGS = [
   { card: 'Prism Warden #10', printing: 'Holo, 1st edition', condition: 'Near mint', qty: 1, price: 12.5, market: 14.2 },
@@ -36,11 +37,25 @@ const rows = LISTINGS.map((l) => ({ ...l, ...suggest(l) }));
 const count = (a) => rows.filter((r) => r.action === a).length;
 const inStock = rows.filter((r) => r.qty > 0).length;
 
-const td = (text, cls) => Object.assign(document.createElement('td'), { textContent: text, className: cls || '' });
+// The finished dashboard is rendered first (that is what reduced-motion and
+// no-animation visitors read); the player then rewinds it and replays the run
+// one listing at a time.
+const make = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+};
+const td = (text, cls = '') => make('td', { className: cls }, text);
+// Result cells hold their text in a .rv span so a hidden result keeps the
+// column width steady while the run plays.
+const result = (text, cls = '') => make('td', { className: cls }, make('span', { className: 'rv', textContent: text }));
+
 const body = document.querySelector('[data-rows]');
+const changeSpans = [];
 for (const r of rows) {
-  const tr = document.createElement('tr');
-  const action = td(r.note ? `${r.action} (${r.note})` : r.action, `demo-action demo-action-${r.action.toLowerCase()}`);
+  const tr = make('tr', { className: r.action === 'Review' ? 'is-held' : '' });
+  const change = result(r.change !== undefined ? pct(r.change) : '—', 'num');
+  changeSpans.push(change.firstChild);
   tr.append(
     td(r.card),
     td(r.printing),
@@ -48,35 +63,73 @@ for (const r of rows) {
     td(String(r.qty), 'num'),
     td(usd(r.price), 'num'),
     td(usd(r.market), 'num'),
-    td(r.target ? usd(r.target) : '—', 'num'),
-    td(r.change !== undefined ? pct(r.change) : '—', 'num'),
-    action,
+    result(r.target ? usd(r.target) : '—', 'num'),
+    change,
+    result(r.note ? `${r.action} (${r.note})` : r.action, `demo-action demo-action-${r.action.toLowerCase()}`),
   );
   body.append(tr);
 }
 
-const tiles = [
-  ['Listings checked', rows.length],
-  ['In stock', inStock],
-  ['Raise', count('Raise')],
-  ['Lower', count('Lower')],
-  ['For review', count('Review')],
-];
-const tileList = document.querySelector('[data-tiles]');
-for (const [label, value] of tiles) {
-  const li = document.createElement('li');
-  li.className = 'demo-tile';
-  li.append(
-    Object.assign(document.createElement('span'), { className: 'demo-tile-value', textContent: String(value) }),
-    Object.assign(document.createElement('span'), { className: 'demo-tile-label', textContent: label }),
+// Tile values after the first n listings have been checked.
+const tally = (n) => {
+  const seen = rows.slice(0, n);
+  const c = (a) => seen.filter((r) => r.action === a).length;
+  return [n, seen.filter((r) => r.qty > 0).length, c('Raise'), c('Lower'), c('Review')];
+};
+const TILE_LABELS = ['Listings checked', 'In stock', 'Raise', 'Lower', 'For review'];
+const tileValues = TILE_LABELS.map((label, k) => {
+  const value = make('span', { className: 'demo-tile-value', textContent: String(tally(rows.length)[k]) });
+  document.querySelector('[data-tiles]').append(
+    make('li', { className: `demo-tile${label === 'For review' ? ' demo-tile-review' : ''}` }, value, make('span', { className: 'demo-tile-label', textContent: label })),
   );
-  tileList.append(li);
-}
+  return value;
+});
+const showTally = (n) => tally(n).forEach((v, k) => { tileValues[k].textContent = String(v); });
 
-document.querySelector('[data-report]').textContent = [
+const reportLines = [
   'Daily pricing summary (demo data)',
   `${rows.length} listings checked, ${inStock} in stock`,
   `${count('Raise')} raises and ${count('Lower')} cuts suggested, ${count('Keep')} left as is`,
   `${count('Review')} changes over 20% held for a person to review`,
   `${count('Skip')} listing skipped (out of stock)`,
-].join('\n');
+].map((line) => make('span', { className: 'demo-report-line rv', textContent: line }));
+document.querySelector('[data-report]').append(...reportLines);
+
+const trs = [...body.rows];
+const progress = document.querySelector('[data-progress]');
+const scan = (k) => trs.forEach((tr, j) => tr.classList.toggle('is-scan', j === k));
+const steps = [];
+rows.forEach((r, k) => {
+  steps.push(
+    [k ? 450 : 700, () => {
+      scan(k);
+      progress.textContent = `Checking listing ${k + 1} of ${rows.length}…`;
+    }],
+    [420, () => {
+      trs[k].querySelectorAll('.rv').forEach(on);
+      if (r.change !== undefined) countTo(changeSpans[k], 0, r.change, pct, 400);
+      trs[k].classList.toggle('is-held', r.action === 'Review');
+      showTally(k + 1);
+    }],
+  );
+});
+steps.push([600, () => {
+  scan(-1);
+  progress.textContent = `All ${rows.length} listings checked.`;
+}]);
+reportLines.forEach((line) => steps.push([380, () => on(line)]));
+
+createPlayer(document.querySelector('[data-player]'), {
+  steps,
+  threshold: 0.15,
+  reset() {
+    scan(-1);
+    trs.forEach((tr) => {
+      tr.classList.remove('is-held');
+      tr.querySelectorAll('.rv').forEach(off);
+    });
+    reportLines.forEach(off);
+    showTally(0);
+    progress.textContent = 'Ready to check today’s listings.';
+  },
+});

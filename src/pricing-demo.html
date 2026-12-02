@@ -35,28 +35,16 @@
   <p class="page-subtitle">What a shop owner sees each morning: every listing checked against the market, suggested price changes, and big swings held back for a person to decide.</p>
 </header>
 
-<main class="demo-main">
+<main class="demo-main" data-player data-name="the pricing run">
 
 <section class="demo-panel" aria-labelledby="summary-title">
-  <h2 class="demo-title" id="summary-title">Today&rsquo;s summary</h2>
-  <p class="demo-lede">Catalogue: &ldquo;Synthetic Demo: Prism Vault&rdquo; &mdash; 9 made-up listings across 7 made-up cards.</p>
+  <div class="demo-title-row">
+    <h2 class="demo-title" id="summary-title">Today&rsquo;s check</h2>
+    <button type="button" class="ctl play-ctl" hidden></button>
+  </div>
+  <p class="demo-lede">Catalogue: &ldquo;Synthetic Demo: Prism Vault&rdquo; &mdash; 9 made-up listings across 7 made-up cards. Each one is checked against fake market data, one at a time.</p>
   <ul class="demo-tiles" data-tiles></ul>
-  <pre class="demo-report" data-report aria-label="Daily report text"></pre>
-</section>
-
-<section class="demo-panel" aria-labelledby="rule-title">
-  <p class="demo-banner"><strong>Illustrative demo</strong> This rule is a simple stand-in for the demo. A real shop&rsquo;s pricing rules are its own and stay private.</p>
-  <h2 class="demo-title" id="rule-title">The rule used here</h2>
-  <ol class="demo-rule">
-    <li>Aim for 3% under the market price, rounded to the nearest 5&cent;.</li>
-    <li>If the change is under 2%, leave the price alone.</li>
-    <li>If the change is over 20% either way, don&rsquo;t change it &mdash; flag it for a person to review.</li>
-    <li>Skip anything that&rsquo;s out of stock.</li>
-  </ol>
-</section>
-
-<section class="demo-panel" aria-labelledby="listings-title">
-  <h2 class="demo-title" id="listings-title">Listings</h2>
+  <p class="run-progress" data-progress aria-hidden="true">All 9 listings checked.</p>
   <div class="demo-table-wrap" role="region" aria-labelledby="listings-caption" tabindex="0">
     <table class="demo-table">
       <caption id="listings-caption">Made-up listings with suggested prices. &ldquo;Market&rdquo; is fake reference data.</caption>
@@ -76,6 +64,23 @@
       <tbody data-rows></tbody>
     </table>
   </div>
+</section>
+
+<section class="demo-panel" aria-labelledby="report-title">
+  <h2 class="demo-title" id="report-title">The morning report</h2>
+  <p class="demo-lede">What the owner reads instead of checking every listing by hand.</p>
+  <pre class="demo-report" data-report aria-label="Daily report text"></pre>
+</section>
+
+<section class="demo-panel" aria-labelledby="rule-title">
+  <p class="demo-banner"><strong>Illustrative demo</strong> This rule is a simple stand-in for the demo. A real shop&rsquo;s pricing rules are its own and stay private.</p>
+  <h2 class="demo-title" id="rule-title">The rule used here</h2>
+  <ol class="demo-rule">
+    <li>Aim for 3% under the market price, rounded to the nearest 5&cent;.</li>
+    <li>If the change is under 2%, leave the price alone.</li>
+    <li>If the change is over 20% either way, don&rsquo;t change it &mdash; flag it for a person to review.</li>
+    <li>Skip anything that&rsquo;s out of stock.</li>
+  </ol>
 </section>
 
 </main>

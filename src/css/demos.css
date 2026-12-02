@@ -668,7 +668,7 @@
 }
 
 .demo-action {
-  white-space: nowrap;
+  min-width: 6rem;
   font-weight: var(--fw-semibold);
 }
 
@@ -679,6 +679,41 @@
 
 .demo-action-review {
   color: var(--demo-accent);
+}
+
+/* ─── Pricing run ───
+   The row being checked gets a white edge and lift; a row held for review
+   keeps an amber edge. Results fade in per row (.rv, components.css). */
+.run-progress {
+  min-height: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-table tbody tr {
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.demo-table tbody tr.is-scan {
+  background: var(--tint-08);
+  box-shadow: inset var(--space-0_5) 0 0 var(--text-primary);
+}
+
+.demo-table tbody tr.is-held {
+  box-shadow: inset var(--space-0_5) 0 0 var(--demo-accent);
+}
+
+.demo-table td .rv {
+  display: inline-block;
+}
+
+.demo-tile-review .demo-tile-value {
+  color: var(--demo-accent);
+}
+
+.demo-report-line {
+  display: block;
 }
 
 /* ─── Responsive ─── */
