@@ -10,7 +10,7 @@
     "lint:css": "stylelint \"src/css/**/*.css\"",
     "ds-verify": "node scripts/ds-verify.mjs",
     "verify": "npm run lint:css && npm run ds-verify && npm run build",
-    "a11y": "axe http://localhost:4173/card/ http://localhost:4173/card/portfolio.html --exit",
+    "a11y": "axe http://localhost:4173/card/ http://localhost:4173/card/portfolio.html http://localhost:4173/card/small-business.html http://localhost:4173/card/forms-demo.html http://localhost:4173/card/pricing-demo.html --exit",
     "deploy": "bash scripts/deploy.sh"
   },
   "devDependencies": {
