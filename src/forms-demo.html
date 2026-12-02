@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Digital forms demo — Quiles Studio</title>
+<meta name="description" content="Four sample digital forms — a contractor quote with two signatures, a booking form, a pre-order form and a job checklist. Fictional data; runs in your browser; nothing is sent.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+
+<aside class="demo-banner demo-banner-sticky" aria-label="Demo notice"><strong>Demo &mdash; nothing is sent</strong> Everything stays in this browser tab. Each PDF is built on your device: no email, no upload, nothing saved.</aside>
+
+<header class="page-header">
+  <a href="./small-business.html" class="back-link">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/>
+    </svg>
+    Small business work
+  </a>
+  <h1 class="page-title">Digital forms</h1>
+  <p class="page-subtitle">Paper forms, rebuilt to work on a phone. Pick one, fill it in, sign it, and download the PDF it makes. Every business, person and price here is made up.</p>
+
+  <nav class="demo-gallery" aria-label="Form demos">
+    <a class="demo-gallery-item" href="#quote"><span class="demo-gallery-title">Contractor quote</span><span class="demo-gallery-text">Tick the work, two signatures, contract + receipt</span></a>
+    <a class="demo-gallery-item" href="#booking"><span class="demo-gallery-title">Booking &amp; intake</span><span class="demo-gallery-text">Service, time slot, a few questions</span></a>
+    <a class="demo-gallery-item" href="#preorder"><span class="demo-gallery-title">Shop pre-order</span><span class="demo-gallery-text">Quantities, pickup time, running total</span></a>
+    <a class="demo-gallery-item" href="#checklist"><span class="demo-gallery-title">Job checklist</span><span class="demo-gallery-text">Pass / needs work, a photo, a signature</span></a>
+  </nav>
+</header>
+
+<main class="demo-main">
+
+<!-- ═══════ A. CONTRACTOR QUOTE ═══════ -->
+<section class="demo-panel" id="quote" aria-labelledby="quote-title">
+  <p class="demo-banner"><strong>Demo &mdash; nothing is sent</strong> Fictional contractor, homeowner and prices.</p>
+  <h2 class="demo-title" id="quote-title">Contractor quote &rarr; signed contract</h2>
+  <p class="demo-lede">The homeowner ticks the work they want and the total updates. Then the homeowner signs, the contractor counter-signs, and both get the signed contract and an itemized receipt. In this demo the PDF downloads instead of being emailed.</p>
+
+  <form class="demo-form" id="quote-form">
+    <fieldset class="demo-fieldset">
+      <legend>Job details</legend>
+      <div class="demo-grid">
+        <label class="demo-field">Contractor <input type="text" name="contractor" value="Sample Renovation Co." readonly></label>
+        <label class="demo-field">Homeowner <input type="text" name="homeowner" value="Jordan Sample" required autocomplete="off"></label>
+        <label class="demo-field demo-field-wide">Property address <input type="text" name="address" value="12 Example Road, Anytown, NY" required autocomplete="off"></label>
+        <label class="demo-field">Quote date <input type="date" name="date" required></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="demo-fieldset">
+      <legend>Step 1 &mdash; Pick the work</legend>
+      <div class="demo-items" data-items="quote"></div>
+      <dl class="demo-totals">
+        <div><dt>Total (labor)</dt><dd><output name="total" aria-live="polite">$0.00</output></dd></div>
+        <div><dt>Deposit at signing (25%)</dt><dd><output name="deposit">$0.00</output></dd></div>
+        <div><dt>Balance at completion</dt><dd><output name="balance">$0.00</output></dd></div>
+      </dl>
+    </fieldset>
+
+    <fieldset class="demo-fieldset">
+      <legend>Step 2 &mdash; Homeowner signs</legend>
+      <div class="demo-sig">
+        <canvas class="demo-sigpad" data-sig="homeowner" aria-label="Homeowner signature pad. Draw with a mouse, finger or stylus, or skip it and type your name below." role="img"></canvas>
+        <button type="button" class="demo-link-btn" data-clear="homeowner">Clear signature</button>
+      </div>
+      <div class="demo-grid">
+        <label class="demo-field">Homeowner types full name <input type="text" name="ownerSign" value="Jordan Sample" required autocomplete="off"></label>
+      </div>
+      <label class="demo-check"><input type="checkbox" name="ownerAgree" required> I approve the work and total above (sample wording)</label>
+    </fieldset>
+
+    <fieldset class="demo-fieldset">
+      <legend>Step 3 &mdash; Contractor counter-signs</legend>
+      <div class="demo-sig">
+        <canvas class="demo-sigpad" data-sig="contractor" aria-label="Contractor signature pad. Draw with a mouse, finger or stylus, or skip it and type the name below." role="img"></canvas>
+        <button type="button" class="demo-link-btn" data-clear="contractor">Clear signature</button>
+      </div>
+      <div class="demo-grid">
+        <label class="demo-field">Contractor types full name <input type="text" name="contractorSign" value="Pat Example" required autocomplete="off"></label>
+      </div>
+    </fieldset>
+
+    <div class="demo-actions">
+      <button type="submit" class="btn btn-primary">Download signed contract + receipt (PDF)</button>
+      <p class="demo-status" role="status"></p>
+    </div>
+  </form>
+</section>
+
+<!-- ═══════ B. BOOKING / INTAKE ═══════ -->
+<section class="demo-panel" id="booking" aria-labelledby="booking-title">
+  <p class="demo-banner"><strong>Demo &mdash; nothing is sent</strong> Fictional salon, services and prices. No contact details are asked for.</p>
+  <h2 class="demo-title" id="booking-title">Booking &amp; intake form</h2>
+  <p class="demo-lede">A customer picks a service and a time, answers a few questions, and gets a confirmation. The business would get the same details without retyping anything.</p>
+
+  <form class="demo-form" id="booking-form">
+    <fieldset class="demo-fieldset">
+      <legend>Service</legend>
+      <div class="demo-items" data-items="booking-services"></div>
+    </fieldset>
+    <fieldset class="demo-fieldset">
+      <legend>Add-ons (optional)</legend>
+      <div class="demo-items" data-items="booking-addons"></div>
+    </fieldset>
+    <fieldset class="demo-fieldset">
+      <legend>When and who</legend>
+      <div class="demo-grid">
+        <label class="demo-field">Date <input type="date" name="date" required></label>
+        <label class="demo-field">Time
+          <select name="time" required>
+            <option value="9:00 AM">9:00 AM</option>
+            <option value="10:30 AM">10:30 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="1:30 PM" selected>1:30 PM</option>
+            <option value="3:00 PM">3:00 PM</option>
+            <option value="4:30 PM">4:30 PM</option>
+          </select>
+        </label>
+        <label class="demo-field">Your name <input type="text" name="name" value="Alex Demo" required autocomplete="off"></label>
+      </div>
+      <fieldset class="demo-inline">
+        <legend>First visit?</legend>
+        <label class="demo-check"><input type="radio" name="firstVisit" value="Yes" checked> Yes</label>
+        <label class="demo-check"><input type="radio" name="firstVisit" value="No"> No</label>
+      </fieldset>
+      <label class="demo-field demo-field-wide">Anything we should know? <textarea name="notes" rows="3">Prefer a quiet chair if possible.</textarea></label>
+      <label class="demo-check"><input type="checkbox" name="policy" required> I agree to the 24-hour cancellation policy (sample)</label>
+    </fieldset>
+    <dl class="demo-totals">
+      <div><dt>Estimated total</dt><dd><output name="total" aria-live="polite">$0.00</output></dd></div>
+    </dl>
+    <div class="demo-actions">
+      <button type="submit" class="btn btn-primary">Download booking confirmation (PDF)</button>
+      <p class="demo-status" role="status"></p>
+    </div>
+  </form>
+</section>
+
+<!-- ═══════ C. SHOP PRE-ORDER ═══════ -->
+<section class="demo-panel" id="preorder" aria-labelledby="preorder-title">
+  <p class="demo-banner"><strong>Demo &mdash; nothing is sent</strong> Fictional bakery, menu and prices.</p>
+  <h2 class="demo-title" id="preorder-title">Shop pre-order form</h2>
+  <p class="demo-lede">Customers choose quantities and a pickup time; the total keeps up as they go. The shop gets a clean list to bake and pack from.</p>
+
+  <form class="demo-form" id="preorder-form">
+    <fieldset class="demo-fieldset">
+      <legend>Menu</legend>
+      <div class="demo-qty-list" data-items="preorder"></div>
+    </fieldset>
+    <fieldset class="demo-fieldset">
+      <legend>Pickup</legend>
+      <div class="demo-grid">
+        <label class="demo-field">Pickup date <input type="date" name="date" required></label>
+        <label class="demo-field">Pickup window
+          <select name="window" required>
+            <option>8:00&ndash;9:00 AM</option>
+            <option selected>9:00&ndash;10:00 AM</option>
+            <option>12:00&ndash;1:00 PM</option>
+            <option>4:00&ndash;5:00 PM</option>
+          </select>
+        </label>
+        <label class="demo-field">Name for the order <input type="text" name="name" value="Casey Placeholder" required autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <dl class="demo-totals">
+      <div><dt>Items</dt><dd><output name="count">0</output></dd></div>
+      <div><dt>Total (pay at pickup)</dt><dd><output name="total" aria-live="polite">$0.00</output></dd></div>
+    </dl>
+    <div class="demo-actions">
+      <button type="submit" class="btn btn-primary">Download order summary (PDF)</button>
+      <p class="demo-status" role="status"></p>
+    </div>
+  </form>
+</section>
+
+<!-- ═══════ D. JOB CHECKLIST ═══════ -->
+<section class="demo-panel" id="checklist" aria-labelledby="checklist-title">
+  <p class="demo-banner"><strong>Demo &mdash; nothing is sent</strong> Fictional company and address. Your photo stays on your device and only goes into the PDF.</p>
+  <h2 class="demo-title" id="checklist-title">Job &amp; inspection checklist</h2>
+  <p class="demo-lede">A technician walks the job, marks each item, adds a photo and signs. The customer gets a tidy report instead of a carbon copy.</p>
+
+  <form class="demo-form" id="checklist-form">
+    <fieldset class="demo-fieldset">
+      <legend>Job</legend>
+      <div class="demo-grid">
+        <label class="demo-field">Company <input type="text" name="company" value="Sample Property Services" readonly></label>
+        <label class="demo-field">Job <input type="text" name="job" value="Rental turnover check" required autocomplete="off"></label>
+        <label class="demo-field demo-field-wide">Location <input type="text" name="location" value="Unit 2B, 40 Sample Street, Anytown" required autocomplete="off"></label>
+        <label class="demo-field">Date <input type="date" name="date" required></label>
+      </div>
+    </fieldset>
+    <fieldset class="demo-fieldset">
+      <legend>Checklist</legend>
+      <div class="demo-checklist" data-items="checklist"></div>
+      <p class="demo-summary"><output name="summary" aria-live="polite"></output></p>
+      <label class="demo-field demo-field-wide">Notes <textarea name="notes" rows="3">Kitchen faucet drips slightly; recommend new cartridge.</textarea></label>
+    </fieldset>
+    <fieldset class="demo-fieldset">
+      <legend>Photo (optional)</legend>
+      <label class="demo-field">Add a photo <input type="file" name="photo" accept="image/*" capture="environment"></label>
+      <img class="demo-photo-preview" alt="Preview of the photo you added" hidden>
+    </fieldset>
+    <fieldset class="demo-fieldset">
+      <legend>Technician sign-off</legend>
+      <div class="demo-sig">
+        <canvas class="demo-sigpad" data-sig="tech" aria-label="Technician signature pad. Draw with a mouse, finger or stylus, or skip it and type the name below." role="img"></canvas>
+        <button type="button" class="demo-link-btn" data-clear="tech">Clear signature</button>
+      </div>
+      <div class="demo-grid">
+        <label class="demo-field">Technician name <input type="text" name="tech" value="Riley Example" required autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <div class="demo-actions">
+      <button type="submit" class="btn btn-primary">Download inspection report (PDF)</button>
+      <p class="demo-status" role="status"></p>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<footer class="page-footer">
+  <div class="footer-divider"></div>
+  <div class="footer-cta">Still filling in paper forms?</div>
+  <p class="footer-text">We build forms like these for real businesses, on the tools they already use.</p>
+  <div class="footer-actions">
+    <a href="./small-business.html" class="btn btn-secondary">Back to small business work</a>
+    <a href="./index.html" class="btn btn-primary">Contact Card</a>
+  </div>
+  <%- poweredBy %>
+</footer>
+
+<script type="module" src="js/forms-demo.entry.js"></script>
+
+</body>
+</html>

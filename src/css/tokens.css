@@ -157,6 +157,8 @@
   --demo-accent-border: rgb(245 158 11 / 35%);
 
   /* Geometry that doesn't fit the 4px spacing scale. */
+  --size-sigpad-height: 160px;    /* signature pad drawing area */
+  --size-photo-preview: 240px;    /* checklist photo preview max height */
   --size-chat-max: 400px;         /* mock WhatsApp chat column */
   --size-bubble-max: 85%;         /* chat bubble max width (of the chat column) */
   --size-dot: 10px;               /* schedule dots in the shop-automation visual */
