@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Card-shop pricing demo — Quiles Studio</title>
+<meta name="description" content="A read-only daily pricing dashboard for a trading-card shop, on a made-up catalogue with an illustrative pricing rule. Nothing is sent.">
+<link rel="canonical" href="https://lucasquiles.github.io/card/pricing-demo.html">
+<meta property="og:title" content="Card-shop pricing demo — Quiles Studio">
+<meta property="og:description" content="Watch a daily pricing check run on a made-up card catalogue. Big changes wait for a person.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucasquiles.github.io/card/pricing-demo.html">
+<meta property="og:image" content="https://lucasquiles.github.io/card/og-small-business.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Card-shop pricing demo — Quiles Studio">
+<meta name="twitter:description" content="Watch a daily pricing check run on a made-up card catalogue. Big changes wait for a person.">
+<meta name="twitter:image" content="https://lucasquiles.github.io/card/og-small-business.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/card/favicon.ico" sizes="32x32">
+<link rel="icon" href="/card/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/card/apple-touch-icon.png">
+<link rel="manifest" href="/card/site.webmanifest">
+<link rel="preload" href="/card/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/card/assets/pricingDemo-dTCg2N9l.js"></script>
+  <link rel="modulepreload" crossorigin href="/card/assets/components-DJLVTQE3.js">
+  <link rel="modulepreload" crossorigin href="/card/assets/player-6i2vWhpF.js">
+  <link rel="stylesheet" crossorigin href="/card/assets/components-D57V50Uv.css">
+  <link rel="stylesheet" crossorigin href="/card/assets/portfolio-DZi9wqV8.css">
+  <link rel="stylesheet" crossorigin href="/card/assets/demos-CRgbCHdC.css">
+</head>
+<body>
+
+<aside class="demo-banner demo-banner-sticky" aria-label="Demo notice"><strong>Demo &mdash; nothing is sent</strong> Made-up cards, prices and market data. Read-only; nothing here touches a real store.</aside>
+
+<header class="page-header">
+  <a href="./small-business.html" class="back-link">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/>
+    </svg>
+    Small business work
+  </a>
+  <h1 class="page-title">Card-shop pricing</h1>
+  <p class="page-subtitle">What a shop owner sees each morning: every listing checked against the market, suggested price changes, and big swings held back for a person to decide.</p>
+</header>
+
+<main class="demo-main" data-player data-name="the pricing run">
+
+<section class="demo-panel" aria-labelledby="summary-title">
+  <div class="demo-title-row">
+    <h2 class="demo-title" id="summary-title">Today&rsquo;s check</h2>
+    <button type="button" class="ctl play-ctl" hidden></button>
+  </div>
+  <p class="demo-lede">Catalogue: &ldquo;Synthetic Demo: Prism Vault&rdquo; &mdash; 9 made-up listings across 7 made-up cards. Each one is checked against fake market data, one at a time.</p>
+  <ul class="demo-tiles" data-tiles><li class="demo-tile"><span class="demo-tile-value">9</span><span class="demo-tile-label">Listings checked</span></li><li class="demo-tile"><span class="demo-tile-value">8</span><span class="demo-tile-label">In stock</span></li><li class="demo-tile"><span class="demo-tile-value">2</span><span class="demo-tile-label">Raise</span></li><li class="demo-tile"><span class="demo-tile-value">2</span><span class="demo-tile-label">Lower</span></li><li class="demo-tile demo-tile-review"><span class="demo-tile-value">3</span><span class="demo-tile-label">For review</span></li></ul>
+  <p class="run-progress" data-progress aria-hidden="true">All 9 listings checked.</p>
+  <div class="demo-table-wrap" role="region" aria-labelledby="listings-caption" tabindex="0">
+    <table class="demo-table">
+      <caption id="listings-caption">Made-up listings with suggested prices. &ldquo;Market&rdquo; is fake reference data.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Card</th>
+          <th scope="col">Printing</th>
+          <th scope="col">Condition</th>
+          <th scope="col" class="num">Qty</th>
+          <th scope="col" class="num">Current</th>
+          <th scope="col" class="num">Market (fake)</th>
+          <th scope="col" class="num">Suggested</th>
+          <th scope="col" class="num">Change</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody data-rows><tr><td>Prism Warden #10</td><td>Holo, 1st edition</td><td>Near mint</td><td class="num">1</td><td class="num">$12.50</td><td class="num">$14.20</td><td class="num"><span class="rv">$13.75</span></td><td class="num"><span class="rv">+10.0%</span></td><td class="demo-action demo-action-raise"><span class="rv">Raise</span></td></tr><tr class="is-held"><td>Prism Warden #10</td><td>Holo, 1st edition</td><td>Near mint</td><td class="num">2</td><td class="num">$22.00</td><td class="num">$14.20</td><td class="num"><span class="rv">$13.75</span></td><td class="num"><span class="rv">-37.5%</span></td><td class="demo-action demo-action-review"><span class="rv">Review (over 20%)</span></td></tr><tr><td>Vault Sigil #12</td><td>Misprint</td><td>Lightly played</td><td class="num">1</td><td class="num">$9.00</td><td class="num">$9.40</td><td class="num"><span class="rv">$9.10</span></td><td class="num"><span class="rv">+1.1%</span></td><td class="demo-action demo-action-keep"><span class="rv">Keep</span></td></tr><tr><td>Hollow Choir #18</td><td>Holo</td><td>Near mint</td><td class="num">3</td><td class="num">$17.50</td><td class="num">$16.10</td><td class="num"><span class="rv">$15.60</span></td><td class="num"><span class="rv">-10.9%</span></td><td class="demo-action demo-action-lower"><span class="rv">Lower</span></td></tr><tr class="is-held"><td>Lumen Badger #4</td><td>Holo, Japanese</td><td>Near mint</td><td class="num">1</td><td class="num">$50.00</td><td class="num">$38.00</td><td class="num"><span class="rv">$36.85</span></td><td class="num"><span class="rv">-26.3%</span></td><td class="demo-action demo-action-review"><span class="rv">Review (over 20%)</span></td></tr><tr><td>Aurora Hare #22</td><td>Holo</td><td>Graded 9 (made-up label)</td><td class="num">1</td><td class="num">$450.00</td><td class="num">$480.00</td><td class="num"><span class="rv">$465.60</span></td><td class="num"><span class="rv">+3.5%</span></td><td class="demo-action demo-action-raise"><span class="rv">Raise</span></td></tr><tr><td>Glass Moth #17</td><td>Reverse holo</td><td>Near mint</td><td class="num">0</td><td class="num">$4.00</td><td class="num">$4.30</td><td class="num"><span class="rv">—</span></td><td class="num"><span class="rv">—</span></td><td class="demo-action demo-action-skip"><span class="rv">Skip (out of stock)</span></td></tr><tr><td>Cinder Koi #24</td><td>Standard</td><td>Near mint</td><td class="num">2</td><td class="num">$3.00</td><td class="num">$2.60</td><td class="num"><span class="rv">$2.50</span></td><td class="num"><span class="rv">-16.7%</span></td><td class="demo-action demo-action-lower"><span class="rv">Lower</span></td></tr><tr class="is-held"><td>Hollow Choir #18</td><td>Holo, German</td><td>Near mint</td><td class="num">1</td><td class="num">$20.00</td><td class="num">$15.50</td><td class="num"><span class="rv">$15.05</span></td><td class="num"><span class="rv">-24.7%</span></td><td class="demo-action demo-action-review"><span class="rv">Review (over 20%)</span></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="demo-panel" aria-labelledby="report-title">
+  <h2 class="demo-title" id="report-title">The morning report</h2>
+  <p class="demo-lede">What the owner reads instead of checking every listing by hand.</p>
+  <pre class="demo-report" data-report><span class="demo-report-line rv">Daily pricing summary (demo data)</span><span class="demo-report-line rv">9 listings checked, 8 in stock</span><span class="demo-report-line rv">2 raises and 2 cuts suggested, 1 left as is</span><span class="demo-report-line rv">3 changes over 20% held for a person to review</span><span class="demo-report-line rv">1 listing skipped (out of stock)</span></pre>
+</section>
+
+<section class="demo-panel" aria-labelledby="rule-title">
+  <p class="demo-banner"><strong>Illustrative demo</strong> This rule is a simple stand-in for the demo. A real shop&rsquo;s pricing rules are its own and stay private.</p>
+  <h2 class="demo-title" id="rule-title">The rule used here</h2>
+  <ol class="demo-rule">
+    <li>Aim for 3% under the market price, rounded to the nearest 5&cent;.</li>
+    <li>If the change is under 2%, leave the price alone.</li>
+    <li>If the change is over 20% either way, don&rsquo;t change it &mdash; flag it for a person to review.</li>
+    <li>Skip anything that&rsquo;s out of stock.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="page-footer">
+  <div class="footer-divider"></div>
+  <div class="footer-cta">Repricing by hand?</div>
+  <p class="footer-text">We set up daily pricing and reporting like this for our own shop. It runs across eBay, TCGplayer and Mercari.</p>
+  <div class="footer-actions">
+    <a href="./small-business.html" class="btn btn-secondary">Back to small business work</a>
+    <a href="./index.html" class="btn btn-primary">Contact Card</a>
+  </div>
+    <div class="powered-by">Powered by <span>Q.</span></div>
+
+</footer>
+
+
+</body>
+</html>
